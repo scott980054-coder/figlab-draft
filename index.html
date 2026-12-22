@@ -39,17 +39,19 @@ html[data-mode=easy] .pro-only{display:none!important}
 html[data-mode=pro] .easy-only{display:none!important}
 main.wrap .hero{order:1}
 html[data-mode=easy] #ai{order:2}
-html[data-mode=easy] #experts{order:3}
-html[data-mode=easy] #hall{order:4}
-html[data-mode=easy] #studio-intro{order:5}
+html[data-mode=easy] #emoji{order:3}
+html[data-mode=easy] #experts{order:4}
+html[data-mode=easy] #hall{order:5}
+html[data-mode=easy] #studio-intro{order:6}
 html[data-mode=pro] #pro{order:2}
 html[data-mode=pro] #experts{order:3}
 html[data-mode=pro] #hall{order:4}
 html[data-mode=pro] #studio-intro{order:5}
 html[data-mode=pro] #ai{order:6}
-#how{order:7}
-#plans{order:8}
-.footer{order:9}
+html[data-mode=pro] #emoji{order:7}
+#how{order:8}
+#plans{order:9}
+.footer{order:10}
 
 /* mode switcher */
 .mode-sw{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
@@ -318,7 +320,8 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .s-ai-f button{height:38px;padding:0 13px;border-radius:10px;background:#C5F23B;color:#0E0F12;font-weight:800;font-size:13px;flex:none}
 
 /* AI 섹션 */
-.ai-grid{display:grid;grid-template-columns:1.35fr .82fr .82fr;gap:12px}
+.ai-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:12px}
+@media (max-width:980px){.ai-grid{grid-template-columns:1fr 1fr}}
 .ai-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:12px}
 .ai-card.main{border-color:var(--ink)}
 .ai-card .ic{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand-text);display:grid;place-items:center}
@@ -361,6 +364,67 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .ai-res .im{aspect-ratio:1;background:var(--stage);position:relative;overflow:hidden}
 .ai-res .im img{width:100%;height:100%;object-fit:cover;display:block}
 .ai-res .im span{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(14,15,18,.68);color:#fff}
+.ai-res .im span.ai-print-ok{left:auto;right:10px;background:rgba(22,163,74,.92);color:#fff}
+.ai-res .im span.ai-print-warn{left:auto;right:10px;background:rgba(217,119,6,.94);color:#fff}
+
+/* 이모티콘 피규어 (#emoji) */
+.emoji-pro-note{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.emoji-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.emoji-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;display:flex;flex-direction:column;gap:14px}
+.emoji-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 16px;border:1.5px dashed var(--line);border-radius:var(--r-m);background:var(--bg);text-align:center;cursor:pointer;transition:border-color var(--t),background var(--t)}
+.emoji-drop:hover,.emoji-drop.drag{border-color:var(--ink);background:var(--surface)}
+.emoji-drop .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-text);display:grid;place-items:center;margin-bottom:2px}
+.emoji-drop b{font-size:15px}
+.emoji-drop span{font-size:12.5px;color:var(--ink-3)}
+.emoji-src-prev{display:none;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.emoji-src-prev.on{display:flex}
+.emoji-src-prev img{width:42px;height:42px;border-radius:10px;object-fit:contain;background:repeating-conic-gradient(var(--line) 0% 25%,var(--surface) 0% 50%) 50%/10px 10px;flex:none}
+.emoji-src-prev .nm{font-size:13px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emoji-src-prev .sub-s{font-size:12px;color:var(--ink-3)}
+.emoji-presets-h{font-size:13px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between}
+.emoji-presets-h span{font-size:12px;font-weight:500;color:var(--ink-3)}
+.emoji-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.emoji-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);text-align:left;font-size:12.5px;font-weight:700;color:var(--ink);transition:border-color var(--t),transform var(--t)}
+.emoji-chip:hover{border-color:var(--ink-3)}
+.emoji-chip:active{transform:scale(.97)}
+.emoji-chip.on{border-color:var(--ink);background:var(--surface)}
+.emoji-chip img{width:32px;height:32px;object-fit:contain;flex:none}
+.emoji-notice{font-size:12px;color:var(--ink-3);line-height:1.5;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.emoji-view{position:relative;aspect-ratio:4/3;border-radius:var(--r-m);background:#15171C;overflow:hidden;border:1px solid #262930}
+.emoji-view canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.emoji-v-tag{position:absolute;left:12px;top:12px;z-index:2;font-size:12px;font-weight:700;color:#F3F3F1;background:rgba(14,15,18,.72);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:10px;backdrop-filter:blur(6px)}
+.emoji-v-hint{position:absolute;right:12px;bottom:10px;z-index:2;font-size:11.5px;color:#9DA1A9;pointer-events:none}
+.emoji-overlay{position:absolute;inset:0;z-index:3;background:rgba(14,15,18,.82);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#F3F3F1}
+.emoji-overlay.on{display:flex}
+.emoji-overlay.empty{background:radial-gradient(120% 90% at 50% 100%,#2A2D35 0%,#15171C 65%);backdrop-filter:none}
+.emoji-overlay b{font-size:16px;margin-bottom:6px}
+.emoji-overlay p{font-size:13px;color:#C4C7CD;max-width:260px}
+.emoji-prog-steps{display:flex;gap:10px;margin:10px 0 12px;font-size:12.5px;font-weight:700;color:#9DA1A9;flex-wrap:wrap;justify-content:center}
+.emoji-prog-steps span.on{color:#F3F3F1}
+.emoji-prog-steps span.done{color:#C5F23B}
+.emoji-prog-bar{width:100%;max-width:280px;height:7px;border-radius:999px;background:#262930;overflow:hidden}
+.emoji-prog-bar i{display:block;height:100%;width:0;background:#C5F23B;transition:width 360ms ease}
+.emoji-opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.emoji-opt-g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.emoji-opt-g .ol{font-size:12px;font-weight:700;color:var(--ink-3);margin-right:2px}
+.emoji-opt-g button{height:30px;padding:0 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);transition:background var(--t),color var(--t),border-color var(--t)}
+.emoji-opt-g button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.emoji-checks{display:flex;flex-wrap:wrap;gap:6px}
+.ec-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--ok) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line));color:var(--ink)}
+.ec-badge i{font-style:normal;color:var(--ok);font-weight:800}
+.ec-badge small{font-weight:500;color:var(--ink-2)}
+.ec-badge.warn{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.ec-badge.warn i{color:var(--warn)}
+.emoji-fix{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--bg));border:1px solid var(--warn);font-size:12.5px;color:var(--ink)}
+.emoji-fix.on{display:flex}
+.emoji-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.emoji-acts .btn{height:42px;font-size:13.5px;border-radius:12px;padding:0 12px}
+@media (max-width:820px){
+  .emoji-grid{grid-template-columns:1fr}
+  .emoji-chips{grid-template-columns:repeat(2,1fr)}
+  .emoji-view{aspect-ratio:1/1}
+  .emoji-acts{grid-template-columns:1fr}
+}
 .ai-res .bd{padding:10px;display:flex;flex-direction:column;gap:6px}
 .ai-res .bd .btn{width:100%;height:36px;font-size:13px;border-radius:10px}
 .ai-warn{background:var(--bg);border:1.5px solid var(--warn);border-radius:16px;padding:18px;font-size:14px;color:var(--ink-2);line-height:1.6}
@@ -654,7 +718,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
       <button type="button" data-appmode="easy" class="on" onclick="setAppMode('easy',true)">처음이에요</button>
       <button type="button" data-appmode="pro" onclick="setAppMode('pro',true)">전문가</button>
     </div>
-    <nav class="nav"><a href="#ai">AI로 만들기</a><a href="#experts">작가 의뢰</a><a href="#hall">명예의 전당</a><a href="#studio-intro">3D 스튜디오</a><a href="#pro" class="pro-only">금손 존</a><a href="#plans">가격</a><a href="#" onclick="openMyRequests();return false">주문 조회</a></nav>
+    <nav class="nav"><a href="#ai">AI로 만들기</a><a href="#emoji">이모티콘 피규어</a><a href="#experts">작가 의뢰</a><a href="#hall">명예의 전당</a><a href="#studio-intro">3D 스튜디오</a><a href="#pro" class="pro-only">금손 존</a><a href="#plans">가격</a><a href="#" onclick="openMyRequests();return false">주문 조회</a></nav>
     <button class="btn btn-dark btn-sm" onclick="openStudio()">만들기 시작</button>
   </div>
 </header>
@@ -729,10 +793,107 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
         <div><h3>스케치로 만들기</h3><p>종이에 그린 낙서도 입체로 바꿔요</p></div>
         <label class="btn btn-ghost" style="cursor:pointer"><input type="file" accept="image/*" hidden onchange="startAiSketch(this.files[0]);this.value=''">스케치 올리기</label>
       </div>
+      <div class="ai-card">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg></span>
+        <div><h3>이모티콘으로 만들기</h3><p>내 이모티콘 그림을 바로 출력 가능한 3D로 바꿔요</p></div>
+        <button type="button" class="btn btn-ghost" onclick="goToEmoji()">이모티콘 올리기</button>
+      </div>
     </div>
     <div class="ai-foot">
       <span>AI 초안은 바로 출력하지 않아요. 스튜디오에서 다듬거나 전문가 검수를 거쳐 출력해요.</span>
       <span>기존 만화·게임 캐릭터 이름은 만들 수 없어요.</span>
+    </div>
+  </section>
+
+  <section id="emoji">
+    <div class="sec-h">
+      <div>
+        <span class="eyebrow">NEW · 이모티콘 피규어</span>
+        <h2 style="margin-top:12px">내 이모티콘을 말랑한 피규어로</h2>
+        <p class="sub">직접 그린 이모티콘이나 캐릭터 그림을 올리면 AI가 출력 가능한 3D로 바꿔요.</p>
+        <p class="emoji-pro-note pro-only">이모티콘 작가님이라면 내 캐릭터를 굿즈로 만들어 크리에이터 마켓에서 팔 수 있어요.</p>
+      </div>
+    </div>
+    <div class="emoji-grid">
+      <div class="emoji-card">
+        <div>
+          <label class="fl" for="emojiNameInput" style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px">캐릭터 이름 (선택)</label>
+          <input id="emojiNameInput" class="ai-inp" type="text" maxlength="30" placeholder="예: 몽실 구름이" oninput="clearEmojiWarn()">
+        </div>
+        <label class="req-chk" id="emojiRightWrap" style="margin-top:0">
+          <input type="checkbox" id="emojiRightChk">
+          <span>제가 그렸거나 쓸 권리가 있는 그림이에요</span>
+        </label>
+        <div id="emojiWarn" class="ai-warn" style="display:none;padding:12px 14px;font-size:13px"></div>
+        <label class="emoji-drop" id="emojiDrop" onclick="return guardEmojiUpload(event)">
+          <input id="emojiFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleEmojiFile(this.files[0]);this.value=''">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span>
+          <b>이모티콘 그림 올리기</b>
+          <span>PNG·JPG (투명 배경 권장) · 끌어서 놓아도 돼요</span>
+        </label>
+        <div class="emoji-src-prev" id="emojiSrcPrev">
+          <img id="emojiSrcThumb" alt="선택한 이모티콘 미리보기">
+          <div style="min-width:0;flex:1">
+            <div class="nm" id="emojiSrcName">그림</div>
+            <div class="sub-s" id="emojiSrcSub">3D 변환 준비 완료</div>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm" onclick="runEmojiBuild()">다시 만들기</button>
+        </div>
+        <div>
+          <div class="emoji-presets-h">예시로 해 보기<span>직접 그린 오리지널 그림</span></div>
+          <div class="emoji-chips" id="emojiPresets" style="margin-top:8px"></div>
+        </div>
+        <div class="emoji-notice">카카오톡·인스타그램 등에서 파는 이모티콘은 만든 회사에 권리가 있어요. 직접 그린 캐릭터나 허락받은 그림만 올려 주세요.</div>
+      </div>
+
+      <div class="emoji-card">
+        <div class="emoji-view" id="emojiView">
+          <span class="emoji-v-tag" id="emojiVTag">8cm · 세워 두기</span>
+          <span class="emoji-v-hint">끌어서 돌려 보기 · 휠로 확대</span>
+          <div class="emoji-overlay empty on" id="emojiEmpty">
+            <b>그림을 올리거나 예시를 눌러 보세요</b>
+            <p>브라우저에서 바로 출력 가능한 말랑 3D 피규어를 만들어 드려요.</p>
+          </div>
+          <div class="emoji-overlay" id="emojiProg">
+            <b>출력 가능한 3D로 바꾸는 중이에요</b>
+            <div class="emoji-prog-steps" id="emojiProgSteps">
+              <span class="on">1. 그림 읽기</span>
+              <span>2. 입체 만들기</span>
+              <span>3. 출력 점검</span>
+            </div>
+            <div class="emoji-prog-bar"><i id="emojiProgFill"></i></div>
+          </div>
+        </div>
+
+        <div class="emoji-opts">
+          <div class="emoji-opt-g" id="emojiSizeOpts" role="group" aria-label="크기 선택">
+            <span class="ol">크기</span>
+            <button type="button" data-size="5" onclick="setEmojiOpt('size',5)">5cm</button>
+            <button type="button" class="on" data-size="8" onclick="setEmojiOpt('size',8)">8cm</button>
+            <button type="button" data-size="12" onclick="setEmojiOpt('size',12)">12cm</button>
+          </div>
+          <div class="emoji-opt-g" id="emojiPoseOpts" role="group" aria-label="형태 선택">
+            <span class="ol">형태</span>
+            <button type="button" class="on" data-pose="stand" onclick="setEmojiOpt('pose','stand')">세워 두기(받침)</button>
+            <button type="button" data-pose="flat" onclick="setEmojiOpt('pose','flat')">눕혀 두기(자석·키링)</button>
+          </div>
+        </div>
+
+        <div class="emoji-checks" id="emojiChecks">
+          <span class="ec-badge"><i>✓</i><small>그림을 고르면 출력 점검 결과가 표시돼요</small></span>
+        </div>
+        <div class="emoji-fix" id="emojiFixBar">
+          <span>출력 기준에 못 미치는 항목이 있어요.</span>
+          <button type="button" class="btn btn-dark btn-sm" onclick="emojiAutoFix()">자동 보정</button>
+        </div>
+
+        <div class="emoji-acts">
+          <button type="button" class="btn btn-primary" id="emojiBtnOrder" disabled onclick="emojiOrderNow()">이대로 주문</button>
+          <button type="button" class="btn btn-dark" id="emojiBtnStl" disabled onclick="emojiDownloadStl()">STL 받기</button>
+          <button type="button" class="btn btn-ghost" id="emojiBtnStudio" disabled onclick="emojiOpenStudio()">스튜디오에서 꾸미기</button>
+          <button type="button" class="btn btn-ghost" id="emojiBtnExpert" disabled onclick="emojiAskExpert()">작가에게 다듬기 맡기기</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -899,7 +1060,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
   </section>
 
 
-  <div class="footer">* 가격·정밀도·수익 배분율·작품·투표 수는 시안용 예시 값이에요. 실제 장비와 원가를 정한 뒤 바꿔야 해요.<br>* AI 생성 기능은 시안용 시뮬레이션이에요.<br>* 작가·견적·수익 수치는 시안용 예시예요.<br>타인의 사진이나 캐릭터 저작물은 본인 동의·권리가 있을 때만 주문할 수 있어요.<br>명예의 전당 작품은 운영팀 검수 후 공개돼요. 다른 회사의 캐릭터·상표를 베낀 작품은 올릴 수 없어요.</div>
+  <div class="footer">* 가격·정밀도·수익 배분율·작품·투표 수는 시안용 예시 값이에요. 실제 장비와 원가를 정한 뒤 바꿔야 해요.<br>* AI 생성 기능은 시안용 시뮬레이션이에요.<br>* 작가·견적·수익 수치는 시안용 예시예요.<br>* 레진 사용량·출력 시간은 예상치예요.<br>타인의 사진이나 캐릭터 저작물은 본인 동의·권리가 있을 때만 주문할 수 있어요.<br>명예의 전당 작품은 운영팀 검수 후 공개돼요. 다른 회사의 캐릭터·상표를 베낀 작품은 올릴 수 없어요.</div>
 </main>
 
 <nav class="tabbar">
@@ -1215,6 +1376,10 @@ function goToAi(){
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>document.getElementById('aiTextInput')?.focus({preventScroll:true}),380);
 }
+function goToEmoji(){
+  const el=document.getElementById('emoji');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function onPlusBtn(){
   if(document.documentElement.dataset.mode==='easy')openAiSheet();
   else openStudio();
@@ -1223,6 +1388,7 @@ function onPlusBtn(){
 // AI 생성 섹션 & 생성 시트 (시뮬레이션)
 // TODO: 실제 3D 생성 API 연결
 const AI_BANNED=['원피스','루피','조로','나루토','사스케','포켓몬','피카츄','짱구','도라에몽','마블','아이언맨','스파이더맨','디즈니','미키','엘사','건담','드래곤볼','손오공','귀멸','탄지로','산리오','헬로키티','쿠로미'];
+const EMOJI_BANNED=[...new Set([...AI_BANNED,'카카오','카카오프렌즈','라이언','어피치','춘식','무지','콘','라인프렌즈','브라운','코니','샐리','몰랑','잔망루피','산리오','쿠로미','마이멜로디','시나모롤','헬로키티','스누피','짱구','펭수'])];
 let aiStyle='귀여운 2등신',aiTimers=[],aiLastDrafts=[],aiLastName='';
 const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('#aiStyleChips button').forEach(b=>b.onclick=()=>{
@@ -1321,7 +1487,7 @@ function openAiGenerate(text,style,title){
       <div class="ai-res-grid">
         ${aiLastDrafts.map((d,i)=>`
           <div class="ai-res">
-            <div class="im"><img src="${d.img}" alt="AI 초안 ${i+1}"><span>초안 ${i+1}</span></div>
+            <div class="im"><img src="${d.img}" alt="AI 초안 ${i+1}"><span>초안 ${i+1}</span><span class="${d.printable!==false?'ai-print-ok':'ai-print-warn'}">${d.printable!==false?'출력 가능 ✓':'점검 필요'}</span></div>
             <div class="bd">
               <button type="button" class="btn btn-primary" onclick="pickAiDraftStudio(${i})">직접 다듬기</button>
               <button type="button" class="btn btn-ghost" onclick="pickAiDraftOrder(${i})">바로 주문</button>
@@ -1960,6 +2126,289 @@ renderExperts();
 renderProBoard();
 reqList.forEach(r=>{if(r.stage===0)scheduleQuotes(r.id)});
 
+// ---------- 이모티콘 → 3D 피규어 UI (#emoji) ----------
+const emojiState={imgEl:null,imgUrl:'',srcName:'',presetId:'',size:8,pose:'stand',result:null,checks:[],timers:[],busy:false};
+
+function drawEmojiPreset(id){
+  const cv=document.createElement('canvas');cv.width=256;cv.height=256;
+  const c=cv.getContext('2d');c.lineCap='round';c.lineJoin='round';
+  const INK='#23262D';
+  const outline=(lw=12)=>{c.strokeStyle=INK;c.lineWidth=lw;c.stroke()};
+  const cheek=(x,y,r=14)=>{c.fillStyle='#FF9EB5';c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+  if(id==='cloud'){
+    const puff=[[128,118,54],[82,140,42],[174,140,42],[102,162,38],[154,162,38]];
+    c.fillStyle=INK;puff.forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r+10,0,Math.PI*2);c.fill()});
+    c.fillStyle='#EBF5FF';puff.forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()});
+    c.fillStyle='#CBE5FF';c.beginPath();c.ellipse(128,176,72,22,0,0,Math.PI*2);c.fill();
+    cheek(88,150,13);cheek(168,150,13);
+    c.strokeStyle=INK;c.lineWidth=8;
+    [102,154].forEach(x=>{c.beginPath();c.arc(x,134,11,Math.PI*1.12,Math.PI*1.88);c.stroke()});
+    c.beginPath();c.arc(128,144,14,0.18*Math.PI,0.82*Math.PI);c.stroke();
+  }else if(id==='bear'){
+    const parts=[[82,70,26],[174,70,26],[128,108,58],[128,178,54],[82,168,24],[174,168,24]];
+    c.fillStyle=INK;parts.forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r+10,0,Math.PI*2);c.fill()});
+    c.fillStyle='#B97A4B';parts.forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()});
+    c.fillStyle='#E7B58C';[82,174].forEach(x=>{c.beginPath();c.arc(x,70,13,0,Math.PI*2);c.fill()});
+    c.fillStyle='#FCE8D5';c.beginPath();c.ellipse(128,122,26,20,0,0,Math.PI*2);c.fill();
+    c.fillStyle=INK;[104,152].forEach(x=>{c.beginPath();c.arc(x,102,7.5,0,Math.PI*2);c.fill()});
+    c.beginPath();c.ellipse(128,116,9,6.5,0,0,Math.PI*2);c.fill();
+    c.strokeStyle=INK;c.lineWidth=5.5;c.beginPath();c.moveTo(128,122);c.lineTo(128,131);c.stroke();
+    cheek(84,118,11);cheek(172,118,11);
+    c.fillStyle='#FF5263';c.beginPath();
+    c.moveTo(128,208);c.bezierCurveTo(90,184,84,152,106,146);c.bezierCurveTo(118,143,125,151,128,158);
+    c.bezierCurveTo(131,151,138,143,150,146);c.bezierCurveTo(172,152,166,184,128,208);c.closePath();
+    c.fill();outline(8);
+  }else if(id==='cat'){
+    c.fillStyle=INK;
+    c.beginPath();c.ellipse(128,154,68,66,0,0,Math.PI*2);c.fill();
+    c.beginPath();c.moveTo(64,132);c.lineTo(74,48);c.lineTo(118,96);c.closePath();c.fill();outline(18);
+    c.beginPath();c.moveTo(192,132);c.lineTo(182,48);c.lineTo(138,96);c.closePath();c.fill();outline(18);
+    c.beginPath();c.arc(198,178,28,0,Math.PI*2);c.fill();
+    c.fillStyle='#FFD49A';
+    c.beginPath();c.moveTo(72,126);c.lineTo(79,60);c.lineTo(116,98);c.closePath();c.fill();
+    c.beginPath();c.moveTo(184,126);c.lineTo(177,60);c.lineTo(140,98);c.closePath();c.fill();
+    c.beginPath();c.arc(196,178,20,0,Math.PI*2);c.fill();
+    c.beginPath();c.ellipse(128,154,58,56,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#FFB5C2';
+    c.beginPath();c.moveTo(82,110);c.lineTo(84,78);c.lineTo(104,99);c.closePath();c.fill();
+    c.beginPath();c.moveTo(174,110);c.lineTo(172,78);c.lineTo(152,99);c.closePath();c.fill();
+    c.fillStyle='#FFF3DF';c.beginPath();c.ellipse(128,184,36,24,0,0,Math.PI*2);c.fill();
+    cheek(88,156,12);cheek(168,156,12);
+    c.strokeStyle=INK;c.lineWidth=7;
+    [102,154].forEach(x=>{c.beginPath();c.arc(x,142,12,0.12*Math.PI,0.88*Math.PI);c.stroke()});
+    c.fillStyle='#FF7A95';c.beginPath();c.arc(128,152,6,0,Math.PI*2);c.fill();
+    c.lineWidth=5;c.beginPath();c.arc(121,160,7,0,Math.PI);c.stroke();c.beginPath();c.arc(135,160,7,0,Math.PI);c.stroke();
+  }else if(id==='potato'){
+    c.fillStyle=INK;
+    c.beginPath();c.ellipse(116,138,68,78,-0.08,0,Math.PI*2);c.fill();
+    c.beginPath();c.roundRect(158,118,52,32,16);c.fill();
+    c.beginPath();c.roundRect(178,84,30,48,15);c.fill();
+    c.fillStyle='#E8BC7C';
+    c.beginPath();c.ellipse(116,138,58,68,-0.08,0,Math.PI*2);c.fill();
+    c.beginPath();c.roundRect(162,124,42,20,10);c.fill();
+    c.beginPath();c.roundRect(184,92,18,38,9);c.fill();
+    c.fillStyle='#C99352';[[84,104,5],[146,96,4.5],[92,182,5],[138,186,4]].forEach(([x,y,r])=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()});
+    cheek(84,146,12);cheek(148,146,12);
+    c.fillStyle=INK;[96,136].forEach(x=>{c.beginPath();c.arc(x,128,7.5,0,Math.PI*2);c.fill()});
+    c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.arc(116,138,16,0.12*Math.PI,0.88*Math.PI);c.stroke();
+  }else if(id==='tomato'){
+    c.fillStyle=INK;
+    c.beginPath();c.ellipse(128,150,76,68,0,0,Math.PI*2);c.fill();
+    c.beginPath();c.moveTo(128,44);c.lineTo(146,84);c.lineTo(184,74);c.lineTo(154,104);c.lineTo(102,104);c.lineTo(72,74);c.lineTo(110,84);c.closePath();c.fill();outline(16);
+    c.fillStyle='#F0483E';c.beginPath();c.ellipse(128,150,66,58,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#FF7B73';c.beginPath();c.ellipse(96,126,16,10,-0.4,0,Math.PI*2);c.fill();
+    c.fillStyle='#2BB656';
+    c.beginPath();c.moveTo(128,54);c.lineTo(142,88);c.lineTo(174,80);c.lineTo(148,104);c.lineTo(108,104);c.lineTo(82,80);c.lineTo(114,88);c.closePath();c.fill();outline(7);
+    cheek(84,162,12);cheek(172,162,12);
+    c.fillStyle=INK;[102,154].forEach(x=>{c.beginPath();c.arc(x,150,7.5,0,Math.PI*2);c.fill()});
+    c.strokeStyle=INK;c.lineWidth=8;
+    c.beginPath();c.moveTo(86,128);c.lineTo(118,140);c.moveTo(170,128);c.lineTo(138,140);c.stroke();
+    c.lineWidth=7;c.beginPath();c.arc(128,180,14,Math.PI*1.18,Math.PI*1.82);c.stroke();
+  }else{
+    const starPath=(R,r)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r:R,x=128+Math.cos(a)*rad,y=134+Math.sin(a)*rad;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()};
+    starPath(94,54);c.fillStyle=INK;c.fill();outline(26);
+    starPath(88,50);c.fillStyle='#FFD43B';c.fill();c.strokeStyle='#FFD43B';c.lineWidth=10;c.stroke();
+    cheek(92,146,12);cheek(164,146,12);
+    c.fillStyle=INK;[106,150].forEach(x=>{c.beginPath();c.arc(x,128,8.5,0,Math.PI*2);c.fill()});
+    c.fillStyle='#FFFFFF';[103,147].forEach(x=>{c.beginPath();c.arc(x,125,3.2,0,Math.PI*2);c.fill()});
+    c.strokeStyle=INK;c.lineWidth=7;c.beginPath();c.arc(128,140,13,0.15*Math.PI,0.85*Math.PI);c.stroke();
+  }
+  return cv.toDataURL('image/png');
+}
+
+const EMOJI_PRESETS=[
+  {id:'cloud',name:'웃는 구름'},
+  {id:'bear',name:'하트 든 곰'},
+  {id:'cat',name:'졸린 고양이'},
+  {id:'potato',name:'엄지척 감자'},
+  {id:'tomato',name:'화난 토마토'},
+  {id:'star',name:'반짝 별'}
+].map(p=>({...p,url:drawEmojiPreset(p.id)}));
+
+function renderEmojiPresets(){
+  const host=document.getElementById('emojiPresets');if(!host)return;
+  host.innerHTML=EMOJI_PRESETS.map(p=>`<button type="button" class="emoji-chip${emojiState.presetId===p.id?' on':''}" data-preset="${p.id}" onclick="pickEmojiPreset('${p.id}')"><img src="${p.url}" alt="${p.name}"><span>${p.name}</span></button>`).join('');
+}
+renderEmojiPresets();
+
+function findEmojiBanned(text){
+  const s=String(text||'');
+  return EMOJI_BANNED.find(w=>s.includes(w))||null;
+}
+function showEmojiWarn(msg){
+  const el=document.getElementById('emojiWarn');if(!el)return;
+  if(!msg){el.style.display='none';el.innerHTML='';return}
+  el.innerHTML=`<b>만들 수 없는 이름이에요</b>${escHtml(msg)}`;
+  el.style.display='block';
+}
+function clearEmojiWarn(){showEmojiWarn('')}
+function guardEmojiUpload(e){
+  const chk=document.getElementById('emojiRightChk');
+  if(!chk||!chk.checked){
+    e.preventDefault();
+    toast('먼저 "제가 그렸거나 쓸 권리가 있는 그림이에요"에 체크해 주세요');
+    document.getElementById('emojiRightWrap')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return false;
+  }
+  return true;
+}
+function handleEmojiFile(file){
+  if(!file)return;
+  const chk=document.getElementById('emojiRightChk');
+  if(!chk||!chk.checked){toast('먼저 권리 확인 체크박스에 체크해 주세요');return}
+  const baseName=file.name.replace(/\.[^.]+$/,'');
+  const customName=(document.getElementById('emojiNameInput')?.value||'').trim();
+  const ban=findEmojiBanned(baseName)||findEmojiBanned(customName);
+  if(ban){
+    showEmojiWarn(`‘${ban}’ 같은 기존 캐릭터·브랜드 이모티콘은 저작권 때문에 만들 수 없어요. 직접 그린 캐릭터나 허락받은 그림만 올려 주세요.`);
+    toast('기존 캐릭터 이모티콘은 만들 수 없어요');
+    return;
+  }
+  showEmojiWarn('');
+  const rd=new FileReader();
+  rd.onload=()=>loadEmojiSource(rd.result,customName||baseName||'내 이모티콘','');
+  rd.readAsDataURL(file);
+}
+function pickEmojiPreset(id){
+  const p=EMOJI_PRESETS.find(x=>x.id===id);if(!p)return;
+  const customName=(document.getElementById('emojiNameInput')?.value||'').trim();
+  const ban=findEmojiBanned(customName);
+  if(ban){
+    showEmojiWarn(`‘${ban}’ 같은 기존 캐릭터 이름은 쓸 수 없어요. 캐릭터 이름을 비우거나 내 캐릭터 이름으로 바꿔 주세요.`);
+    toast('기존 캐릭터 이름은 쓸 수 없어요');
+    return;
+  }
+  showEmojiWarn('');
+  const chk=document.getElementById('emojiRightChk');if(chk)chk.checked=true;
+  loadEmojiSource(p.url,customName||p.name,p.id);
+}
+function loadEmojiSource(url,name,presetId){
+  const im=new Image();
+  im.onload=()=>{
+    emojiState.imgEl=im;emojiState.imgUrl=url;emojiState.srcName=name;emojiState.presetId=presetId||'';
+    document.getElementById('emojiSrcThumb').src=url;
+    document.getElementById('emojiSrcName').textContent=name;
+    document.getElementById('emojiSrcSub').textContent=`${im.naturalWidth}×${im.naturalHeight}px · 준비됨`;
+    document.getElementById('emojiSrcPrev').classList.add('on');
+    renderEmojiPresets();
+    runEmojiBuild();
+  };
+  im.onerror=()=>toast('이미지를 읽지 못했어요. PNG나 JPG 파일인지 확인해 주세요');
+  im.src=url;
+}
+function setEmojiOpt(k,v){
+  emojiState[k]=v;
+  document.querySelectorAll('#emojiSizeOpts button').forEach(b=>b.classList.toggle('on',+b.dataset.size===emojiState.size));
+  document.querySelectorAll('#emojiPoseOpts button').forEach(b=>b.classList.toggle('on',b.dataset.pose===emojiState.pose));
+  document.getElementById('emojiVTag').textContent=`${emojiState.size}cm · ${emojiState.pose==='stand'?'세워 두기':'눕혀 두기'}`;
+  if(emojiState.imgEl)runEmojiBuild({fast:true});
+}
+function clearEmojiTimers(){emojiState.timers.forEach(clearTimeout);emojiState.timers=[]}
+function setEmojiActionsEnabled(on){
+  ['emojiBtnOrder','emojiBtnStl','emojiBtnStudio','emojiBtnExpert'].forEach(id=>{
+    const b=document.getElementById(id);if(b)b.disabled=!on;
+  });
+}
+function renderEmojiChecks(list){
+  const host=document.getElementById('emojiChecks');if(!host)return;
+  host.innerHTML=list.map(c=>`<span class="ec-badge${c.ok?'':' warn'}"><i>${c.ok?'✓':'!'}</i>${escHtml(c.label)} <small>${escHtml(c.note)}</small></span>`).join('');
+  const anyFail=list.some(c=>!c.ok);
+  document.getElementById('emojiFixBar')?.classList.toggle('on',anyFail);
+}
+function runEmojiBuild(opt={}){
+  if(!emojiState.imgEl){toast('먼저 이모티콘 그림을 올려 주세요');return}
+  const chk=document.getElementById('emojiRightChk');
+  if(!chk||!chk.checked){toast('먼저 권리 확인 체크박스에 체크해 주세요');return}
+  const customName=(document.getElementById('emojiNameInput')?.value||'').trim();
+  const ban=findEmojiBanned(customName)||findEmojiBanned(emojiState.srcName);
+  if(ban){
+    showEmojiWarn(`‘${ban}’ 같은 기존 캐릭터는 저작권 때문에 만들 수 없어요.`);
+    toast('기존 캐릭터는 만들 수 없어요');
+    return;
+  }
+  showEmojiWarn('');
+  if(typeof window.emojiToFigure!=='function'||typeof window.printCheck!=='function'){
+    toast('3D 엔진을 불러오는 중이에요. 잠시 후 다시 눌러 주세요');
+    return;
+  }
+  clearEmojiTimers();
+  emojiState.busy=true;
+  setEmojiActionsEnabled(false);
+  document.getElementById('emojiEmpty')?.classList.remove('on');
+  const prog=document.getElementById('emojiProg');
+  const fill=document.getElementById('emojiProgFill');
+  const steps=document.querySelectorAll('#emojiProgSteps span');
+  const setStep=(idx,pct)=>{
+    if(fill)fill.style.width=pct+'%';
+    steps.forEach((s,i)=>{s.classList.toggle('done',i<idx);s.classList.toggle('on',i===idx)});
+  };
+  prog?.classList.add('on');
+  const t1=opt.fast?120:480,t2=opt.fast?280:1020,t3=opt.fast?420:1500;
+  let built=null;
+  setStep(0,25);
+  emojiState.timers.push(setTimeout(()=>{
+    setStep(1,62);
+    built=window.emojiToFigure(emojiState.imgEl,{sizeCm:emojiState.size,pose:emojiState.pose,autoFix:opt.autoFix!==false});
+  },t1));
+  emojiState.timers.push(setTimeout(()=>{
+    setStep(2,92);
+    if(built&&window.emojiShowPreview)window.emojiShowPreview(built.mesh);
+  },t2));
+  emojiState.timers.push(setTimeout(()=>{
+    setStep(3,100);
+    if(built){
+      emojiState.result=built;
+      emojiState.checks=window.printCheck(built.mesh,emojiState.size);
+      renderEmojiChecks(emojiState.checks);
+      setEmojiActionsEnabled(true);
+      const okAll=emojiState.checks.every(c=>c.ok);
+      document.getElementById('emojiSrcSub').textContent=okAll?`${emojiState.size}cm · 출력 점검 통과`:`${emojiState.size}cm · 자동 보정 필요`;
+    }
+    prog?.classList.remove('on');
+    emojiState.busy=false;
+  },t3));
+}
+function emojiAutoFix(){
+  if(!emojiState.imgEl)return;
+  runEmojiBuild({fast:true,autoFix:true});
+  toast('두께와 바닥 밀착을 자동으로 보정했어요');
+}
+function emojiDisplayName(){
+  return (document.getElementById('emojiNameInput')?.value||'').trim()||emojiState.srcName||'이모티콘 피규어';
+}
+function emojiThumbUrl(){
+  if(emojiState.result&&typeof window.emojiSnapshot==='function')return window.emojiSnapshot(emojiState.result.mesh);
+  return emojiState.imgUrl;
+}
+function emojiOrderNow(){
+  if(!emojiState.result)return;
+  startOwnOrder(emojiThumbUrl(),'이모티콘 피규어');
+}
+function emojiDownloadStl(){
+  if(!emojiState.result||typeof window.emojiExportStl!=='function')return;
+  const info=window.emojiExportStl(emojiState.result.mesh,emojiDisplayName());
+  if(info&&info.bytes>0)toast(`mm 단위 STL 저장 완료 (${Math.round(info.bytes/1024)}KB)`);
+}
+function emojiOpenStudio(){
+  if(!emojiState.result||!emojiState.result.parts){toast('스튜디오로 보낼 모델이 없어요');return}
+  if(typeof window.openStudioParts==='function'){
+    window.openStudioParts(emojiState.result.parts,emojiDisplayName());
+    toast('스튜디오에 이모티콘 피규어를 불러왔어요');
+  }else{
+    toast('스튜디오를 준비 중이에요');
+  }
+}
+function emojiAskExpert(){
+  if(!emojiState.result)return;
+  openReqModal({attachImg:emojiThumbUrl(),attachLabel:'이모티콘 피규어',prefillTitle:emojiDisplayName()});
+}
+(function bindEmojiDrop(){
+  const drop=document.getElementById('emojiDrop');if(!drop)return;
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+  drop.addEventListener('drop',e=>{const f=e.dataTransfer?.files?.[0];if(f)handleEmojiFile(f)});
+})();
+
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -2069,11 +2518,11 @@ const WORKS=[
 ];
 const voted=new Set();
 
-function material(c,f){return new THREE.MeshStandardMaterial({color:c,roughness:f?.22:.72,metalness:0})}
+function material(c,f,vc){return new THREE.MeshStandardMaterial(vc?{vertexColors:true,roughness:f?.22:.58,metalness:.03}:{color:c,roughness:f?.22:.72,metalness:0})}
 function makeMesh(pt){
-  const m=new THREE.Mesh(pt.t==='mesh'?pt.g:pt.t==='clay'?pt.g.clone():GEO[pt.t],material(pt.c,pt.f));
+  const m=new THREE.Mesh(pt.t==='mesh'?pt.g:pt.t==='clay'?pt.g.clone():GEO[pt.t],material(pt.c,pt.f,pt.vc));
   m.position.fromArray(pt.p);m.rotation.set(...pt.r.map(THREE.MathUtils.degToRad));m.scale.fromArray(pt.s);
-  m.castShadow=m.receiveShadow=true;m.userData={t:pt.t,c:pt.c,f:pt.f||0,g:pt.g};return m;
+  m.castShadow=m.receiveShadow=true;m.userData={t:pt.t,c:pt.c,f:pt.f||0,g:pt.g,vc:!!pt.vc};return m;
 }
 function lights(scene){
   scene.add(new THREE.HemisphereLight(0xffffff,0x2a2d35,1.25));
@@ -2126,7 +2575,7 @@ $('mockImg').src=thumb(DINO,760,640);$('proImg').src=thumb(BUST,900,900);
 // ---------- 3D 스튜디오 ----------
 const brush={m:'draw',size:.5,str:.5,sym:true};let sculptMode=false,sculpting=false;
 let R,scene,cam,orbit,tc,root,sel=null,hist=[],fut=[],cur=null,gizmoHit=false,ready=false,pending=null;
-const ser=()=>root.children.map(m=>({t:m.userData.t,g:m.userData.t==='clay'?m.geometry.clone():m.userData.g,c:m.userData.c,f:m.userData.f,p:m.position.toArray(),
+const ser=()=>root.children.map(m=>({t:m.userData.t,g:m.userData.t==='clay'?m.geometry.clone():m.userData.g,c:m.userData.c,f:m.userData.f,vc:!!m.userData.vc,p:m.position.toArray(),
   r:[m.rotation.x,m.rotation.y,m.rotation.z].map(THREE.MathUtils.radToDeg),s:m.scale.toArray()}));
 function load(parts){tc.detach();sel=null;[...root.children].forEach(c=>root.remove(c));parts.forEach(p=>root.add(makeMesh(p)));ui()}
 function commit(){hist.push(cur);if(hist.length>60)hist.shift();cur=ser();fut=[];ui()}
@@ -2283,6 +2732,23 @@ function cloneDraftParts(parts,shift){
     return {t:p.t,p:[...p.p],s:[...p.s],r:[...p.r],c,f:p.f||0,g:p.g};
   });
 }
+function checkPartsPrintable(parts){
+  if(!parts||!parts.length)return{ok:false,note:'부품 없음'};
+  const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));g.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(g);
+  const h=b.max.y-Math.max(0,b.min.y);
+  const kids=g.children;
+  const boxes=kids.map(m=>new THREE.Box3().setFromObject(m));
+  const grounded=new Array(kids.length).fill(false),queue=[];
+  boxes.forEach((bx,i)=>{if(bx.min.y<=.15){grounded[i]=true;queue.push(i)}});
+  while(queue.length){
+    const ci=queue.shift(),exp=boxes[ci].clone().expandByScalar(.15);
+    for(let j=0;j<boxes.length;j++){if(!grounded[j]&&exp.intersectsBox(boxes[j])){grounded[j]=true;queue.push(j)}}
+  }
+  const fl=grounded.filter(x=>!x).length;
+  const ok=b.min.y<=.15&&b.min.y>=-.35&&h<=20&&fl===0;
+  return{ok,note:ok?'출력 가능':'점검 필요',floating:fl,height:h};
+}
 window.aiDrafts=(text='',style='')=>{
   const t=String(text);
   let base=DOLL;
@@ -2294,7 +2760,8 @@ window.aiDrafts=(text='',style='')=>{
   else if(/선인장|식물/.test(t))base=CACT;
   return [0,3,6,9].map(sh=>{
     const parts=cloneDraftParts(base,sh);
-    return {img:thumb(parts,420,420),parts};
+    const chk=checkPartsPrintable(parts);
+    return {img:thumb(parts,420,420),parts,printable:chk.ok,printNote:chk.note};
   });
 };
 
@@ -2438,6 +2905,478 @@ window.studioToExpert=()=>{
   const nm=($('sName')?.value||'').trim();
   closeStudio();
   if(typeof window.openReqModal==='function')window.openReqModal({attachImg:img,attachLabel:'스튜디오 작업',prefillTitle:nm&&nm!=='이름 없는 작품'?nm:''});
+};
+
+// ---------- 이모티콘 → 말랑 3D 피규어 엔진 (Watertight Mesh + Print Check) ----------
+function chamferDist(mask,W,H){
+  const N=W*H,D=new Int32Array(N);
+  for(let i=0;i<N;i++)D[i]=mask[i]?100000:0;
+  for(let y=1;y<H-1;y++){
+    for(let x=1;x<W-1;x++){
+      const i=y*W+x;if(!mask[i])continue;
+      let v=D[i];
+      if(D[i-1]+3<v)v=D[i-1]+3;
+      if(D[i-W]+3<v)v=D[i-W]+3;
+      if(D[i-W-1]+4<v)v=D[i-W-1]+4;
+      if(D[i-W+1]+4<v)v=D[i-W+1]+4;
+      D[i]=v;
+    }
+  }
+  for(let y=H-2;y>=1;y--){
+    for(let x=W-2;x>=1;x--){
+      const i=y*W+x;if(!mask[i])continue;
+      let v=D[i];
+      if(D[i+1]+3<v)v=D[i+1]+3;
+      if(D[i+W]+3<v)v=D[i+W]+3;
+      if(D[i+W+1]+4<v)v=D[i+W+1]+4;
+      if(D[i+W-1]+4<v)v=D[i+W-1]+4;
+      D[i]=v;
+    }
+  }
+  const out=new Float32Array(N);
+  for(let i=0;i<N;i++)out[i]=D[i]/3;
+  return out;
+}
+
+function cleanClosedGeo(rawGeo,hexOrCol){
+  let g=rawGeo.clone();
+  if(g.attributes.uv)g.deleteAttribute('uv');
+  if(g.attributes.normal)g.deleteAttribute('normal');
+  g=mergeVertices(g,1e-4);
+  const pos=g.attributes.position,n=pos.count;
+  const col=new THREE.Color(hexOrCol).convertSRGBToLinear();
+  const colors=new Float32Array(n*3);
+  for(let i=0;i<n;i++){colors[i*3]=col.r;colors[i*3+1]=col.g;colors[i*3+2]=col.b}
+  g.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  return g;
+}
+
+function mergeColoredGeos(geos){
+  let totalV=0,totalI=0;
+  geos.forEach(g=>{totalV+=g.attributes.position.count;totalI+=g.index?g.index.count:g.attributes.position.count});
+  const pos=new Float32Array(totalV*3),col=new Float32Array(totalV*3),idx=new Uint32Array(totalI);
+  let vOff=0,iOff=0;
+  for(const g of geos){
+    const p=g.attributes.position.array,c=g.attributes.color.array,vc=g.attributes.position.count;
+    pos.set(p,vOff*3);col.set(c,vOff*3);
+    if(g.index){
+      const gi=g.index.array;
+      for(let k=0;k<gi.length;k++)idx[iOff++]=gi[k]+vOff;
+    }else{
+      for(let k=0;k<vc;k++)idx[iOff++]=k+vOff;
+    }
+    vOff+=vc;
+  }
+  const out=new THREE.BufferGeometry();
+  out.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  out.setAttribute('color',new THREE.BufferAttribute(col,3));
+  out.setIndex(new THREE.BufferAttribute(idx,1));
+  out.computeVertexNormals();out.computeBoundingBox();out.computeBoundingSphere();
+  return out;
+}
+
+window.emojiToFigure=(imageEl,opts={})=>{
+  const sizeCm=Math.max(3,Math.min(25,Number(opts.sizeCm)||8));
+  const pose=opts.pose==='flat'?'flat':'stand';
+  const gridMax=Math.max(96,Math.min(160,Number(opts.grid)||144));
+  const autoFix=opts.autoFix!==false;
+  const iw=imageEl.naturalWidth||imageEl.width||128,ih=imageEl.naturalHeight||imageEl.height||128;
+  const inner=gridMax-4,sc=Math.min(inner/iw,inner/ih);
+  const dw=Math.max(12,Math.round(iw*sc)),dh=Math.max(12,Math.round(ih*sc));
+  const W=dw+4,H=dh+4;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.clearRect(0,0,W,H);ctx.drawImage(imageEl,2,2,dw,dh);
+  const data=ctx.getImageData(0,0,W,H).data;
+  const N=W*H,mask=new Uint8Array(N);
+
+  // 1) 마스크 추출: 알파 > 0.5 우선, 불투명이면 테두리 배경색 거리 기반 flood-fill 제거
+  let transCnt=0;
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++)if(data[(y*W+x)*4+3]<128)transCnt++;
+  if(transCnt>dw*dh*.02){
+    for(let i=0;i<N;i++)mask[i]=data[i*4+3]>127?1:0;
+  }else{
+    let br=0,bg=0,bb=0,bc=0;
+    const addBg=(x,y)=>{const o=(y*W+x)*4;br+=data[o];bg+=data[o+1];bb+=data[o+2];bc++};
+    for(let x=2;x<W-2;x++){addBg(x,2);addBg(x,H-3)}
+    for(let y=2;y<H-2;y++){addBg(2,y);addBg(W-3,y)}
+    br/=bc;bg/=bc;bb/=bc;
+    const bgVis=new Uint8Array(N),q=new Int32Array(N);let qh=0,qt=0;
+    const tryBg=(x,y)=>{
+      if(x<2||x>=W-2||y<2||y>=H-2)return;
+      const i=y*W+x;if(bgVis[i])return;
+      const o=i*4,d=Math.hypot(data[o]-br,data[o+1]-bg,data[o+2]-bb);
+      if(d<46){bgVis[i]=1;q[qt++]=i}
+    };
+    for(let x=2;x<W-2;x++){tryBg(x,2);tryBg(x,H-3)}
+    for(let y=2;y<H-2;y++){tryBg(2,y);tryBg(W-3,y)}
+    while(qh<qt){
+      const cur=q[qh++],cx=cur%W,cy=(cur-cx)/W;
+      tryBg(cx-1,cy);tryBg(cx+1,cy);tryBg(cx,cy-1);tryBg(cx,cy+1);
+    }
+    let fg=0;
+    for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;if(!bgVis[i]){mask[i]=1;fg++}}
+    if(fg<dw*dh*.04){for(let y=3;y<H-3;y++)for(let x=3;x<W-3;x++)mask[y*W+x]=1}
+  }
+
+  // 2) 가장 큰 4-연결 영역만 남기기
+  const lab=new Int32Array(N),q=new Int32Array(N);
+  let bestLab=0,bestCnt=0,curLab=0;
+  for(let i=0;i<N;i++){
+    if(!mask[i]||lab[i])continue;
+    curLab++;let qh=0,qt=0;lab[i]=curLab;q[qt++]=i;
+    while(qh<qt){
+      const u=q[qh++],ux=u%W,uy=(u-ux)/W;
+      if(ux>0&&mask[u-1]&&!lab[u-1]){lab[u-1]=curLab;q[qt++]=u-1}
+      if(ux<W-1&&mask[u+1]&&!lab[u+1]){lab[u+1]=curLab;q[qt++]=u+1}
+      if(uy>0&&mask[u-W]&&!lab[u-W]){lab[u-W]=curLab;q[qt++]=u-W}
+      if(uy<H-1&&mask[u+W]&&!lab[u+W]){lab[u+W]=curLab;q[qt++]=u+W}
+    }
+    if(qt>bestCnt){bestCnt=qt;bestLab=curLab}
+  }
+  for(let i=0;i<N;i++)mask[i]=lab[i]===bestLab?1:0;
+
+  // 3) 작은 구멍 메우기 (외부 배경 flood-fill 후 도달 못한 0 채움)
+  const outBg=new Uint8Array(N);let qh=0,qt=0;
+  outBg[0]=1;q[qt++]=0;
+  while(qh<qt){
+    const u=q[qh++],ux=u%W,uy=(u-ux)/W;
+    if(ux>0&&!mask[u-1]&&!outBg[u-1]){outBg[u-1]=1;q[qt++]=u-1}
+    if(ux<W-1&&!mask[u+1]&&!outBg[u+1]){outBg[u+1]=1;q[qt++]=u+1}
+    if(uy>0&&!mask[u-W]&&!outBg[u-W]){outBg[u-W]=1;q[qt++]=u-W}
+    if(uy<H-1&&!mask[u+W]&&!outBg[u+W]){outBg[u+W]=1;q[qt++]=u+W}
+  }
+  for(let i=0;i<N;i++)if(!mask[i]&&!outBg[i])mask[i]=1;
+
+  // 4) 얇은 2D 돌기 자동 보강 + 체커보드 핀치 제거(2-manifold 보장)
+  let minX=W,maxX=0,minY=H,maxY=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(mask[y*W+x]){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+  const fgH=Math.max(1,maxY-minY+1);
+  const targetFigH=pose==='stand'?Math.max(1,sizeCm-.2):Math.max(1,sizeCm-.42);
+  let pxToCm=targetFigH/fgH;
+  let dist=chamferDist(mask,W,H),autoThickened=false;
+  if(autoFix){
+    const minRadPx=.16/(2*pxToCm);
+    const toGrow=[];
+    for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+      const i=y*W+x;if(!mask[i])continue;
+      let mx=dist[i];
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dist[(y+dy)*W+x+dx]>mx)mx=dist[(y+dy)*W+x+dx];
+      if(mx<minRadPx)toGrow.push(i);
+    }
+    if(toGrow.length){
+      autoThickened=true;
+      for(const i of toGrow){mask[i-1]=mask[i+1]=mask[i-W]=mask[i+W]=1}
+    }
+  }
+  for(let pass=0;pass<4;pass++){
+    let fixed=0;
+    for(let y=1;y<H-2;y++)for(let x=1;x<W-2;x++){
+      const a=mask[y*W+x],b=mask[y*W+x+1],c=mask[(y+1)*W+x],d=mask[(y+1)*W+x+1];
+      if(a&&d&&!b&&!c){mask[y*W+x+1]=1;fixed++}
+      else if(b&&c&&!a&&!d){mask[y*W+x]=1;fixed++}
+    }
+    if(!fixed)break;
+  }
+  minX=W;maxX=0;minY=H;maxY=0;
+  let sumR=0,sumG=0,sumB=0,cntCol=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x;if(!mask[i])continue;
+    if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+    const o=i*4;if(data[o+3]>127){sumR+=data[o];sumG+=data[o+1];sumB+=data[o+2];cntCol++}
+  }
+  const avgR=cntCol?sumR/cntCol:230,avgG=cntCol?sumG/cntCol:226,avgB=cntCol?sumB/cntCol:220;
+  pxToCm=targetFigH/Math.max(1,maxY-minY+1);
+  dist=chamferDist(mask,W,H);
+  let maxD=0;for(let i=0;i<N;i++)if(dist[i]>maxD)maxD=dist[i];
+
+  // 5) 앞면·뒷면 격자 정점 + 테두리 벽면으로 닫힌 메쉬 생성
+  const VW=W+1,VH=H+1,vMap=new Int32Array(VW*VH).fill(-1);
+  const vCoords=[];
+  for(let vy=0;vy<VH;vy++)for(let vx=0;vx<VW;vx++){
+    const c00=vx>0&&vy>0&&mask[(vy-1)*W+vx-1];
+    const c10=vx<W&&vy>0&&mask[(vy-1)*W+vx];
+    const c01=vx>0&&vy<H&&mask[vy*W+vx-1];
+    const c11=vx<W&&vy<H&&mask[vy*W+vx];
+    if(c00||c10||c01||c11){vMap[vy*VW+vx]=vCoords.length>>1;vCoords.push(vx,vy)}
+  }
+  const nA=vCoords.length>>1,totalV=nA*2;
+  const pos=new Float32Array(totalV*3),col=new Float32Array(totalV*3);
+  const minThickCm=Math.max(autoFix?.175:.12,(opts.minThicknessMm||1.75)/10);
+  if(autoFix)autoThickened=true; // 가장자리 0mm 구간을 최소 두께 이상으로 자동 보강
+  const kBulge=Math.min(sizeCm*.16,Math.max(.32,maxD*pxToCm*.58));
+  const cxPx=(minX+maxX+1)/2;
+  const tmpCol=new THREE.Color(),backCol=new THREE.Color(avgR/255,avgG/255,avgB/255).convertSRGBToLinear();
+
+  for(let idx=0;idx<nA;idx++){
+    const vx=vCoords[idx*2],vy=vCoords[idx*2+1];
+    const cells=[];
+    if(vx>0&&vy>0&&mask[(vy-1)*W+vx-1])cells.push((vy-1)*W+vx-1);
+    if(vx<W&&vy>0&&mask[(vy-1)*W+vx])cells.push((vy-1)*W+vx);
+    if(vx>0&&vy<H&&mask[vy*W+vx-1])cells.push(vy*W+vx-1);
+    if(vx<W&&vy<H&&mask[vy*W+vx])cells.push(vy*W+vx);
+    let dv=0;
+    if(cells.length===4){for(const ci of cells)dv+=dist[ci];dv/=4}
+    const dNorm=maxD>0?Math.min(1,dv/maxD):0,sq=Math.sqrt(dNorm);
+    const x=(vx-cxPx)*pxToCm,y=(maxY+1-vy)*pxToCm;
+    const zF=pose==='stand'?(minThickCm*.625+kBulge*sq):(minThickCm+kBulge*sq);
+    const zB=pose==='stand'?-(minThickCm*.375+kBulge*.6*sq):0;
+    pos[idx*3]=x;pos[idx*3+1]=y;pos[idx*3+2]=zF;
+    const bi=idx+nA;
+    pos[bi*3]=x;pos[bi*3+1]=y;pos[bi*3+2]=zB;
+    let r=0,g=0,b=0,cc=0;
+    for(const ci of cells){const o=ci*4;if(data[o+3]>127){r+=data[o];g+=data[o+1];b+=data[o+2];cc++}}
+    tmpCol.setRGB((cc?r/cc:avgR)/255,(cc?g/cc:avgG)/255,(cc?b/cc:avgB)/255).convertSRGBToLinear();
+    col[idx*3]=tmpCol.r;col[idx*3+1]=tmpCol.g;col[idx*3+2]=tmpCol.b;
+    col[bi*3]=backCol.r;col[bi*3+1]=backCol.g;col[bi*3+2]=backCol.b;
+  }
+
+  const tris=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(!mask[y*W+x])continue;
+    const f00=vMap[y*VW+x],f10=vMap[y*VW+x+1],f11=vMap[(y+1)*VW+x+1],f01=vMap[(y+1)*VW+x];
+    const b00=f00+nA,b10=f10+nA,b11=f11+nA,b01=f01+nA;
+    // 앞면 (+Z)
+    tris.push(f00,f01,f11, f00,f11,f10);
+    // 뒷면 (-Z)
+    tris.push(b00,b11,b01, b00,b10,b11);
+    // 둘레 벽면 (outward CCW)
+    if(y===0||!mask[(y-1)*W+x])tris.push(f00,f10,b10, f00,b10,b00);
+    if(y===H-1||!mask[(y+1)*W+x])tris.push(f11,f01,b01, f11,b01,b11);
+    if(x===0||!mask[y*W+x-1])tris.push(f01,f00,b00, f01,b00,b01);
+    if(x===W-1||!mask[y*W+x+1])tris.push(f10,f11,b11, f10,b11,b10);
+  }
+
+  // 6) 라플라시안 스무딩 2회 + 최소 두께 보장
+  const adj=Array.from({length:totalV},()=>[]);
+  const addEdge=(a,b)=>{if(!adj[a].includes(b))adj[a].push(b);if(!adj[b].includes(a))adj[b].push(a)};
+  for(let i=0;i<tris.length;i+=3){addEdge(tris[i],tris[i+1]);addEdge(tris[i+1],tris[i+2]);addEdge(tris[i+2],tris[i])}
+  const tmp=new Float32Array(pos.length);
+  for(let p=0;p<2;p++){
+    for(let i=0;i<totalV;i++){
+      const nb=adj[i];if(!nb.length){tmp[i*3]=pos[i*3];tmp[i*3+1]=pos[i*3+1];tmp[i*3+2]=pos[i*3+2];continue}
+      let sx=0,sy=0,sz=0;
+      for(const j of nb){sx+=pos[j*3];sy+=pos[j*3+1];sz+=pos[j*3+2]}
+      const inv=1/nb.length,w=.34;
+      tmp[i*3]=pos[i*3]+(sx*inv-pos[i*3])*w;
+      tmp[i*3+1]=pos[i*3+1]+(sy*inv-pos[i*3+1])*w;
+      tmp[i*3+2]=(pose==='flat'&&i>=nA)?0:pos[i*3+2]+(sz*inv-pos[i*3+2])*w;
+    }
+    pos.set(tmp);
+  }
+  let actualMinZ=Infinity;
+  for(let i=0;i<nA;i++){
+    const bi=i+nA;
+    let dz=pos[i*3+2]-pos[bi*3+2];
+    if(dz<minThickCm){
+      const diff=minThickCm-dz;
+      if(pose==='flat'){pos[bi*3+2]=0;pos[i*3+2]=minThickCm}
+      else{pos[i*3+2]+=diff*.6;pos[bi*3+2]-=diff*.4}
+      dz=minThickCm;
+    }
+    if(dz<actualMinZ)actualMinZ=dz;
+  }
+
+  // 7) 바닥 정렬 + 받침대(세워 두기) 또는 위쪽 고리 토러스(눕혀 두기)
+  let fMinX=Infinity,fMaxX=-Infinity,fMinY=Infinity,fMaxY=-Infinity,fMinZ=Infinity,fMaxZ=-Infinity;
+  for(let i=0;i<totalV;i++){
+    const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];
+    if(x<fMinX)fMinX=x;if(x>fMaxX)fMaxX=x;
+    if(y<fMinY)fMinY=y;if(y>fMaxY)fMaxY=y;
+    if(z<fMinZ)fMinZ=z;if(z>fMaxZ)fMaxZ=z;
+  }
+  const dy=pose==='stand'?(.2-fMinY):(-fMinY);
+  for(let i=0;i<totalV;i++)pos[i*3+1]+=dy;
+  fMinY+=dy;fMaxY+=dy;
+
+  const figGeo=new THREE.BufferGeometry();
+  figGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  figGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  figGeo.setIndex(tris);
+
+  const extraGeos=[figGeo];
+  if(pose==='stand'){
+    const figW=fMaxX-fMinX,figD=fMaxZ-fMinZ;
+    let bxSum=0,bxCnt=0;
+    for(let i=0;i<totalV;i++)if(pos[i*3+1]<=fMinY+targetFigH*.15){bxSum+=pos[i*3];bxCnt++}
+    const baseCx=bxCnt?bxSum/bxCnt:0,baseCz=(fMinZ+fMaxZ)/2;
+    const rx=Math.max(figW*.45,.9),rz=Math.max(figD*.75,rx*.58);
+    const baseRaw=new THREE.CylinderGeometry(1,1,.3,48);
+    baseRaw.scale(rx,1,rz);baseRaw.translate(baseCx,.15,baseCz);
+    extraGeos.push(cleanClosedGeo(baseRaw,'#2A2D35'));
+  }else{
+    let txSum=0,txCnt=0;
+    for(let i=0;i<totalV;i++)if(pos[i*3+1]>=fMaxY-targetFigH*.06){txSum+=pos[i*3];txCnt++}
+    const topCx=txCnt?txSum/txCnt:0;
+    const R=Math.max(.26,sizeCm*.04),tube=Math.max(.095,sizeCm*.014);
+    const ringRaw=new THREE.TorusGeometry(R,tube,18,36);
+    ringRaw.translate(topCx,fMaxY+R*.45,minThickCm*.5);
+    const ringCol=new THREE.Color(avgR/255,avgG/255,avgB/255);
+    extraGeos.push(cleanClosedGeo(ringRaw,ringCol));
+  }
+
+  const mergedGeo=mergeColoredGeos(extraGeos);
+  const mesh=new THREE.Mesh(mergedGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.58,metalness:.03}));
+  mesh.castShadow=mesh.receiveShadow=true;
+  const stats={
+    sizeCm,pose,
+    minThicknessMm:Number((actualMinZ*10).toFixed(2)),
+    autoThickened,
+    vertexCount:mergedGeo.attributes.position.count,
+    triangleCount:mergedGeo.index.count/3
+  };
+  mesh.userData.emojiStats=stats;
+  const parts=[{t:'mesh',g:mergedGeo.clone(),p:[0,0,0],r:[0,0,0],s:[1,1,1],c:'#E9E6E1',f:0,vc:true}];
+  return{mesh,parts,stats};
+};
+
+// ---------- 실제 출력 점검 (window.printCheck) ----------
+window.printCheck=(mesh,sizeCm)=>{
+  const meshes=[];
+  if(mesh&&mesh.isMesh)meshes.push(mesh);
+  else if(mesh&&mesh.traverse)mesh.traverse(o=>{if(o.isMesh)meshes.push(o)});
+  mesh.updateMatrixWorld(true);
+  const fullBox=new THREE.Box3().setFromObject(mesh);
+  const heightCm=Math.max(0,fullBox.max.y-fullBox.min.y);
+  let boundaryEdges=0,signedVol=0;
+  const shellBoxes=[];
+  const v0=new THREE.Vector3(),v1=new THREE.Vector3(),v2=new THREE.Vector3(),cr=new THREE.Vector3();
+
+  for(const m of meshes){
+    const g=m.geometry,pos=g.attributes.position,ix=g.index;
+    const mw=m.matrixWorld;
+    // 위치 기반 정점 용접 (닫힌 엣지·연결 영역 정확 측정)
+    const weldMap=new Map(),wIds=new Int32Array(pos.count),wPts=[];
+    for(let i=0;i<pos.count;i++){
+      v0.fromBufferAttribute(pos,i).applyMatrix4(mw);
+      const k=`${Math.round(v0.x*1e4)},${Math.round(v0.y*1e4)},${Math.round(v0.z*1e4)}`;
+      let id=weldMap.get(k);
+      if(id===undefined){id=wPts.length/3;weldMap.set(k,id);wPts.push(v0.x,v0.y,v0.z)}
+      wIds[i]=id;
+    }
+    const nv=wPts.length/3,parent=new Int32Array(nv);
+    for(let i=0;i<nv;i++)parent[i]=i;
+    const find=x=>{while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x]}return x};
+    const unite=(a,b)=>{const ra=find(a),rb=find(b);if(ra!==rb)parent[ra]=rb};
+    const edgeCnt=new Map();
+    const triCnt=ix?ix.count/3:pos.count/3;
+    const addE=(a,b)=>{
+      const k=a<b?(a*1048576+b):(b*1048576+a);
+      edgeCnt.set(k,(edgeCnt.get(k)||0)+1);
+    };
+    for(let t=0;t<triCnt;t++){
+      const i0=ix?ix.getX(t*3):t*3,i1=ix?ix.getX(t*3+1):t*3+1,i2=ix?ix.getX(t*3+2):t*3+2;
+      const a=wIds[i0],b=wIds[i1],c=wIds[i2];
+      if(a===b||b===c||c===a)continue;
+      addE(a,b);addE(b,c);addE(c,a);
+      unite(a,b);unite(b,c);
+      v0.set(wPts[a*3],wPts[a*3+1],wPts[a*3+2]);
+      v1.set(wPts[b*3],wPts[b*3+1],wPts[b*3+2]);
+      v2.set(wPts[c*3],wPts[c*3+1],wPts[c*3+2]);
+      signedVol+=v0.dot(cr.crossVectors(v1,v2))/6;
+    }
+    for(const cnt of edgeCnt.values())if(cnt!==2)boundaryEdges++;
+    const compMap=new Map();
+    for(let i=0;i<nv;i++){
+      const r=find(i);
+      let bx=compMap.get(r);
+      if(!bx){bx=new THREE.Box3();compMap.set(r,bx)}
+      bx.expandByPoint(v0.set(wPts[i*3],wPts[i*3+1],wPts[i*3+2]));
+    }
+    for(const bx of compMap.values())shellBoxes.push(bx);
+  }
+
+  // 서로 맞닿거나 겹친(받침·고리 결합) 쉘은 하나의 출력 덩어리로 합산
+  const sc=shellBoxes.length,sp=new Int32Array(sc);
+  for(let i=0;i<sc;i++)sp[i]=i;
+  const sFind=x=>{while(sp[x]!==x){sp[x]=sp[sp[x]];x=sp[x]}return x};
+  for(let i=0;i<sc;i++){
+    const ex=shellBoxes[i].clone().expandByScalar(.04);
+    for(let j=i+1;j<sc;j++){
+      if(ex.intersectsBox(shellBoxes[j])){const ra=sFind(i),rb=sFind(j);if(ra!==rb)sp[ra]=rb}
+    }
+  }
+  const regionSet=new Set();
+  for(let i=0;i<sc;i++)regionSet.add(sFind(i));
+  const regionCount=regionSet.size;
+
+  const st=mesh.userData?.emojiStats||{};
+  const sz=fullBox.getSize(new THREE.Vector3());
+  const minThickMm=typeof st.minThicknessMm==='number'?st.minThicknessMm:Math.min(sz.x,sz.y,sz.z)*10;
+  const grounded=Math.abs(fullBox.min.y)<=.06;
+  const volCm3=Math.abs(signedVol);
+  const resinG=volCm3*1.1;
+  const hMm=(heightCm>0?heightCm:(Number(sizeCm)||8))*10;
+  const totalSec=Math.round((hMm/.05)*2.5);
+  const hrs=Math.floor(totalSec/3600),mins=Math.max(1,Math.round((totalSec%3600)/60));
+  const timeStr=hrs?`약 ${hrs}시간 ${mins}분`:`약 ${mins}분`;
+
+  return[
+    {label:'닫힌 메쉬',ok:boundaryEdges===0,note:boundaryEdges===0?'경계 엣지 0개':`열린 엣지 ${boundaryEdges}개`},
+    {label:'최소 두께',ok:minThickMm>=1.5,note:`${minThickMm.toFixed(1)}mm${st.autoThickened?' (얇은 곳 자동 보정)':''}`},
+    {label:'바닥에 닿음',ok:grounded,note:grounded?'바닥 밀착 OK':`바닥과 ${(Math.abs(fullBox.min.y)*10).toFixed(1)}mm 차이`},
+    {label:'떠 있는 조각 없음',ok:regionCount===1,note:regionCount===1?'연결 영역 1개':`분리된 영역 ${regionCount}개`},
+    {label:'예상 레진',ok:true,note:`약 ${resinG.toFixed(1)}g`},
+    {label:'예상 출력 시간',ok:true,note:timeStr}
+  ];
+};
+
+// ---------- 이모티콘 3D 미리보기 캔버스 & STL 내보내기 ----------
+let eR,eScene,eCam,eOrbit,eRoot,eReady=false;
+function initEmojiPreview(){
+  if(eReady)return;
+  const host=$('emojiView');if(!host)return;
+  eR=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  eR.setPixelRatio(Math.min(devicePixelRatio,2));eR.shadowMap.enabled=true;eR.toneMapping=THREE.ACESFilmicToneMapping;
+  host.prepend(eR.domElement);
+  eScene=new THREE.Scene();eScene.background=new THREE.Color('#15171C');lights(eScene);
+  const bed=new THREE.Mesh(new THREE.CylinderGeometry(9,9,.4,72),new THREE.MeshStandardMaterial({color:'#1E2128',roughness:.95}));
+  bed.position.y=-.2;bed.receiveShadow=true;eScene.add(bed);
+  const grid=new THREE.PolarGridHelper(8.6,8,6,72,0x343943,0x2A2E36);grid.position.y=.01;eScene.add(grid);
+  eRoot=new THREE.Group();eScene.add(eRoot);
+  eCam=new THREE.PerspectiveCamera(36,Math.max(1,host.clientWidth)/Math.max(1,host.clientHeight),.1,300);
+  eCam.position.set(6,7,14);
+  eOrbit=new OrbitControls(eCam,eR.domElement);
+  eOrbit.enableDamping=true;eOrbit.autoRotate=true;eOrbit.autoRotateSpeed=1.8;
+  eOrbit.maxPolarAngle=Math.PI*.495;eOrbit.minDistance=3;eOrbit.maxDistance=45;
+  new ResizeObserver(()=>{
+    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+    eR.setSize(w,h);eCam.aspect=w/h;eCam.updateProjectionMatrix();
+  }).observe(host);
+  eR.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight));
+  (function eLoop(){requestAnimationFrame(eLoop);if(!eRoot.children.length)return;eOrbit.update();eR.render(eScene,eCam)})();
+  eReady=true;
+}
+window.emojiShowPreview=(mesh)=>{
+  initEmojiPreview();
+  [...eRoot.children].forEach(c=>eRoot.remove(c));
+  eRoot.add(mesh);
+  fit(eCam,eRoot,1.38,eOrbit.target);
+  eCam.position.y=Math.max(eCam.position.y,eOrbit.target.y+1.8);
+  eOrbit.update();
+  eR.render(eScene,eCam);
+};
+window.emojiSnapshot=(mesh)=>{
+  TR.setPixelRatio(1);TR.setSize(480,480,false);
+  const sc=new THREE.Scene();lights(sc);
+  const cl=mesh.clone();sc.add(cl);
+  const b=new THREE.Box3().setFromObject(cl),r=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)*.7+.8;
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.4,48),new THREE.MeshStandardMaterial({color:'#24272E',roughness:.9}));
+  plate.position.y=-.2;plate.receiveShadow=true;sc.add(plate);
+  const cam=new THREE.PerspectiveCamera(32,1,.1,200);fit(cam,cl,1.25);TR.render(sc,cam);
+  return TR.domElement.toDataURL('image/png');
+};
+window.emojiExportStl=(mesh,name='emoji-figure')=>{
+  const expObj=new THREE.Group();
+  const cl=mesh.clone();cl.scale.multiplyScalar(10); // 1cm -> 10mm 단위
+  expObj.add(cl);expObj.updateMatrixWorld(true);
+  const buf=new STLExporter().parse(expObj,{binary:true});
+  const blob=new Blob([buf],{type:'model/stl'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`${(name||'emoji-figure').replace(/[\\/:*?"<>|]/g,'_')}.stl`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  return{blob,bytes:blob.size,url};
 };
 
 // 시안 미리보기용 주소: ?studio=작품id 또는 1, &sel=부품번호, &done=1
