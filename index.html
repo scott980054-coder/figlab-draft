@@ -39,15 +39,17 @@ html[data-mode=easy] .pro-only{display:none!important}
 html[data-mode=pro] .easy-only{display:none!important}
 main.wrap .hero{order:1}
 html[data-mode=easy] #ai{order:2}
-html[data-mode=easy] #hall{order:3}
-html[data-mode=easy] #studio-intro{order:4}
+html[data-mode=easy] #experts{order:3}
+html[data-mode=easy] #hall{order:4}
+html[data-mode=easy] #studio-intro{order:5}
 html[data-mode=pro] #pro{order:2}
-html[data-mode=pro] #hall{order:3}
-html[data-mode=pro] #studio-intro{order:4}
-html[data-mode=pro] #ai{order:5}
-#how{order:6}
-#plans{order:7}
-.footer{order:8}
+html[data-mode=pro] #experts{order:3}
+html[data-mode=pro] #hall{order:4}
+html[data-mode=pro] #studio-intro{order:5}
+html[data-mode=pro] #ai{order:6}
+#how{order:7}
+#plans{order:8}
+.footer{order:9}
 
 /* mode switcher */
 .mode-sw{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
@@ -76,6 +78,9 @@ h1{font-size:52px;line-height:1.15;letter-spacing:-.045em;font-weight:800;margin
 h1 em{font-style:normal;color:var(--brand-text);background:var(--em-bg);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lead{font-size:18px;color:var(--ink-2);max-width:460px}
 .hero-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.hero-exp-link{display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.hero-exp-link b{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hero-exp-link:hover b{color:var(--brand-text)}
 .trust{display:flex;gap:28px;margin-top:32px}
 .trust b{display:block;font-size:22px;letter-spacing:-.03em}
 .trust span{font-size:13px;color:var(--ink-3)}
@@ -292,6 +297,8 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .easy-card p{font-size:12.5px;color:#C4C7CD;line-height:1.6}
 .easy-ai-cta{width:100%;height:44px;margin-top:10px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
 .easy-ai-cta:active{transform:scale(.98)}
+.easy-exp-link{display:block;width:100%;margin-top:8px;padding:6px 0 2px;text-align:center;font-size:12.5px;font-weight:600;color:#C4C7CD;text-decoration:underline;text-underline-offset:3px}
+.easy-exp-link:hover{color:#F3F3F1}
 .pro-keys{margin-top:18px;padding-top:12px;border-top:1px solid #22252C;font-size:11.5px;color:#7B7F88;line-height:1.5}
 .s-ai{position:absolute;top:56px;right:0;bottom:0;width:300px;z-index:4;background:#13151A;border-left:1px solid #22252C;display:none;flex-direction:column}
 .s-ai.on{display:flex;animation:fade 180ms ease}
@@ -487,6 +494,116 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
   .mode-cards{grid-template-columns:1fr}
 }
 
+/* 전문가에게 맡기기 (#experts) & 의뢰 시트 */
+.exp-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exp-my-link{height:36px;padding:0 12px;border-radius:var(--r-s);background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.exp-my-link i{font-style:normal;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;font-variant-numeric:tabular-nums}
+.exp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.exp-chips button{height:32px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);transition:background var(--t),color var(--t),border-color var(--t)}
+.exp-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.exp-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.exp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;min-width:0}
+.exp-card .im{position:relative;aspect-ratio:4/3;background:var(--stage);overflow:hidden}
+.exp-card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.exp-card .sp{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(14,15,18,.74);color:#fff;backdrop-filter:blur(6px)}
+.exp-card .bd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.exp-card .nm-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exp-card .nm-row b{font-size:16px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-card .rt{font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.exp-card .rt em{font-style:normal;color:var(--warn)}
+.exp-card .info{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:2px}
+.exp-card .info strong{color:var(--ink);font-weight:700}
+.exp-card .btn{width:100%;margin-top:auto}
+.exp-how{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px 20px}
+.exp-how-h{font-size:13px;font-weight:700;color:var(--ink-3);margin-bottom:12px}
+.exp-how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.exp-how-st{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.exp-how-st i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--ink);flex:none}
+.exp-escrow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.exp-subh{font-size:18px;letter-spacing:-.02em;margin:28px 0 12px}
+.pro-sum{background:#0E0F12;color:#F3F3F1;border:1px solid #262930;border-radius:var(--r-l);padding:20px 22px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;align-items:center;margin-bottom:16px}
+.pro-sum .ps span{display:block;font-size:12px;color:#9DA1A9}
+.pro-sum .ps b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px;color:#F3F3F1}
+.pro-sum .ps.hl b{color:#C5F23B}
+.pro-sum .ps-note{grid-column:1/-1;font-size:11.5px;color:#9DA1A9;border-top:1px solid #22252C;padding-top:10px}
+.board-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
+.b-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;display:flex;flex-direction:column;gap:10px}
+.b-card .bt{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.b-card .bt b{font-size:15.5px;letter-spacing:-.02em}
+.b-tags{display:flex;flex-wrap:wrap;gap:6px}
+.b-tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.b-tag.sent{background:var(--brand-soft);border-color:transparent;color:var(--brand-text);font-weight:700}
+.b-tag.mine{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.b-meta{font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
+.b-meta strong{color:var(--ink)}
+.b-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.req-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.req-st{font-size:12px;font-weight:700;color:var(--ink-3);padding-bottom:6px;border-bottom:2px solid var(--line);text-align:center}
+.req-st.on{color:var(--ink);border-color:var(--ink)}
+.req-st.done{color:var(--ok);border-color:var(--ok)}
+.req-target{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;margin-bottom:14px}
+.req-target button{font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.req-field{margin-bottom:14px}
+.req-field label.fl{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.req-ta{width:100%;min-height:86px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font:inherit;font-size:14px;resize:vertical}
+.req-ta:focus{outline:none;border-color:var(--ink)}
+.req-pills{display:flex;flex-wrap:wrap;gap:6px}
+.req-pills button{height:34px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2)}
+.req-pills button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.req-up-row{display:flex;gap:8px;flex-wrap:wrap}
+.req-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.req-img{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--stage)}
+.req-img img{width:100%;height:100%;object-fit:cover;display:block}
+.req-img button{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:rgba(14,15,18,.78);color:#fff;font-size:13px;display:grid;place-items:center}
+.req-budget{display:flex;align-items:center;gap:12px}
+.req-budget input{flex:1;accent-color:var(--ink)}
+.req-budget b{min-width:72px;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.req-est{background:var(--brand-soft);color:var(--brand-text);border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.req-est b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.req-chk{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--ink);cursor:pointer;margin-top:8px}
+.req-chk input{margin-top:3px;width:16px;height:16px;accent-color:var(--ink);flex:none}
+.req-acts{display:flex;gap:8px;margin-top:16px}
+.req-acts .btn{flex:1}
+.mr-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;margin-bottom:12px}
+.mr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mr-top b{font-size:16px;letter-spacing:-.02em}
+.mr-sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.mr-badge{flex:none;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.mr-badge.act{background:var(--brand-soft);border-color:transparent;color:var(--brand-text)}
+.mr-badge.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:transparent;color:var(--ok)}
+.mr-prog{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 4px}
+.mr-prog i{height:4px;border-radius:4px;background:var(--line)}
+.mr-prog i.on{background:var(--ink)}
+.mr-prog-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-bottom:10px}
+.mr-quote{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.mr-quote-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px}
+.mr-quote p{font-size:13px;color:var(--ink-2)}
+.mr-draft{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.mr-draft img{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--stage);flex:none}
+.mr-draft-bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mr-draft-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mr-chat{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mr-chat-h{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
+.mr-msgs{max-height:150px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.mr-bub{max-width:86%;padding:7px 10px;border-radius:12px;font-size:12.5px;line-height:1.45}
+.mr-bub.artist{align-self:flex-start;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.mr-bub.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.mr-chat-f{display:flex;gap:6px}
+.mr-chat-f input{flex:1;min-width:0;height:36px;padding:0 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px}
+.mr-chat-f input:focus{outline:none;border-color:var(--ink)}
+.mr-empty{text-align:center;padding:28px 12px;color:var(--ink-3);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+@media (max-width:960px){
+  .exp-grid{grid-auto-columns:calc((100% - 24px)/3)}
+}
+@media (max-width:820px){
+  .exp-grid{grid-auto-columns:76%}
+  .exp-how-steps{grid-template-columns:1fr 1fr}
+  .pro-sum{grid-template-columns:1fr 1fr;padding:16px 18px}
+  .pro-sum .ps.hl{grid-column:1/-1}
+  .board-list{grid-template-columns:1fr}
+  .mr-draft{flex-direction:column;align-items:flex-start}
+}
+
 /* 브랜드 색 후보 (시안 비교용: ?theme=a|b|c) */
 html[data-theme=a]{--brand:#2F3CFF;--brand-soft:#ECEEFF;--brand-text:#2F3CFF;--glow:rgba(47,60,255,.35);
   --stage:radial-gradient(120% 90% at 50% 100%,#2D35B8 0%,#111344 62%)}
@@ -537,7 +654,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
       <button type="button" data-appmode="easy" class="on" onclick="setAppMode('easy',true)">처음이에요</button>
       <button type="button" data-appmode="pro" onclick="setAppMode('pro',true)">전문가</button>
     </div>
-    <nav class="nav"><a href="#ai">AI로 만들기</a><a href="#hall">명예의 전당</a><a href="#studio-intro">3D 스튜디오</a><a href="#pro" class="pro-only">금손 존</a><a href="#plans">가격</a><a href="#">주문 조회</a></nav>
+    <nav class="nav"><a href="#ai">AI로 만들기</a><a href="#experts">작가 의뢰</a><a href="#hall">명예의 전당</a><a href="#studio-intro">3D 스튜디오</a><a href="#pro" class="pro-only">금손 존</a><a href="#plans">가격</a><a href="#" onclick="openMyRequests();return false">주문 조회</a></nav>
     <button class="btn btn-dark btn-sm" onclick="openStudio()">만들기 시작</button>
   </div>
 </header>
@@ -563,6 +680,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
         </button>
         <button class="btn btn-ghost" onclick="openFlow()">사진으로 주문</button>
       </div>
+      <a href="#experts" class="hero-exp-link easy-only">직접 하기 어렵다면? <b>금손 작가에게 맡기기 →</b></a>
       <div class="trust">
         <div class="easy-only"><b>AI 초안</b><span>1분 안에 4개</span></div>
         <div class="pro-only"><b>6종+점토</b><span>도형 조합과 조각</span></div>
@@ -615,6 +733,59 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
     <div class="ai-foot">
       <span>AI 초안은 바로 출력하지 않아요. 스튜디오에서 다듬거나 전문가 검수를 거쳐 출력해요.</span>
       <span>기존 만화·게임 캐릭터 이름은 만들 수 없어요.</span>
+    </div>
+  </section>
+
+  <section id="experts">
+    <div class="sec-h col">
+      <div>
+        <span class="eyebrow easy-only">전문가 의뢰</span>
+        <span class="eyebrow pro-only">의뢰 마켓 · PRO</span>
+        <h2 class="easy-only" style="margin-top:12px">금손 작가에게 맡기기</h2>
+        <h2 class="pro-only" style="margin-top:12px">의뢰 받기</h2>
+        <p class="sub easy-only">그림 한 장이나 AI 초안만 있으면 돼요. 작가가 다듬고 피규랩이 출력해요.</p>
+        <p class="sub pro-only">손님 의뢰에 견적을 내고, 완성하면 수익을 받아요.</p>
+      </div>
+      <div class="exp-acts">
+        <button type="button" class="exp-my-link" onclick="openMyRequests()">내 의뢰 <i id="myReqCount">0</i></button>
+        <button type="button" class="btn btn-primary btn-sm easy-only" onclick="openReqModal()">여러 작가에게 견적 받기</button>
+      </div>
+    </div>
+
+    <!-- 전문가 모드: 의뢰 게시판 (먼저 표시) -->
+    <div class="pro-only" id="proBoardWrap">
+      <div class="pro-sum">
+        <div class="ps hl"><span>이번 달 수익</span><b>₩1,240,000*</b></div>
+        <div class="ps"><span>진행 중</span><b>3건</b></div>
+        <div class="ps"><span>평점</span><b>★4.8</b></div>
+        <div class="ps-note">* 작가·견적·수익 수치는 시안용 예시예요.</div>
+      </div>
+      <div class="board-list" id="proBoardList"></div>
+      <h3 class="exp-subh">함께 활동 중인 금손 작가</h3>
+    </div>
+
+    <div class="exp-chips" id="expFilterChips" role="tablist" aria-label="전문 분야 필터">
+      <button type="button" class="on" data-cat="전체">전체</button>
+      <button type="button" data-cat="SD 2등신">SD 2등신</button>
+      <button type="button" data-cat="실사형">실사형</button>
+      <button type="button" data-cat="메카">메카</button>
+      <button type="button" data-cat="동물">동물</button>
+      <button type="button" data-cat="흉상">흉상</button>
+    </div>
+    <div class="exp-grid" id="expGrid"></div>
+
+    <div class="exp-how">
+      <div class="exp-how-h">이렇게 진행돼요</div>
+      <div class="exp-how-steps">
+        <div class="exp-how-st"><i>1</i><span>의뢰서 작성</span></div>
+        <div class="exp-how-st"><i>2</i><span>작가 견적·선택</span></div>
+        <div class="exp-how-st"><i>3</i><span>3D 시안 확인(수정 2회)</span></div>
+        <div class="exp-how-st"><i>4</i><span>출력·배송</span></div>
+      </div>
+      <div class="exp-escrow">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        결제 금액은 완성 확인 때까지 피규랩이 맡아 둬요.
+      </div>
     </div>
   </section>
 
@@ -728,14 +899,14 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
   </section>
 
 
-  <div class="footer">* 가격·정밀도·수익 배분율·작품·투표 수는 시안용 예시 값이에요. 실제 장비와 원가를 정한 뒤 바꿔야 해요.<br>* AI 생성 기능은 시안용 시뮬레이션이에요.<br>타인의 사진이나 캐릭터 저작물은 본인 동의·권리가 있을 때만 주문할 수 있어요.<br>명예의 전당 작품은 운영팀 검수 후 공개돼요. 다른 회사의 캐릭터·상표를 베낀 작품은 올릴 수 없어요.</div>
+  <div class="footer">* 가격·정밀도·수익 배분율·작품·투표 수는 시안용 예시 값이에요. 실제 장비와 원가를 정한 뒤 바꿔야 해요.<br>* AI 생성 기능은 시안용 시뮬레이션이에요.<br>* 작가·견적·수익 수치는 시안용 예시예요.<br>타인의 사진이나 캐릭터 저작물은 본인 동의·권리가 있을 때만 주문할 수 있어요.<br>명예의 전당 작품은 운영팀 검수 후 공개돼요. 다른 회사의 캐릭터·상표를 베낀 작품은 올릴 수 없어요.</div>
 </main>
 
 <nav class="tabbar">
   <button class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>홈</button>
   <button onclick="location.hash='hall'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>전당</button>
   <button onclick="onPlusBtn()" aria-label="만들기"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-  <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>주문</button>
+  <button onclick="openMyRequests()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>주문</button>
   <button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>내 정보</button>
 </nav>
 
@@ -905,6 +1076,44 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
       <button type="button" class="modal-x" onclick="closeAiSheet()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="aiModalBody"></div>
+  </div>
+</div>
+
+<!-- 의뢰서 시트 -->
+<div class="modal-bg" id="reqModal" role="dialog" aria-modal="true" aria-label="작가 의뢰서 작성" onclick="if(event.target===this)closeReqModal()">
+  <div class="modal">
+    <div class="modal-h">
+      <h3 id="reqModalTitle">의뢰서 작성</h3>
+      <button type="button" class="modal-x" onclick="closeReqModal()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="req-steps" id="reqSteps">
+      <span class="req-st on">1. 무엇을</span>
+      <span class="req-st">2. 어떻게</span>
+      <span class="req-st">3. 확인</span>
+    </div>
+    <div id="reqModalBody"></div>
+  </div>
+</div>
+
+<!-- 내 의뢰 시트 -->
+<div class="modal-bg" id="myReqModal" role="dialog" aria-modal="true" aria-label="내 의뢰 목록" onclick="if(event.target===this)closeMyRequests()">
+  <div class="modal">
+    <div class="modal-h">
+      <h3>내 의뢰</h3>
+      <button type="button" class="modal-x" onclick="closeMyRequests()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="myReqBody"></div>
+  </div>
+</div>
+
+<!-- 견적 보내기 시트 (PRO) -->
+<div class="modal-bg" id="quoteModal" role="dialog" aria-modal="true" aria-label="견적 보내기" onclick="if(event.target===this)closeQuoteModal()">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-h">
+      <h3>견적 보내기</h3>
+      <button type="button" class="modal-x" onclick="closeQuoteModal()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="quoteModalBody"></div>
   </div>
 </div>
 
@@ -1132,6 +1341,625 @@ function pickAiDraftOrder(i){
   closeAiSheet();
   startOwnOrder(d.img,aiLastName);
 }
+
+// ---------- 전문가에게 맡기기 (의뢰 · 견적 · 내 의뢰 시뮬레이션) ----------
+// TODO: 실제 서버·결제(에스크로) 연결
+const REQ_STORAGE_KEY='figlab-requests';
+const PRO_QUOTES_KEY='figlab-pro-quotes';
+const REQ_STAGES=['견적 대기','견적 도착','작업 중','시안 확인','출력 중','배송'];
+const EXPERTS=[
+  {id:'haru',name:'하루공방',spec:'SD 2등신',tags:['SD 2등신','동물'],rating:'4.9',done:142,start:'모델링 8만 원부터',baseP:80000,days:'7일',workId:'peng',intro:'귀여운 2등신 비율과 표정 디테일이 자신 있어요.'},
+  {id:'sculptjin',name:'스컬프진',spec:'실사형',tags:['실사형','흉상'],rating:'4.8',done:96,start:'모델링 13만 원부터',baseP:130000,days:'10일',workId:'doll',intro:'인물 특징과 옷 주름을 자연스럽게 살려 드려요.'},
+  {id:'mechak',name:'메카장인K',spec:'메카',tags:['메카'],rating:'4.9',done:118,start:'모델링 11만 원부터',baseP:110000,days:'9일',workId:'robot',intro:'각진 장갑과 파츠 분할 출력을 깔끔하게 맞혀요.'},
+  {id:'nyang',name:'냥멍아틀리에',spec:'동물',tags:['동물','SD 2등신'],rating:'4.8',done:164,start:'모델링 7만 원부터',baseP:70000,days:'6일',workId:'cat',intro:'반려동물 털결과 포즈를 사진 그대로 빚어요.'},
+  {id:'forest',name:'숲속조형가',spec:'판타지',tags:['판타지','SD 2등신'],rating:'4.7',done:73,start:'모델링 10만 원부터',baseP:100000,days:'8일',workId:'mush',intro:'소품과 받침대 디오라마까지 한 번에 만들어요.'},
+  {id:'hyun',name:'마스터현',spec:'흉상',tags:['흉상','실사형'],rating:'4.6',done:61,start:'모델링 15만 원부터',baseP:150000,days:'12일',workId:'bust',intro:'고정밀 8K 레진 출력용 흉상 조각 전문이에요.'}
+];
+const PRO_BOARD_DEMO=[
+  {id:'pb1',title:'우주복 입은 우리 집 치즈냥이',style:'동물',size:'15cm',paint:'작가 풀 도색',budget:22,deadline:'2주',quotes:3},
+  {id:'pb2',title:'결혼 기념 커플 2등신 피규어',style:'SD 2등신',size:'10cm',paint:'기본 도색',budget:16,deadline:'2주',quotes:4},
+  {id:'pb3',title:'오리지널 중장갑 로봇 파일럿',style:'메카',size:'20cm',paint:'무도색+DIY 키트',budget:25,deadline:'한 달',quotes:2},
+  {id:'pb4',title:'갑옷 입은 오리지널 기사 흉상',style:'실사형',size:'20cm',paint:'기본 도색',budget:32,deadline:'한 달',quotes:1},
+  {id:'pb5',title:'산책하는 웰시코기 책상 미니어처',style:'동물',size:'10cm',paint:'무도색+DIY 키트',budget:11,deadline:'1주',quotes:5}
+];
+const STYLE_TO_WORK={'SD 2등신':'peng','실사형':'doll','메카':'robot','동물':'cat','흉상':'bust','판타지':'mush','기타':'dino'};
+
+let expFilter='전체';
+let reqList=[];
+let proSentQuotes={};
+let reqDraft=null;
+let quoteTarget=null;
+const reqTimers=new Map();
+
+function loadRequests(){
+  try{const raw=localStorage.getItem(REQ_STORAGE_KEY);reqList=raw?JSON.parse(raw):[];if(!Array.isArray(reqList))reqList=[]}catch{reqList=[]}
+  try{const pq=localStorage.getItem(PRO_QUOTES_KEY);proSentQuotes=pq?JSON.parse(pq):{};if(!proSentQuotes||typeof proSentQuotes!=='object')proSentQuotes={}}catch{proSentQuotes={}}
+}
+function saveRequests(){
+  try{localStorage.setItem(REQ_STORAGE_KEY,JSON.stringify(reqList))}
+  catch{
+    try{const slim=reqList.map(r=>({...r,images:[]}));localStorage.setItem(REQ_STORAGE_KEY,JSON.stringify(slim))}catch{}
+  }
+  updateMyReqBadge();
+}
+function saveProQuotes(){
+  try{localStorage.setItem(PRO_QUOTES_KEY,JSON.stringify(proSentQuotes))}catch{}
+}
+function syncBodyLock(){
+  const anyOpen=document.querySelector('.flow.on,.studio.on,.modal-bg.on');
+  document.body.style.overflow=anyOpen?'hidden':'';
+}
+function updateMyReqBadge(){
+  const el=document.getElementById('myReqCount');
+  if(el)el.textContent=String(reqList.length);
+}
+function getThumbUrl(workId){
+  return typeof window.thumbFor==='function'?window.thumbFor(workId):'';
+}
+function renderExperts(){
+  const grid=document.getElementById('expGrid');if(!grid)return;
+  const list=expFilter==='전체'?EXPERTS:EXPERTS.filter(e=>e.spec===expFilter||e.tags.includes(expFilter));
+  grid.innerHTML=list.map(e=>{
+    const src=getThumbUrl(e.workId);
+    return `<article class="exp-card">
+      <div class="im">${src?`<img src="${src}" alt="${escHtml(e.name)} 대표작">`:''}<span class="sp">${escHtml(e.spec)}</span></div>
+      <div class="bd">
+        <div class="nm-row"><b>${escHtml(e.name)}</b><span class="rt"><em>★</em>${e.rating} · ${e.done}건</span></div>
+        <div class="info"><strong>${escHtml(e.start)}</strong><span>평균 작업 ${escHtml(e.days)}</span></div>
+        <button type="button" class="btn btn-dark btn-sm" onclick="openReqModal({artistId:'${e.id}'})">의뢰하기</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+document.querySelectorAll('#expFilterChips button').forEach(b=>b.addEventListener('click',()=>{
+  b.parentElement.querySelector('.on')?.classList.remove('on');
+  b.classList.add('on');expFilter=b.dataset.cat||'전체';renderExperts();
+}));
+
+function getPublicBoardItems(){
+  const userPub=reqList.filter(r=>!r.artistId).map(r=>({
+    id:r.id,title:r.title,style:r.style,size:r.size,paint:r.paint,budget:r.budget,deadline:r.deadline,
+    quotes:(r.quotes?r.quotes.length:0),isMine:true
+  }));
+  return [...userPub,...PRO_BOARD_DEMO];
+}
+function renderProBoard(){
+  const host=document.getElementById('proBoardList');if(!host)return;
+  const items=getPublicBoardItems();
+  host.innerHTML=items.map(item=>{
+    const sent=proSentQuotes[item.id];
+    const qCnt=item.quotes+(sent&&!item.isMine?1:0);
+    return `<article class="b-card">
+      <div class="bt"><b>${escHtml(item.title)}</b>${sent?'<span class="b-tag sent">견적 보냄</span>':item.isMine?'<span class="b-tag mine">내 공개 의뢰</span>':''}</div>
+      <div class="b-tags">
+        <span class="b-tag">${escHtml(item.style)}</span>
+        <span class="b-tag">${escHtml(item.size)}</span>
+        <span class="b-tag">${escHtml(item.paint)}</span>
+      </div>
+      <div class="b-meta">
+        <span>예산 <strong>${item.budget}만 원</strong></span>
+        <span>희망 마감 <strong>${escHtml(item.deadline)}</strong></span>
+      </div>
+      <div class="b-foot">
+        <span>현재 견적 ${qCnt}건${sent?` · 내 견적 ${won(sent.price)}`:''}</span>
+        <button type="button" class="btn ${sent?'btn-ghost':'btn-primary'} btn-sm" onclick="openQuoteModal('${item.id}')">${sent?'견적 다시 보기':'견적 보내기'}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// 의뢰서 모달 (#reqModal)
+function calcReqEstimate(size,paint){
+  const base={'10cm':70000,'15cm':100000,'20cm':140000,'30cm':210000}[size]||100000;
+  const add={'무도색+DIY 키트':0,'기본 도색':40000,'작가 풀 도색':90000}[paint]||0;
+  return [base+add,base+add+40000];
+}
+function openReqModal(opts={}){
+  const artist=opts.artistId?EXPERTS.find(e=>e.id===opts.artistId):null;
+  const initStyle=artist&&['SD 2등신','실사형','메카','동물'].includes(artist.spec)?artist.spec:'SD 2등신';
+  reqDraft={
+    step:0,
+    artistId:artist?artist.id:null,
+    artistName:artist?artist.name:null,
+    title:opts.prefillTitle||'',
+    desc:'',
+    images:opts.attachImg?[{src:opts.attachImg,label:opts.attachLabel||'첨부'}]:[],
+    size:'15cm',
+    style:initStyle,
+    paint:'기본 도색',
+    budget:15,
+    deadline:'2주',
+    chkOwn:false,
+    chkRight:false,
+    warn:''
+  };
+  document.getElementById('reqModalTitle').textContent=artist?`${artist.name}에게 의뢰`:'여러 작가에게 견적 받기';
+  document.getElementById('reqModal').classList.add('on');
+  syncBodyLock();
+  renderReqStep();
+}
+function closeReqModal(){
+  document.getElementById('reqModal').classList.remove('on');
+  syncBodyLock();
+}
+function clearReqArtist(){
+  if(!reqDraft)return;
+  reqDraft.artistId=null;reqDraft.artistName=null;
+  document.getElementById('reqModalTitle').textContent='여러 작가에게 견적 받기';
+  renderReqStep();
+}
+function resizeImageFile(file,cb){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const max=320,sc=Math.min(1,max/Math.max(im.width||1,im.height||1));
+      const cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      cb(cv.toDataURL('image/jpeg',.76));
+    };
+    im.onerror=()=>cb(rd.result);
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function reqAddFiles(files){
+  if(!reqDraft||!files||!files.length)return;
+  const remain=3-reqDraft.images.length;
+  if(remain<=0){toast('참고 이미지는 최대 3장까지 올릴 수 있어요');return}
+  [...files].slice(0,remain).forEach(f=>{
+    resizeImageFile(f,src=>{
+      if(!reqDraft||reqDraft.images.length>=3)return;
+      reqDraft.images.push({src,label:f.name});
+      renderReqStep();
+    });
+  });
+}
+function reqAttachAi(){
+  if(!aiLastDrafts||!aiLastDrafts.length){toast('먼저 AI로 초안을 만들어 보세요');return}
+  if(!reqDraft)return;
+  if(reqDraft.images.length>=3){toast('참고 이미지는 최대 3장까지 올릴 수 있어요');return}
+  const src=aiLastDrafts[0].img;
+  if(reqDraft.images.some(x=>x.src===src)){toast('이미 AI 초안이 첨부돼 있어요');return}
+  reqDraft.images.push({src,label:'AI 초안'});
+  if(!reqDraft.title&&aiLastName)reqDraft.title=aiLastName;
+  toast('AI 초안을 첨부했어요');
+  renderReqStep();
+}
+function reqRemoveImg(idx){
+  if(!reqDraft)return;
+  reqDraft.images.splice(idx,1);
+  renderReqStep();
+}
+function findBannedWord(text){
+  const s=String(text||'');
+  return AI_BANNED.find(w=>s.includes(w))||null;
+}
+function reqNextStep(){
+  if(!reqDraft)return;
+  if(reqDraft.step===0){
+    const t=document.getElementById('reqTitle');
+    const d=document.getElementById('reqDesc');
+    if(t)reqDraft.title=t.value.trim();
+    if(d)reqDraft.desc=d.value.trim();
+    if(!reqDraft.title){toast('의뢰 제목을 적어 주세요');t?.focus();return}
+    if(!reqDraft.desc){toast('원하는 모습을 짧게 설명해 주세요');d?.focus();return}
+    const ban=findBannedWord(reqDraft.title+' '+reqDraft.desc);
+    if(ban){
+      reqDraft.warn=`‘${ban}’ 같은 기존 만화·게임 캐릭터는 저작권 때문에 의뢰할 수 없어요. 나만의 오리지널 캐릭터로 적어 주세요.`;
+      renderReqStep();
+      toast('기존 캐릭터는 의뢰할 수 없어요');
+      return;
+    }
+    reqDraft.warn='';
+    reqDraft.step=1;renderReqStep();
+  }else if(reqDraft.step===1){
+    reqDraft.step=2;renderReqStep();
+  }else{
+    submitReq();
+  }
+}
+function reqPrevStep(){
+  if(!reqDraft||reqDraft.step===0)return;
+  reqDraft.step--;renderReqStep();
+}
+function setReqOpt(k,v){
+  if(!reqDraft)return;
+  reqDraft[k]=v;renderReqStep();
+}
+function setReqBudget(v){
+  if(!reqDraft)return;
+  reqDraft.budget=+v;
+  const out=document.getElementById('reqBudgetVal');
+  if(out)out.textContent=reqDraft.budget+'만 원';
+}
+function toggleReqChk(k,checked){
+  if(!reqDraft)return;
+  reqDraft[k]=checked;
+  const btn=document.getElementById('reqSubmitBtn');
+  if(btn)btn.disabled=!(reqDraft.chkOwn&&reqDraft.chkRight);
+}
+function renderReqStep(){
+  if(!reqDraft)return;
+  const st=reqDraft.step;
+  document.querySelectorAll('#reqSteps .req-st').forEach((el,i)=>{
+    el.classList.toggle('done',i<st);
+    el.classList.toggle('on',i===st);
+  });
+  const body=document.getElementById('reqModalBody');if(!body)return;
+  const targetBar=`<div class="req-target">
+    <span>${reqDraft.artistName?`지정 작가 · <b>${escHtml(reqDraft.artistName)}</b>`:'<b>공개 의뢰</b> · 여러 작가가 견적을 보내요'}</span>
+    ${reqDraft.artistName?'<button type="button" onclick="clearReqArtist()">공개로 바꾸기</button>':''}
+  </div>`;
+
+  if(st===0){
+    body.innerHTML=`${targetBar}
+      ${reqDraft.warn?`<div class="ai-warn" style="margin-bottom:14px"><b>기존 캐릭터는 의뢰할 수 없어요</b>${escHtml(reqDraft.warn)}</div>`:''}
+      <div class="req-field">
+        <label class="fl" for="reqTitle">의뢰 제목</label>
+        <input id="reqTitle" class="ai-inp" type="text" maxlength="40" placeholder="예: 우주복 입은 우리 집 고양이" value="${escHtml(reqDraft.title)}" oninput="if(reqDraft)reqDraft.title=this.value">
+      </div>
+      <div class="req-field">
+        <label class="fl" for="reqDesc">어떤 모습으로 만들까요?</label>
+        <textarea id="reqDesc" class="req-ta" maxlength="300" placeholder="예: 우리 집 고양이가 우주복 입은 모습, 앉아 있는 자세" oninput="if(reqDraft)reqDraft.desc=this.value">${escHtml(reqDraft.desc)}</textarea>
+      </div>
+      <div class="req-field">
+        <label class="fl">참고 이미지 (선택 · 최대 3장)</label>
+        <div class="req-up-row">
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer"><input type="file" accept="image/*" multiple hidden onchange="reqAddFiles(this.files);this.value=''">사진 올리기 (${reqDraft.images.length}/3)</label>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="reqAttachAi()">AI 초안 첨부</button>
+        </div>
+        ${reqDraft.images.length?`<div class="req-imgs">${reqDraft.images.map((im,i)=>`<div class="req-img"><img src="${im.src}" alt="참고 이미지 ${i+1}"><button type="button" onclick="reqRemoveImg(${i})" aria-label="삭제">×</button></div>`).join('')}</div>`:''}
+      </div>
+      <div class="req-acts">
+        <button type="button" class="btn btn-dark" onclick="reqNextStep()">다음</button>
+      </div>`;
+  }else if(st===1){
+    body.innerHTML=`${targetBar}
+      <div class="req-field">
+        <label class="fl">크기</label>
+        <div class="req-pills">${['10cm','15cm','20cm','30cm'].map(v=>`<button type="button" class="${reqDraft.size===v?'on':''}" onclick="setReqOpt('size','${v}')">${v}</button>`).join('')}</div>
+      </div>
+      <div class="req-field">
+        <label class="fl">스타일</label>
+        <div class="req-pills">${['SD 2등신','실사형','메카','동물','기타'].map(v=>`<button type="button" class="${reqDraft.style===v?'on':''}" onclick="setReqOpt('style','${v}')">${v}</button>`).join('')}</div>
+      </div>
+      <div class="req-field">
+        <label class="fl">도색</label>
+        <div class="req-pills">${['무도색+DIY 키트','기본 도색','작가 풀 도색'].map(v=>`<button type="button" class="${reqDraft.paint===v?'on':''}" onclick="setReqOpt('paint','${v}')">${v}</button>`).join('')}</div>
+      </div>
+      <div class="req-field">
+        <label class="fl" for="reqBudget">예산 범위 (5만~50만 원)</label>
+        <div class="req-budget">
+          <input id="reqBudget" type="range" min="5" max="50" step="1" value="${reqDraft.budget}" oninput="setReqBudget(this.value)">
+          <b id="reqBudgetVal">${reqDraft.budget}만 원</b>
+        </div>
+      </div>
+      <div class="req-field">
+        <label class="fl">희망 기간</label>
+        <div class="req-pills">${['1주','2주','한 달'].map(v=>`<button type="button" class="${reqDraft.deadline===v?'on':''}" onclick="setReqOpt('deadline','${v}')">${v}</button>`).join('')}</div>
+      </div>
+      <div class="req-acts">
+        <button type="button" class="btn btn-ghost" onclick="reqPrevStep()">이전</button>
+        <button type="button" class="btn btn-dark" onclick="reqNextStep()">다음</button>
+      </div>`;
+  }else{
+    const [minE,maxE]=calcReqEstimate(reqDraft.size,reqDraft.paint);
+    body.innerHTML=`
+      <div class="sum" style="margin-top:0">
+        <div class="row"><span>의뢰 방식</span><b>${reqDraft.artistName?escHtml(reqDraft.artistName)+' 지정':'공개 의뢰 (여러 작가 견적)'}</b></div>
+        <div class="row"><span>제목</span><b>${escHtml(reqDraft.title)}</b></div>
+        <div class="row"><span>크기 · 스타일</span><b>${escHtml(reqDraft.size)} · ${escHtml(reqDraft.style)}</b></div>
+        <div class="row"><span>도색</span><b>${escHtml(reqDraft.paint)}</b></div>
+        <div class="row"><span>예산 · 기간</span><b>${reqDraft.budget}만 원 · ${escHtml(reqDraft.deadline)}</b></div>
+        <div class="row"><span>참고 이미지</span><b>${reqDraft.images.length}장</b></div>
+      </div>
+      <div class="req-est">
+        <span>예상 금액 범위</span>
+        <b>${won(minE)} ~ ${won(maxE)}</b>
+      </div>
+      <label class="req-chk"><input type="checkbox" ${reqDraft.chkOwn?'checked':''} onchange="toggleReqChk('chkOwn',this.checked)"><span>기존 만화·게임 캐릭터가 아닌 제 캐릭터예요</span></label>
+      <label class="req-chk"><input type="checkbox" ${reqDraft.chkRight?'checked':''} onchange="toggleReqChk('chkRight',this.checked)"><span>참고 이미지는 제가 쓸 권리가 있어요</span></label>
+      <div class="req-acts">
+        <button type="button" class="btn btn-ghost" onclick="reqPrevStep()">이전</button>
+        <button type="button" id="reqSubmitBtn" class="btn btn-primary" ${reqDraft.chkOwn&&reqDraft.chkRight?'':'disabled'} onclick="reqNextStep()">의뢰 보내기</button>
+      </div>`;
+  }
+}
+
+function buildSimulatedQuotes(req){
+  const [minE]=calcReqEstimate(req.size,req.paint);
+  let pool=[];
+  if(req.artistId){
+    const chosen=EXPERTS.find(e=>e.id===req.artistId);
+    const others=EXPERTS.filter(e=>e.id!==req.artistId).slice(0,1);
+    pool=chosen?[chosen,...others]:EXPERTS.slice(0,2);
+  }else{
+    const matched=EXPERTS.filter(e=>e.spec===req.style||e.tags.includes(req.style));
+    const rest=EXPERTS.filter(e=>!matched.includes(e));
+    pool=[...matched,...rest].slice(0,3);
+  }
+  const notes=[
+    '참고해 주신 분위기 그대로 귀엽고 탄탄하게 빚어 드릴게요.',
+    '출력할 때 부러지지 않게 두께까지 꼼꼼히 점검해 드려요.',
+    '비슷한 스타일 작업 경험이 많아요. 1차 시안 빠르게 보내 드릴게요.'
+  ];
+  return pool.map((a,i)=>({
+    artistId:a.id,
+    artistName:a.name,
+    spec:a.spec,
+    rating:a.rating,
+    workId:a.workId,
+    price:Math.max(70000,Math.round((minE+(i-1)*12000)/1000)*1000),
+    days:a.days,
+    note:notes[i%notes.length]
+  }));
+}
+function scheduleQuotes(reqId){
+  if(reqTimers.has(reqId))return;
+  const h=setTimeout(()=>{
+    reqTimers.delete(reqId);
+    const r=reqList.find(x=>x.id===reqId);
+    if(!r||r.stage!==0)return;
+    r.quotes=buildSimulatedQuotes(r);
+    r.stage=1;
+    saveRequests();
+    renderProBoard();
+    if(document.getElementById('myReqModal').classList.contains('on'))renderMyRequests();
+    toast(`‘${r.title}’에 작가 견적 ${r.quotes.length}건이 도착했어요`);
+  },3000);
+  reqTimers.set(reqId,h);
+}
+function submitReq(){
+  if(!reqDraft)return;
+  if(!(reqDraft.chkOwn&&reqDraft.chkRight)){toast('필수 항목 2개에 동의해 주세요');return}
+  const ban=findBannedWord(reqDraft.title+' '+reqDraft.desc);
+  if(ban){toast('기존 캐릭터는 의뢰할 수 없어요');return}
+  const artist=reqDraft.artistId?EXPERTS.find(e=>e.id===reqDraft.artistId):null;
+  const req={
+    id:'req_'+Date.now(),
+    title:reqDraft.title,
+    desc:reqDraft.desc,
+    artistId:reqDraft.artistId,
+    artistName:reqDraft.artistName,
+    workId:artist?artist.workId:(STYLE_TO_WORK[reqDraft.style]||'cat'),
+    size:reqDraft.size,
+    style:reqDraft.style,
+    paint:reqDraft.paint,
+    budget:reqDraft.budget,
+    deadline:reqDraft.deadline,
+    images:reqDraft.images.slice(0,3),
+    stage:0,
+    quotes:[],
+    chosen:null,
+    revisionsLeft:2,
+    messages:[],
+    createdAt:Date.now()
+  };
+  reqList.unshift(req);
+  saveRequests();
+  renderProBoard();
+  closeReqModal();
+  toast('의뢰를 보냈어요. 잠시 뒤 작가 견적이 도착해요');
+  scheduleQuotes(req.id);
+  openMyRequests();
+}
+
+// 내 의뢰 시트 (#myReqModal)
+function openMyRequests(){
+  document.getElementById('myReqModal').classList.add('on');
+  syncBodyLock();
+  renderMyRequests();
+}
+function closeMyRequests(){
+  document.getElementById('myReqModal').classList.remove('on');
+  syncBodyLock();
+}
+function chooseQuote(reqId,qIdx){
+  const r=reqList.find(x=>x.id===reqId);if(!r||!r.quotes[qIdx])return;
+  const q=r.quotes[qIdx];
+  r.chosen=q;
+  r.workId=q.workId||r.workId;
+  r.stage=2;
+  r.messages=[{role:'artist',text:`안녕하세요, ${q.artistName}입니다! 의뢰 감사해요. 작업 시작할게요.`}];
+  saveRequests();
+  renderMyRequests();
+  toast(`${q.artistName} 작가로 정했어요. 작업을 시작해요`);
+}
+function advanceReqStage(reqId){
+  const r=reqList.find(x=>x.id===reqId);if(!r)return;
+  if(r.stage<REQ_STAGES.length-1){
+    r.stage++;
+    if(r.stage===3){
+      r.messages.push({role:'artist',text:'3D 시안이 나왔어요! 확인하시고 수정할 부분을 알려 주세요.'});
+    }else if(r.stage===5){
+      r.messages.push({role:'artist',text:'출력과 포장을 마치고 발송했어요!'});
+    }
+    saveRequests();
+    renderMyRequests();
+    toast(`‘${REQ_STAGES[r.stage]}’ 단계로 넘어갔어요`);
+  }
+}
+function reqRequestRevision(reqId){
+  const r=reqList.find(x=>x.id===reqId);if(!r)return;
+  if(r.revisionsLeft<=0){toast('무료 수정 2회를 모두 썼어요');return}
+  r.revisionsLeft--;
+  r.messages.push({role:'me',text:'시안 조금만 다듬어 주세요! (수정 요청)'});
+  saveRequests();
+  renderMyRequests();
+  toast(`수정 요청을 보냈어요 (남은 ${r.revisionsLeft}회)`);
+  setTimeout(()=>{
+    const curR=reqList.find(x=>x.id===reqId);if(!curR)return;
+    curR.messages.push({role:'artist',text:'확인했어요! 반영해서 다시 보여 드릴게요'});
+    saveRequests();
+    if(document.getElementById('myReqModal').classList.contains('on'))renderMyRequests();
+  },1000);
+}
+function reqApproveDraft(reqId){
+  const r=reqList.find(x=>x.id===reqId);if(!r)return;
+  r.stage=4;
+  r.messages.push({role:'me',text:'좋아요, 이대로 출력해 주세요!'});
+  saveRequests();
+  renderMyRequests();
+  toast('시안을 확정했어요. 피규랩 출력을 시작해요');
+}
+function sendReqChat(reqId){
+  const inp=document.getElementById('chat_'+reqId);if(!inp)return;
+  const txt=inp.value.trim();if(!txt)return;
+  const r=reqList.find(x=>x.id===reqId);if(!r)return;
+  inp.value='';
+  r.messages.push({role:'me',text:txt});
+  saveRequests();
+  renderMyRequests();
+  setTimeout(()=>{
+    const curR=reqList.find(x=>x.id===reqId);if(!curR)return;
+    curR.messages.push({role:'artist',text:'확인했어요! 반영해서 다시 보여 드릴게요'});
+    saveRequests();
+    if(document.getElementById('myReqModal').classList.contains('on'))renderMyRequests();
+  },1000);
+}
+function renderMyRequests(){
+  const body=document.getElementById('myReqBody');if(!body)return;
+  if(!reqList.length){
+    body.innerHTML=`<div class="mr-empty">
+      <p>아직 보낸 의뢰가 없어요.<br>그림이나 AI 초안으로 금손 작가에게 맡겨 보세요.</p>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeMyRequests();openReqModal()">작가에게 의뢰하기</button>
+    </div>`;
+    return;
+  }
+  body.innerHTML=reqList.map(r=>{
+    const stName=REQ_STAGES[r.stage]||REQ_STAGES[0];
+    const badgeCls=r.stage===5?'done':r.stage>=1?'act':'';
+    const prog=REQ_STAGES.map((_,i)=>`<i class="${i<=r.stage?'on':''}"></i>`).join('');
+    let detail='';
+    if(r.stage===0){
+      detail=`<p style="font-size:13px;color:var(--ink-2)">작가들이 의뢰서를 보고 있어요… 약 3초 뒤 견적이 도착해요.</p>`;
+    }else if(r.stage===1){
+      detail=`<div style="font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:4px">도착한 견적 ${r.quotes.length}건</div>`+
+        r.quotes.map((q,idx)=>`<div class="mr-quote">
+          <div class="mr-quote-h"><b>${escHtml(q.artistName)} <small style="font-weight:600;color:var(--ink-3)">★${q.rating} · ${escHtml(q.days)}</small></b><b>${won(q.price)}</b></div>
+          <p>${escHtml(q.note)}</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="chooseQuote('${r.id}',${idx})">이 작가로 정하기</button>
+        </div>`).join('');
+    }else if(r.stage===2){
+      detail=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px">
+        <span><b>${escHtml(r.chosen?.artistName||'담당 작가')}</b> 작업 중 · ${won(r.chosen?.price||120000)} (${escHtml(r.chosen?.days||'7일')})</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="advanceReqStage('${r.id}')">다음 단계 보기</button>
+      </div>`;
+    }else if(r.stage===3){
+      const thumbSrc=getThumbUrl(r.workId);
+      detail=`<div class="mr-draft">
+        ${thumbSrc?`<img src="${thumbSrc}" alt="3D 시안 미리보기">`:''}
+        <div class="mr-draft-bd">
+          <div style="font-size:13px;font-weight:700">3D 시안이 도착했어요</div>
+          <div class="mr-draft-btns">
+            <button type="button" class="btn btn-ghost btn-sm" ${r.revisionsLeft<=0?'disabled':''} onclick="reqRequestRevision('${r.id}')">수정 요청(남은 ${r.revisionsLeft}회)</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="reqApproveDraft('${r.id}')">좋아요, 출력해 주세요</button>
+          </div>
+        </div>
+      </div>`;
+    }else if(r.stage===4){
+      detail=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px">
+        <span>피규랩에서 고정밀 레진 출력·후가공을 진행하고 있어요.</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="advanceReqStage('${r.id}')">다음 단계 보기</button>
+      </div>`;
+    }else{
+      detail=`<p style="font-size:13px;color:var(--ok);font-weight:700">배송이 시작됐어요! 받으신 뒤 완성 확인을 눌러 주세요.</p>`;
+    }
+
+    const chatHtml=r.stage>=2?`<div class="mr-chat">
+      <div class="mr-chat-h">${escHtml(r.chosen?.artistName||'담당 작가')}님과 대화</div>
+      <div class="mr-msgs">${(r.messages||[]).map(m=>`<div class="mr-bub ${m.role}">${escHtml(m.text)}</div>`).join('')}</div>
+      <div class="mr-chat-f">
+        <input id="chat_${r.id}" type="text" maxlength="100" placeholder="작가에게 메시지 보내기" onkeydown="if(event.key==='Enter')sendReqChat('${r.id}')">
+        <button type="button" class="btn btn-dark btn-sm" onclick="sendReqChat('${r.id}')">보내기</button>
+      </div>
+    </div>`:'';
+
+    return `<article class="mr-card">
+      <div class="mr-top">
+        <div>
+          <b>${escHtml(r.title)}</b>
+          <div class="mr-sub">${escHtml(r.style)} · ${escHtml(r.size)} · ${escHtml(r.paint)} · 예산 ${r.budget}만 원</div>
+        </div>
+        <span class="mr-badge ${badgeCls}">${stName}</span>
+      </div>
+      <div class="mr-prog">${prog}</div>
+      <div class="mr-prog-lbl"><span>견적 대기</span><span>시안 확인</span><span>배송</span></div>
+      ${detail}
+      ${chatHtml}
+    </article>`;
+  }).join('');
+  body.querySelectorAll('.mr-msgs').forEach(el=>{el.scrollTop=el.scrollHeight});
+}
+
+// PRO 견적 보내기 시트 (#quoteModal)
+function openQuoteModal(boardId){
+  const item=getPublicBoardItems().find(x=>x.id===boardId);
+  if(!item)return;
+  quoteTarget=item;
+  const prev=proSentQuotes[item.id];
+  const defPrice=prev?prev.price:item.budget*10000;
+  const defDays=prev?prev.days:'7일';
+  const defNote=prev?prev.note:'';
+  document.getElementById('quoteModalBody').innerHTML=`
+    <div class="req-target" style="margin-bottom:14px">
+      <span><b>${escHtml(item.title)}</b> · ${escHtml(item.style)} · ${escHtml(item.size)}</span>
+    </div>
+    <div class="req-field">
+      <label class="fl" for="qPrice">견적 금액 (원)</label>
+      <input id="qPrice" class="ai-inp" type="number" min="30000" step="10000" value="${defPrice}">
+    </div>
+    <div class="req-field">
+      <label class="fl" for="qDays">예상 작업 기간</label>
+      <input id="qDays" class="ai-inp" type="text" maxlength="20" placeholder="예: 7일" value="${escHtml(defDays)}">
+    </div>
+    <div class="req-field">
+      <label class="fl" for="qNote">손님께 한마디</label>
+      <textarea id="qNote" class="req-ta" style="min-height:76px" maxlength="160" placeholder="예: 비슷한 작업 경험이 많아요. 꼼꼼히 다듬어 드릴게요">${escHtml(defNote)}</textarea>
+    </div>
+    <div class="req-acts">
+      <button type="button" class="btn btn-ghost" onclick="closeQuoteModal()">취소</button>
+      <button type="button" class="btn btn-primary" onclick="submitProQuote()">견적 보내기</button>
+    </div>`;
+  document.getElementById('quoteModal').classList.add('on');
+  syncBodyLock();
+}
+function closeQuoteModal(){
+  document.getElementById('quoteModal').classList.remove('on');
+  syncBodyLock();
+}
+function submitProQuote(){
+  if(!quoteTarget)return;
+  const price=Math.max(10000,parseInt(document.getElementById('qPrice')?.value||'0',10)||0);
+  const days=(document.getElementById('qDays')?.value||'7일').trim()||'7일';
+  const note=(document.getElementById('qNote')?.value||'꼼꼼하게 작업해 드릴게요.').trim()||'꼼꼼하게 작업해 드릴게요.';
+  proSentQuotes[quoteTarget.id]={price,days,note,at:Date.now()};
+  saveProQuotes();
+  const mine=reqList.find(r=>r.id===quoteTarget.id);
+  if(mine&&mine.stage<=1){
+    const exIdx=mine.quotes.findIndex(q=>q.artistId==='pro_me');
+    const qObj={artistId:'pro_me',artistName:'내 공방 (PRO)',spec:mine.style,rating:'4.8',workId:mine.workId,price,days,note};
+    if(exIdx>=0)mine.quotes[exIdx]=qObj;else mine.quotes.push(qObj);
+    if(mine.stage===0)mine.stage=1;
+    saveRequests();
+  }
+  renderProBoard();
+  closeQuoteModal();
+  toast('견적을 보냈어요');
+}
+
+window.__onThumbsReady=()=>{
+  renderExperts();
+  if(document.getElementById('myReqModal').classList.contains('on'))renderMyRequests();
+};
+loadRequests();
+updateMyReqBadge();
+renderExperts();
+renderProBoard();
+reqList.forEach(r=>{if(r.stage===0)scheduleQuotes(r.id)});
+
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1272,6 +2100,8 @@ function thumb(parts,w=560,h=700){
   return TR.domElement.toDataURL('image/png');
 }
 WORKS.forEach(w=>w.img=thumb(w.parts));
+window.thumbFor=(id)=>{const w=WORKS.find(x=>x.id===id)||WORKS[0];return w.img||(w.img=thumb(w.parts))};
+if(window.__onThumbsReady)window.__onThumbsReady();
 const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
   crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   remix:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'};
@@ -1415,7 +2245,7 @@ function panelValues(){if(!sel)return;['X','Y','Z'].forEach((a,i)=>{const r=$('s
 function ui(){
   $('bUndo').disabled=!hist.length;$('bRedo').disabled=!fut.length;hud();
   const isEasy=document.documentElement.dataset.mode==='easy';
-  const easyTop=isEasy?`<div class="easy-card"><b>이렇게 만들어 보세요</b><p>① 도형을 누르면 생겨요 ② 끌어서 옮겨요 ③ 색을 골라요</p><button type="button" class="easy-ai-cta" onclick="toggleStudioAi(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8z"/></svg>AI에게 맡기기</button></div>`:'';
+  const easyTop=isEasy?`<div class="easy-card"><b>이렇게 만들어 보세요</b><p>① 도형을 누르면 생겨요 ② 끌어서 옮겨요 ③ 색을 골라요</p><button type="button" class="easy-ai-cta" onclick="toggleStudioAi(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8z"/></svg>AI에게 맡기기</button><button type="button" class="easy-exp-link" onclick="studioToExpert()">작가에게 맡기기 →</button></div>`:'';
   const proBot=isEasy?'':`<div class="pro-keys">Ctrl+Z 되돌리기 · Del 삭제 · D 복제 · M 좌우 복사</div>`;
   const kids=root.children,layers=`<h4>부품 <span>${kids.length}개</span></h4><div class="layers">${kids.map((m,i)=>`<button class="${m===sel?'sel':''}" onclick="sPick(${i})"><i style="background:${m.userData.c}"></i>${LABEL[m.userData.t]} ${i+1}</button>`).join('')}</div>`;
   if(sculptMode&&sel){$('sPanel').innerHTML=`<div class="nm"><i style="background:${sel.userData.c}"></i>점토 조각</div>
@@ -1602,6 +2432,13 @@ window.sToOrder=()=>{const n=$('sName').value||'이름 없는 작품';closeStudi
 window.sToHall=()=>{const n=$('sName').value||'이름 없는 작품';
   WORKS.unshift({id:'my'+Date.now(),title:n,by:'나',v:0,rx:0,parts:ser(),img:thumb(ser()),isNew:1,mine:1,cand:1});
   renderHall();closeStudio();location.hash='hall';toast('후보작으로 올렸어요. 검수가 끝나면 투표가 시작돼요')};
+window.studioToExpert=()=>{
+  const parts=root&&root.children.length?ser():DOLL;
+  const img=thumb(parts,420,420);
+  const nm=($('sName')?.value||'').trim();
+  closeStudio();
+  if(typeof window.openReqModal==='function')window.openReqModal({attachImg:img,attachLabel:'스튜디오 작업',prefillTitle:nm&&nm!=='이름 없는 작품'?nm:''});
+};
 
 // 시안 미리보기용 주소: ?studio=작품id 또는 1, &sel=부품번호, &done=1
 const q=new URLSearchParams(location.search);
