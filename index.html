@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0F12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -604,7 +604,7 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .req-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
 .req-st{font-size:12px;font-weight:700;color:var(--ink-3);padding-bottom:6px;border-bottom:2px solid var(--line);text-align:center}
 .req-st.on{color:var(--ink);border-color:var(--ink)}
-.req-st.done{color:var(--ok);border-color:var(--ok)}
+.req-st.done{color:var(--ok);border-color:var(--ok);padding-top:0;text-align:center}
 .req-target{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;margin-bottom:14px}
 .req-target button{font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 .req-field{margin-bottom:14px}
@@ -634,7 +634,7 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .mr-sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
 .mr-badge{flex:none;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .mr-badge.act{background:var(--brand-soft);border-color:transparent;color:var(--brand-text)}
-.mr-badge.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:transparent;color:var(--ok)}
+.mr-badge.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:transparent;color:var(--ok);padding-top:0;text-align:inherit}
 .mr-prog{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 4px}
 .mr-prog i{height:4px;border-radius:4px;background:var(--line)}
 .mr-prog i.on{background:var(--ink)}
@@ -2014,7 +2014,7 @@ function renderMyRequests(){
         <button type="button" class="btn btn-ghost btn-sm" onclick="advanceReqStage('${r.id}')">다음 단계 보기</button>
       </div>`;
     }else if(r.stage===3){
-      const thumbSrc=getThumbUrl(r.workId);
+      const thumbSrc=(r.images&&r.images[0]&&r.images[0].src)||getThumbUrl(r.workId);
       detail=`<div class="mr-draft">
         ${thumbSrc?`<img src="${thumbSrc}" alt="3D 시안 미리보기">`:''}
         <div class="mr-draft-bd">
