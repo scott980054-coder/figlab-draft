@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
-<head><meta name="build" content="figlab-v16">
+<head><meta name="build" content="figlab-v17">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -372,9 +372,9 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .modal-h h3{font-size:21px;letter-spacing:-.03em}
 .modal-x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3)}
 .modal-x:hover{background:var(--bg)}
-.wk .im.spin-ok{cursor:grab}
-.wk .im .spin-b{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;transition:background var(--t)}
-.wk .im .spin-b:hover{background:rgba(0,0,0,.8)}
+.wk .im.spin-ok,.exp-card .im.spin-ok{cursor:pointer}.hq-card{cursor:zoom-in}.spin-modal-photo .spin-ctl,.spin-modal-photo .spin-hint{display:none!important}
+.wk .im .spin-b,.exp-card .im .spin-b{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;transition:background var(--t)}
+.wk .im .spin-b:hover,.exp-card .im .spin-b:hover{background:rgba(0,0,0,.8)}
 #spinModal .modal{max-width:520px;padding:20px}
 .spin-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-m);overflow:hidden;background:#17191E;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .spin-stage.drag{cursor:grabbing}
@@ -1067,7 +1067,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
 
   <section id="showcase">
     <div class="sec-h"><div><span class="eyebrow">정밀 제작 예시</span><h2 style="margin-top:12px">손질하고 칠하면 이렇게 돼요</h2><p class="sub">정밀하게 맡기면 받을 수 있는 완성도예요.</p></div></div>
-    <div class="hq-grid"><figure class="hq-card"><img src="img/hq_knight_cat.webp" alt="고양이 기사 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>고양이 기사</b><span>SD 2.5등신 · 12cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_space_bear.webp" alt="우주복 곰 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>우주복 곰</b><span>SD 3등신 · 15cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_forest_girl.webp" alt="숲의 정령 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>숲의 정령</b><span>스케일 7등신 · 18cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_baby_dragon.webp" alt="아기 용 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>아기 용</b><span>디오라마 받침 · 12cm</span></figcaption></figure></div>
+    <div class="hq-grid"><figure class="hq-card" role="button" tabindex="0" aria-label="고양이 기사 크게 보기" onclick="openPhoto('img/hq_knight_cat.webp','고양이 기사')" onkeydown="if(event.key==='Enter')openPhoto('img/hq_knight_cat.webp','고양이 기사')"><img src="img/hq_knight_cat.webp" alt="고양이 기사 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>고양이 기사</b><span>SD 2.5등신 · 12cm</span></figcaption></figure><figure class="hq-card" role="button" tabindex="0" aria-label="우주복 곰 크게 보기" onclick="openPhoto('img/hq_space_bear.webp','우주복 곰')" onkeydown="if(event.key==='Enter')openPhoto('img/hq_space_bear.webp','우주복 곰')"><img src="img/hq_space_bear.webp" alt="우주복 곰 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>우주복 곰</b><span>SD 3등신 · 15cm</span></figcaption></figure><figure class="hq-card" role="button" tabindex="0" aria-label="숲의 정령 크게 보기" onclick="openPhoto('img/hq_forest_girl.webp','숲의 정령')" onkeydown="if(event.key==='Enter')openPhoto('img/hq_forest_girl.webp','숲의 정령')"><img src="img/hq_forest_girl.webp" alt="숲의 정령 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>숲의 정령</b><span>스케일 7등신 · 18cm</span></figcaption></figure><figure class="hq-card" role="button" tabindex="0" aria-label="아기 용 크게 보기" onclick="openPhoto('img/hq_baby_dragon.webp','아기 용')" onkeydown="if(event.key==='Enter')openPhoto('img/hq_baby_dragon.webp','아기 용')"><img src="img/hq_baby_dragon.webp" alt="아기 용 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>아기 용</b><span>디오라마 받침 · 12cm</span></figcaption></figure></div>
     <p class="hq-note">예시 이미지는 AI로 만든 시안이에요. 실제 결과물은 캐릭터와 크기에 따라 달라요.</p>
   </section>
 
@@ -1644,7 +1644,7 @@ function renderExperts(){
   grid.innerHTML=list.map(e=>{
     const src=getThumbUrl(e.workId);
     return `<article class="exp-card">
-      <div class="im">${src?`<img src="${src}" alt="${escHtml(e.name)} 대표작">`:''}<span class="sp">${escHtml(e.spec)}</span>${src&&src.startsWith('img/')?'<span class="ai-ex">AI 예시</span>':''}</div>
+      <div class="im${src?' spin-ok':''}"${src?` role="button" tabindex="0" aria-label="${escHtml(e.name)} 대표작 돌려 보기" onclick="openSpin('${e.workId}')" onkeydown="if(event.key==='Enter')openSpin('${e.workId}')"`:''}>${src?`<img src="${src}" alt="${escHtml(e.name)} 대표작">`:''}<span class="sp">${escHtml(e.spec)}</span>${src&&src.startsWith('img/')?'<span class="ai-ex">AI 예시</span>':''}${src?`<button type="button" class="spin-b" onclick="event.stopPropagation();openSpin('${e.workId}')" aria-label="${escHtml(e.name)} 대표작 돌려 보기">↻ 돌려 보기</button>`:''}</div>
       <div class="bd">
         <div class="nm-row"><b>${escHtml(e.name)}</b><span class="rt"><em>★</em>${e.rating} · ${e.done}건</span></div>
         <div class="info"><strong>${escHtml(e.start)}</strong><span>평균 작업 ${escHtml(e.days)}</span></div>
@@ -2727,11 +2727,14 @@ function spinTo(target){cancelAnimationFrame(spinAnim);const s0=spinP,d=target-s
   const go=now=>{const u=Math.min(1,(now-t0)/320),e=1-Math.pow(1-u,3);spinP=s0+d*e;spinRender();if(u<1)spinAnim=requestAnimationFrame(go)};spinAnim=requestAnimationFrame(go)}
 function spinStep(dir){spinStop();spinTo(Math.round(spinP)+dir)}
 function spinStop(){clearInterval(spinT);spinT=null;$('spinHint').style.opacity=0}
-function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;
+function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;$('spinModal').classList.remove('spin-modal-photo');
   spinF.forEach(u=>{const im=new Image();im.src=u});
   $('spinTitle').textContent=gen?w.title+' · 3D 모델':w.title;$('spinAi').hidden=gen;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
   $('spinA').alt=w.title+' 돌려 보기';spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;spinT=setInterval(()=>{if(++k>spinF.length){clearInterval(spinT);spinT=null;return}spinTo(Math.round(spinP)+1)},900)}}
+function openPhoto(src,title){spinStop();cancelAnimationFrame(spinAnim);spinF=[src];spinP=0;
+  $('spinTitle').textContent=title;$('spinDots').innerHTML='';$('spinAi').hidden=false;$('spinA').alt=title+' 크게 보기';
+  $('spinModal').classList.add('spin-modal-photo');spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden'}
 function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').classList.remove('on');document.body.style.overflow=''}
 (()=>{const st=$('spinStage');let x0=0,p0=0,on=false;
   st.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;p0=spinP;spinStop();cancelAnimationFrame(spinAnim);st.classList.add('drag');st.setPointerCapture(e.pointerId)});
@@ -2739,7 +2742,7 @@ function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').cl
   const up=()=>{if(!on)return;on=false;st.classList.remove('drag');spinTo(Math.round(spinP))};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   document.addEventListener('keydown',e=>{if(!$('spinModal').classList.contains('on'))return;if(e.key==='Escape')closeSpin();if(e.key==='ArrowLeft')spinStep(-1);if(e.key==='ArrowRight')spinStep(1)})})();
-Object.assign(window,{openSpin,closeSpin,spinStep});
+Object.assign(window,{openSpin,closeSpin,spinStep,openPhoto});
 const fmt=n=>n.toLocaleString('ko-KR');
 function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
