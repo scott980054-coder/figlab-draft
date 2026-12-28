@@ -373,7 +373,8 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .modal-x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3)}
 .modal-x:hover{background:var(--bg)}
 .wk .im.spin-ok{cursor:grab}
-.wk .im .spin-b{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:7px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;pointer-events:none}
+.wk .im .spin-b{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;transition:background var(--t)}
+.wk .im .spin-b:hover{background:rgba(0,0,0,.8)}
 #spinModal .modal{max-width:520px;padding:20px}
 .spin-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-m);overflow:hidden;background:#17191E;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .spin-stage.drag{cursor:grabbing}
@@ -573,8 +574,8 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
   .wk.top .im{min-height:0;aspect-ratio:1/1}
   .wk.top .meta{flex-wrap:wrap;padding:14px}
   .wk.top .meta>div{flex-basis:100%}
-  .wk.top .vote{margin-left:0;flex:1;justify-content:center}
-  .wk.top .remix{flex:1;justify-content:center}
+  .wk.top .vote{margin-left:0;flex:1 1 0;min-width:0;padding:0 14px;justify-content:center}
+  .wk.top .remix{flex:1 1 0;min-width:0;justify-content:center}
   .wk .meta{flex-wrap:wrap;row-gap:8px}
   .wk .vote{margin-left:0}
   .rules{grid-template-columns:1fr}
@@ -1014,7 +1015,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
     <div class="rules">
       <div class="rule"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><div><b>1위는 메인에 일주일</b>첫 화면에 작품과 이름이 걸리고, 무료 출력 1회를 드려요.</div></div>
       <div class="rule"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><div><b>투표는 작품당 1번</b>로그인한 회원만 할 수 있고, 내 작품에는 못 해요.</div></div>
-      <div class="rule"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></span><div><b>마음에 들면 리믹스</b>남의 작품을 열어 고칠 수 있어요. 원작자 이름은 함께 표시돼요.</div></div>
+      <div class="rule"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></span><div><b>마음에 들면 따라 만들기</b>남의 작품을 열어 고칠 수 있어요. 원작자 이름은 함께 표시돼요.</div></div>
     </div>
   </section>
 
@@ -2552,35 +2553,107 @@ const mir=a=>a.flatMap(x=>x.m?[x,{...x,p:[-x.p[0],x.p[1],x.p[2]],r:[x.r[0],-x.r[
 const M=(o)=>({...o,m:1});
 
 // 예시 작품: 전부 스튜디오의 기본 도형만으로 만든 것
-const DOLL=mir([P('sphere',[0,7.2,0],1.5,'#E9E6E1'),P('capsule',[0,4.3,0],[1.2,1.25,1],'#6F8FD8'),
-  M(P('capsule',[-.5,1.4,0],[.5,1.15,.5],'#23262D')),M(P('capsule',[-1.0,4.4,0],[.38,.85,.38],'#E9E6E1',[0,0,-12])),
-  M(P('sphere',[-.5,7.4,1.38],[.18,.22,.1],'#23262D'))]);
-const ROBOT=mir([M(P('box',[-.8,1.2,0],[.45,1.2,.5],'#AEB4BE')),P('box',[0,4,0],[1.6,1.7,1.1],'#C5F23B'),P('sphere',[0,4.3,1.1],[.35,.35,.1],'#23262D'),
-  P('cyl',[0,5.8,0],[.45,.25,.45],'#AEB4BE'),P('box',[0,7,0],[1.3,1.1,1.1],'#E9E6E1'),M(P('sphere',[-.45,7.1,1.12],[.22,.22,.1],'#23262D')),
-  P('cyl',[0,8.6,0],[.08,.5,.08],'#AEB4BE'),P('sphere',[0,9.25,0],.28,'#E2553B'),M(P('capsule',[-1.95,4.3,0],[.45,.8,.45],'#AEB4BE',[0,0,-12]))]);
-const MUSH=[P('cyl',[0,.15,0],[2.6,.15,2.6],'#7BC67E'),P('cyl',[0,2.1,0],[1.4,1.9,1.4],'#F2EBDD'),P('sphere',[0,4.3,0],[3,1.8,3],'#E2553B'),
-  P('sphere',[1.2,5.6,1.6],.38,'#F7F3EA'),P('sphere',[-1.6,5.6,1.2],.34,'#F7F3EA'),P('sphere',[0,6.05,0],.42,'#F7F3EA'),P('sphere',[2.2,5.35,-1],.32,'#F7F3EA'),
-  P('box',[0,1.1,1.36],[.5,.8,.08],'#7A4A2B'),P('sphere',[0,2.9,1.36],[.32,.32,.1],'#FFD166'),P('sphere',[1.1,.55,1.9],[.45,.35,.45],'#5E9E5A')];
-const PENG=mir([P('sphere',[0,3,0],[2,2.8,1.9],'#23262D'),P('sphere',[0,2.8,.75],[1.5,2.2,1.3],'#F5F3EE'),
-  M(P('sphere',[-.6,4.6,1.45],[.3,.3,.15],'#F5F3EE')),M(P('sphere',[-.6,4.62,1.58],[.14,.14,.08],'#0E0F12')),
-  P('cone',[0,4.1,1.85],[.3,.45,.3],'#F0A35E',[90,0,0]),M(P('sphere',[-.7,.2,.9],[.6,.2,.8],'#F0A35E')),
-  M(P('capsule',[-2,3,0],[.35,1.1,.6],'#23262D',[0,0,-12])),P('torus',[0,4,0],[1.85,1.85,1.2],'#C5F23B',[90,0,0])]);
-const CAT=mir([P('capsule',[0,1.3,0],[1.15,1.05,1.05],'#F0A35E'),P('sphere',[0,3.7,0],[1.6,1.4,1.4],'#F0A35E'),
-  M(P('cone',[-.85,5.1,0],[.45,.5,.3],'#F0A35E',[0,0,20])),M(P('sphere',[-.55,3.95,1.27],[.2,.26,.1],'#23262D')),
-  P('sphere',[0,3.45,1.2],[.55,.35,.3],'#F7E3CF'),P('sphere',[0,3.62,1.47],[.14,.1,.08],'#E87A90'),
-  M(P('sphere',[-.55,.25,.55],[.4,.25,.5],'#F7E3CF')),P('capsule',[0,1.8,-1.2],[.22,1,.22],'#F0A35E',[-35,0,0])]);
-const CACT=[P('cyl',[0,1.1,0],[1.3,1.1,1.3],'#C4512F'),P('torus',[0,2.2,0],[1.35,1.35,1.2],'#A8462A',[90,0,0]),P('cyl',[0,2.15,0],[1.15,.06,1.15],'#5A3E2B'),
-  P('capsule',[0,4.1,0],[.9,1.3,.9],'#5E9E5A'),P('capsule',[1.25,4.5,0],[.42,.55,.42],'#5E9E5A'),P('capsule',[.85,3.85,0],[.38,.45,.38],'#5E9E5A',[0,0,90]),
-  P('capsule',[-1.15,3.9,0],[.4,.45,.4],'#5E9E5A'),P('capsule',[-.8,3.4,0],[.36,.4,.36],'#5E9E5A',[0,0,90]),
-  P('sphere',[0,5.75,0],[.45,.28,.45],'#F5B5C8'),P('sphere',[0,5.95,0],.15,'#FFD166')];
-const DINO=[P('sphere',[0,3,0],[2.2,1.6,1.4],'#7BC67E'),P('sphere',[.3,2.7,.55],[1.6,1.1,.9],'#E3F2C8'),
-  ...[[.9,.7],[.9,-.7],[-.9,.7],[-.9,-.7]].map(([x,z])=>P('cyl',[x,.8,z],[.4,.8,.4],'#7BC67E')),
-  P('capsule',[1.6,4.3,0],[.6,.7,.6],'#7BC67E',[0,0,-35]),P('sphere',[2.4,5.3,0],[1.1,.85,.9],'#7BC67E'),
-  P('sphere',[2.95,5.55,.55],.14,'#23262D'),P('sphere',[2.95,5.55,-.55],.14,'#23262D'),P('cone',[-2.7,2.7,0],[.7,1.5,.6],'#7BC67E',[0,0,105]),
-  P('cone',[-1,4.45,0],[.32,.4,.12],'#C5F23B'),P('cone',[0,4.65,0],[.32,.4,.12],'#C5F23B'),P('cone',[1,4.4,0],[.32,.4,.12],'#C5F23B')];
+const DOLL=mir([
+  M(P('sphere',[-.56,.26,.22],[.40,.26,.64],'#F2F2EF')),M(P('cyl',[-.56,.42,0],[.30,.14,.32],'#F2F2EF')),
+  M(P('cyl',[-.56,1.32,0],[.28,.88,.30],'#F2D6C3')),
+  P('cyl',[0,3.04,0],[.94,.38,.64],'#A9CDEB'),M(P('cyl',[-.52,2.46,0],[.42,.56,.46],'#A9CDEB')),
+  P('cyl',[0,4.28,0],[.98,1.02,.66],'#A9CDEB'),P('sphere',[0,5.08,0],[1.00,.46,.66],'#A9CDEB'),
+  M(P('cyl',[-1.18,4.84,0],[.35,.48,.37],'#A9CDEB',[0,0,-24])),
+  M(P('capsule',[-1.40,3.90,.02],[.36,.82,.36],'#F2D6C3',[0,0,-8])),M(P('sphere',[-1.50,3.02,.05],[.23,.27,.23],'#F2D6C3')),
+  P('cyl',[0,5.65,0],[.34,.34,.34],'#F2D6C3'),P('sphere',[0,7.05,.08],[1.34,1.28,1.24],'#F2D6C3'),
+  M(P('sphere',[-1.32,6.88,-.02],[.22,.28,.20],'#F2D6C3')),
+  M(P('sphere',[-.48,6.92,1.16],[.26,.24,.12],'#FFFFFF',[0,-14,0],1)),
+  M(P('sphere',[-.48,6.90,1.24],[.20,.22,.10],'#4A3C34',[0,-14,0],1)),
+  M(P('box',[-.48,7.14,1.25],[.26,.035,.06],'#3A2E28',[0,-14,0])),M(P('box',[-.50,7.38,1.20],[.24,.04,.05],'#7D6B5B',[0,-14,-4])),
+  P('sphere',[0,7.38,-.06],[1.48,1.34,1.44],'#9C8A78'),P('sphere',[0,6.42,-.65],[1.20,.88,.84],'#9C8A78'),
+  M(P('sphere',[-1.18,7.06,.18],[.40,.84,.58],'#9C8A78',[0,0,-8])),
+  P('sphere',[0,7.92,.46],[1.32,.66,1.02],'#9C8A78',[14,0,0]),
+  P('sphere',[-.38,7.62,.96],[.52,.36,.42],'#9C8A78',[22,-14,-10]),P('sphere',[.46,7.66,.92],[.54,.36,.42],'#9C8A78',[22,14,10])]);
+const ROBOT=mir([
+  M(P('box',[-.78,.22,.18],[.52,.22,.72],'#8DB3A3')),M(P('sphere',[-.78,.44,.18],[.48,.34,.64],'#E6E0D2')),
+  M(P('sphere',[-.78,.36,.66],[.32,.16,.22],'#8DB3A3')),M(P('cyl',[-.78,1.05,0],[.44,.58,.46],'#E6E0D2')),
+  M(P('box',[-.78,1.48,.36],[.28,.22,.18],'#8DB3A3')),M(P('sphere',[-.78,1.55,0],[.36,.28,.38],'#34373D')),
+  M(P('capsule',[-.78,2.05,0],[.78,.55,.82],'#E6E0D2')),
+  P('sphere',[0,2.55,0],[1.18,.68,1.02],'#E6E0D2'),P('sphere',[0,3.45,0],[1.38,1.25,1.12],'#E6E0D2'),
+  P('sphere',[0,3.12,.38],[1.05,.68,.85],'#8DB3A3'),P('sphere',[0,3.82,.14],[1.22,.68,1.04],'#E6E0D2'),
+  P('cyl',[0,4.42,0],[.72,.22,.72],'#8DB3A3'),P('cyl',[0,4.68,0],[.52,.25,.52],'#34373D'),
+  M(P('sphere',[-1.52,4.02,0],[.46,.42,.48],'#8DB3A3')),M(P('sphere',[-1.42,3.85,0],[.34,.32,.34],'#34373D')),
+  M(P('capsule',[-1.68,3.48,0],[.58,.44,.58],'#E6E0D2',[0,0,-14])),M(P('capsule',[-1.92,2.86,.12],[.66,.48,.66],'#E6E0D2',[10,0,-10])),
+  M(P('cyl',[-2.02,2.48,.18],[.40,.14,.40],'#8DB3A3',[10,0,-10])),M(P('sphere',[-2.04,2.18,.22],[.34,.34,.34],'#E6E0D2')),
+  P('sphere',[0,6.12,0],[1.92,1.56,1.72],'#E6E0D2'),P('sphere',[0,7.28,0],[.82,.44,.78],'#8DB3A3'),
+  P('sphere',[0,6.08,.56],[1.42,1.04,1.28],'#15161A',[0,0,0],1),M(P('sphere',[-.54,6.08,1.76],[.22,.30,.12],'#FFC46B',[0,0,0],1)),
+  M(P('cyl',[-1.92,6.08,0],[.58,.22,.58],'#8DB3A3',[0,0,90])),M(P('sphere',[-2.04,6.08,0],[.22,.42,.42],'#E6E0D2')),
+  P('cyl',[0,7.72,0],[.24,.12,.24],'#8DB3A3'),P('cyl',[0,8.12,0],[.10,.38,.10],'#8DB3A3'),P('sphere',[0,8.58,0],.28,'#8DB3A3',[0,0,0],1)]);
+const MUSH=[
+  P('cyl',[0,.25,0],[3.15,.25,3.15],'#5E8A3A'),
+  P('sphere',[-2.05,.45,1.35],[.72,.42,.68],'#4E7830'),P('sphere',[2.1,.42,1.15],[.65,.38,.62],'#4E7830'),
+  P('sphere',[-1.85,.45,-1.65],[.78,.44,.74],'#5E8A3A'),P('sphere',[1.75,.42,-1.65],[.72,.4,.7],'#4E7830'),
+  P('cyl',[.42,.52,2.15],[.28,.05,.22],'#9E9A8E'),P('cyl',[.58,.52,2.62],[.26,.05,.20],'#8D897E'),
+  P('sphere',[0,1.45,0],[1.95,1.25,1.95],'#E9DFC9'),P('cyl',[0,2.45,0],[1.58,1.25,1.58],'#E9DFC9'),
+  P('box',[.47,1.15,1.78],[.54,.75,.14],'#56341E',[0,15,0]),P('sphere',[.47,1.84,1.78],[.54,.40,.14],'#56341E',[0,15,0]),
+  P('box',[.49,1.15,1.86],[.44,.68,.14],'#7A4A2B',[0,15,0]),P('sphere',[.49,1.82,1.86],[.44,.34,.14],'#7A4A2B',[0,15,0]),
+  P('box',[.51,.55,1.96],[.56,.09,.24],'#8D897E',[0,15,0]),
+  P('box',[-1.08,1.68,1.58],[.42,.44,.16],'#56341E',[0,-34,0]),P('box',[-1.12,1.68,1.64],[.32,.35,.14],'#F4C15A',[0,-34,0],1),
+  P('box',[-1.14,1.24,1.66],[.48,.08,.20],'#56341E',[0,-34,0]),
+  P('box',[1.64,1.68,.86],[.38,.42,.16],'#56341E',[0,62,0]),P('box',[1.70,1.68,.89],[.28,.33,.14],'#F4C15A',[0,62,0],1),
+  P('sphere',[0,3.62,0],[3.12,.52,3.12],'#D8CCB2'),P('sphere',[0,3.92,0],[3.35,.88,3.35],'#C8372D'),P('sphere',[0,4.55,0],[2.45,1.85,2.45],'#C8372D'),
+  P('sphere',[0,6.32,.2],[.42,.16,.42],'#F1E6C8'),P('sphere',[.55,5.95,1.38],.34,'#F1E6C8'),
+  P('sphere',[-1.08,5.45,1.62],.36,'#F1E6C8'),P('sphere',[1.48,5.35,1.48],.38,'#F1E6C8'),
+  P('sphere',[.08,4.92,2.32],.34,'#F1E6C8'),P('sphere',[-2.35,4.48,.85],.32,'#F1E6C8'),
+  P('sphere',[2.48,4.45,.52],.32,'#F1E6C8'),P('sphere',[-1.45,5.45,-1.35],.36,'#F1E6C8'),
+  P('sphere',[1.32,5.55,-1.38],.35,'#F1E6C8'),P('sphere',[0,4.78,-2.35],.34,'#F1E6C8'),
+  P('cyl',[-1.52,5.62,.25],[.36,.78,.36],'#8C8980'),P('box',[-1.52,6.42,.25],[.46,.16,.46],'#9E9A8E')];
+const PENG=mir([
+  M(P('sphere',[-.78,.20,.55],[.55,.20,.75],'#E8923A')),M(P('sphere',[-.78,.16,1.18],[.22,.14,.24],'#E8923A')),
+  P('sphere',[0,2.25,-.08],[1.92,1.95,1.78],'#6E7F93'),P('sphere',[0,2.08,.58],[1.52,1.68,1.38],'#F1EBDD'),
+  M(P('capsule',[-1.98,2.38,-.05],[.48,1.12,.72],'#6E7F93',[6,0,-28])),
+  P('sphere',[0,5.02,-.05],[1.62,1.58,1.56],'#6E7F93'),
+  M(P('sphere',[-.56,4.92,.82],[.72,.86,.74],'#F1EBDD')),P('sphere',[0,4.52,.92],[.95,.64,.72],'#F1EBDD'),
+  M(P('sphere',[-.60,5.02,1.54],[.27,.29,.18],'#15161A',[0,0,0],1)),M(P('sphere',[-.53,5.11,1.69],[.08,.08,.05],'#FFFFFF',[0,0,0],1)),
+  P('cone',[0,4.68,1.78],[.36,.34,.24],'#E8923A',[92,0,0]),
+  P('torus',[0,3.82,.05],[1.46,1.42,1.15],'#C0353A',[90,0,0]),P('torus',[0,3.50,.06],[1.56,1.50,1.12],'#C0353A',[90,0,0]),
+  P('box',[.58,3.55,1.48],[.40,.42,.32],'#C0353A',[8,18,-4]),
+  P('box',[.68,2.58,1.68],[.38,.82,.18],'#C0353A',[-8,18,4]),P('box',[.72,1.72,1.78],[.36,.18,.14],'#A62B30',[-8,18,4])]);
+const CAT=mir([
+  P('sphere',[0,1.55,-.55],[1.95,1.55,2.55],'#E9A35B'),M(P('sphere',[-1.45,1.25,-1.45],[.88,1.25,1.45],'#E9A35B')),
+  P('torus',[0,1.56,-.45],[1.72,1.42,.26],'#C87834'),P('torus',[0,1.48,-1.25],[1.62,1.34,.26],'#C87834'),P('torus',[0,1.52,.25],[1.62,1.34,.24],'#C87834'),
+  P('sphere',[0,1.38,1.48],[1.38,1.05,.95],'#F5EAD8'),
+  M(P('capsule',[-.82,.45,1.72],[.72,.85,.68],'#E9A35B',[0,18,84])),M(P('sphere',[-.38,.36,1.88],[.44,.36,.42],'#F5EAD8')),
+  P('capsule',[1.82,.42,-1.95],[.58,1.05,.58],'#E9A35B',[85,-32,0]),P('capsule',[2.15,.38,-.82],[.52,.85,.52],'#E9A35B',[90,12,0]),
+  P('sphere',[2.12,.42,-1.25],[.36,.34,.22],'#C87834'),P('sphere',[2.18,.40,-.55],[.34,.32,.20],'#C87834'),
+  P('sphere',[0,3.65,1.45],[1.82,1.56,1.58],'#E9A35B'),P('sphere',[0,3.05,1.98],[1.32,.88,1.08],'#F5EAD8'),
+  M(P('sphere',[-.36,3.12,2.86],[.42,.30,.28],'#F5EAD8')),P('cone',[0,3.34,3.06],[.20,.16,.14],'#E88A9A',[180,0,0]),
+  M(P('capsule',[-.74,3.72,2.82],[.14,.44,.12],'#2A1F1A',[0,-18,80])),
+  P('sphere',[0,4.55,2.52],[.11,.36,.08],'#C87834',[32,0,0]),M(P('sphere',[-.32,4.48,2.46],[.10,.32,.08],'#C87834',[32,-14,14])),
+  M(P('cone',[-1.15,5.22,1.25],[.62,.85,.42],'#E9A35B',[8,-10,22])),M(P('cone',[-1.12,5.12,1.42],[.38,.55,.20],'#E88A9A',[8,-10,22]))]);
+const CACT=[
+  P('cyl',[0,.75,0],[1.42,.75,1.42],'#C4683D'),P('cyl',[0,1.45,0],[1.54,.55,1.54],'#C4683D'),
+  P('cyl',[0,2.05,0],[1.66,.45,1.66],'#C4683D'),
+  P('cyl',[0,2.55,0],[1.88,.34,1.88],'#CE7348'),P('torus',[0,2.84,0],[1.76,1.76,.42],'#CE7348',[90,0,0]),
+  P('cyl',[0,2.86,0],[1.68,.10,1.68],'#6E543D'),P('sphere',[0,4.24,0],[1.45,1.56,1.45],'#3B6D35'),
+  ...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return P('sphere',[Math.cos(a)*1.04,4.24,Math.sin(a)*1.04],[.62,1.52,.62],'#4E8A47')}),
+  ...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return P('sphere',[Math.cos(a)*.74,5.94,Math.sin(a)*.74],[.54,.14,.30],'#E86A9A',[0,-i*45,20])}),
+  ...[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3+.3;return P('sphere',[Math.cos(a)*.46,6.10,Math.sin(a)*.46],[.42,.12,.24],'#F58BB3',[0,-(i*60+17),40])}),
+  P('sphere',[0,6.08,0],[.38,.26,.38],'#F5C443')];
+const DINO=mir([
+  M(P('sphere',[-.88,.30,.38],[.62,.30,.82],'#E8833A')),
+  M(P('sphere',[-.88,.18,1.12],[.16,.14,.22],'#F3DDB5')),M(P('sphere',[-1.20,.18,1.02],[.14,.13,.20],'#F3DDB5')),M(P('sphere',[-.56,.18,1.04],[.14,.13,.20],'#F3DDB5')),
+  M(P('cyl',[-.88,.85,.10],[.44,.55,.48],'#E8833A')),M(P('sphere',[-1.05,1.72,-.05],[.76,.95,.86],'#E8833A')),
+  P('sphere',[0,2.55,-.15],[1.56,1.78,1.48],'#E8833A'),P('sphere',[0,2.42,.48],[1.14,1.48,1.05],'#F3DDB5'),
+  M(P('capsule',[-1.32,3.05,.62],[.46,.72,.46],'#E8833A',[-34,0,16])),M(P('sphere',[-1.06,2.36,1.12],[.14,.12,.16],'#F3DDB5')),
+  P('capsule',[0,1.65,-1.55],[1.15,.95,1.05],'#E8833A',[-62,0,0]),P('capsule',[0,1.85,-2.55],[.78,.88,.78],'#E8833A',[-118,0,0]),
+  P('cone',[0,2.52,-3.35],[.42,.85,.42],'#E8833A',[-42,0,0]),P('sphere',[0,1.38,-1.95],[.62,.46,.92],'#F3DDB5'),
+  P('sphere',[0,5.55,.12],[1.55,1.48,1.56],'#E8833A'),P('sphere',[0,5.05,1.22],[1.26,.88,1.08],'#E8833A'),P('sphere',[0,4.62,1.10],[1.05,.48,.92],'#F3DDB5'),
+  M(P('sphere',[-.84,5.65,1.24],[.40,.46,.28],'#F8F7F2',[0,-28,0],1)),M(P('sphere',[-.92,5.64,1.40],[.28,.34,.18],'#1C1614',[0,-28,0],1)),
+  M(P('sphere',[-.84,5.78,1.54],[.08,.08,.06],'#FFFFFF',[0,-28,0],1)),M(P('sphere',[-.30,5.34,2.22],[.07,.06,.05],'#B55B20')),
+  P('cone',[0,7.12,.25],[.24,.42,.28],'#F3DDB5',[12,0,0]),P('cone',[0,6.82,-.75],[.22,.38,.26],'#F3DDB5',[-32,0,0]),
+  P('cone',[0,6.08,-1.35],[.22,.36,.24],'#F3DDB5',[-68,0,0]),P('cone',[0,4.02,-1.42],[.24,.40,.26],'#F3DDB5',[-78,0,0]),
+  P('cone',[0,3.12,-1.68],[.24,.40,.26],'#F3DDB5',[-75,0,0]),P('cone',[0,2.38,-2.20],[.20,.34,.22],'#F3DDB5',[-25,0,0]),
+  P('cone',[0,2.52,-2.90],[.17,.30,.18],'#F3DDB5',[-15,0,0])]);
 
-const BUST=[P('cyl',[0,.45,0],[2.3,.45,2.3],'#2A2D35',[0,0,0],1),{...P('clay',[0,1.45,0],[2.6,1.5,1.4],CLAYC),g:clayFrom(chestFn)},
-  P('cyl',[0,3.1,0],[.62,.8,.62],CLAYC),{...P('clay',[0,4.85,.1],[1.5,1.85,1.6],CLAYC),g:clayFrom(headFn)}];
+const BUST=[P('cyl',[0,.32,0],[2.25,.32,2.25],'#1C1E22',[0,0,0],1),P('cyl',[0,1.15,0],[.34,.60,.34],'#1C1E22',[0,0,0],1),
+  {...P('clay',[0,2.25,0],[2.6,1.5,1.4],'#8E8E8A'),g:clayFrom(chestFn)},
+  P('cyl',[0,3.9,0],[.62,.8,.62],'#8E8E8A'),{...P('clay',[0,5.65,.1],[1.5,1.85,1.6],'#8E8E8A'),g:clayFrom(headFn)}];
 const WORKS=[
   {id:'robot',title:'꼬마 로봇 삐삐',by:'로봇아저씨',v:1284,rx:212,parts:ROBOT},
   {id:'mush',title:'버섯 오두막',by:'숲속공방',v:962,rx:131,parts:MUSH},
@@ -2588,7 +2661,7 @@ const WORKS=[
   {id:'cat',title:'식빵 굽는 고양이',by:'냥이집사',v:655,rx:88,parts:CAT},
   {id:'dino',title:'꼬마 공룡 둘리둘리',by:'공룡덕후',v:540,rx:41,parts:DINO},
   {id:'cact',title:'꽃 핀 선인장',by:'초록손',v:412,rx:17,parts:CACT},
-  {id:'doll',title:'기본 인형 리믹스',by:'처음왔어요',v:96,rx:3,parts:DOLL,isNew:1},
+  {id:'doll',title:'기본 인형',by:'처음왔어요',v:96,rx:3,parts:DOLL,isNew:1},
   {id:'bust',title:'점토 흉상 습작',by:'금손작가',v:233,rx:12,parts:BUST,pro:1,cand:1},
 ];
 const voted=new Set();
@@ -2631,7 +2704,8 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   remix:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'};
 
-const SPIN={robot:[0,1,2,3].map(i=>'img/spin/robot_f'+i+'.webp')};
+const SPIN_N={robot:4};
+const SPIN=Object.fromEntries(Object.entries(SPIN_N).map(([k,n])=>[k,Array.from({length:n},(_,i)=>'img/spin/'+k+'_f'+i+'.webp')]));
 let spinF=[],spinP=0,spinT=null,spinAnim=0;
 function spinRender(){const n=spinF.length,p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
   const A=$('spinA'),B=$('spinB');const a=spinF[i],b=spinF[(i+1)%n];
@@ -2657,9 +2731,9 @@ Object.assign(window,{openSpin,closeSpin,spinStep});
 const fmt=n=>n.toLocaleString('ko-KR');
 function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
-  return `<article class="wk${big?' top':''}"><div class="im${SPIN[w.id]?' spin-ok':''}"${SPIN[w.id]?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${SPIN[w.id]?'<span class="spin-b">↻ 360°</span>':''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
-  <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · 리믹스 ${w.rx}회`:''}</span></div>
-  ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}리믹스</button>`:''}
+  return `<article class="wk${big?' top':''}"><div class="im${SPIN[w.id]?' spin-ok':''}"${SPIN[w.id]?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${SPIN[w.id]?`<button type="button" class="spin-b" onclick="event.stopPropagation();openSpin('${w.id}')" aria-label="${w.title} 돌려 보기">↻ 돌려 보기</button>`:''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
+  <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · ${w.rx}명이 따라 만듦`:''}</span></div>
+  ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}따라 만들기</button>`:''}
   <button class="vote${voted.has(w.id)?' on':''}" onclick="vote('${w.id}')" aria-pressed="${voted.has(w.id)}" aria-label="${w.title}에 투표">${ICON.heart}${fmt(w.v)}</button></div></article>`;
 }
 function renderHall(){
@@ -2745,7 +2819,7 @@ function startWith(parts,name){
 window.openStudio=(id)=>{
   $('studio').classList.add('on');document.body.style.overflow='hidden';if(!ready)init();
   const w=WORKS.find(x=>x.id===id);
-  startWith(w?w.parts:DOLL,w?`${w.title} 리믹스`:'이름 없는 작품');
+  startWith(w?w.parts:DOLL,w?`${w.title} 따라 만들기`:'이름 없는 작품');
   if(w)toast(`${w.by} 님의 작품을 열었어요. 원작자 이름이 함께 표시돼요`);
 };
 window.openStudioParts=(parts,name)=>{
