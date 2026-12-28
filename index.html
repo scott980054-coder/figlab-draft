@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0F12">
@@ -49,7 +48,7 @@ html[data-mode=pro] #hall{order:4}
 html[data-mode=pro] #studio-intro{order:5}
 html[data-mode=pro] #ai{order:6}
 html[data-mode=pro] #emoji{order:7}
-#how{order:8}
+#showcase,#how{order:8}
 #plans{order:9}
 .footer{order:10}
 
@@ -107,6 +106,27 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .step h3{font-size:17px;letter-spacing:-.02em}
 .step p{font-size:14px;color:var(--ink-2);margin-top:4px}
 
+.hq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hq-card{margin:0;background:#17191E;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+.hq-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hq-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:var(--surface)}
+.hq-card b{font-size:15px;letter-spacing:-.02em}
+.hq-card span{font-size:12px;color:var(--ink-3)}
+.hq-note{font-size:12.5px;color:var(--ink-3);margin-top:12px;text-align:center}
+.how-tabs{flex-shrink:0}
+.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px}
+.track[hidden]{display:none}
+.track-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.track-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand-text);background:var(--brand-soft);padding:5px 10px;border-radius:999px}
+.track-h h3{font-size:22px;letter-spacing:-.03em;margin-top:8px}
+.track-meta{display:grid;grid-template-columns:repeat(3,112px);gap:8px;list-style:none;margin:0;padding:0}
+.track-meta li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700}
+.track-meta b{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-bottom:2px}
+.track .step{background:var(--bg);border-color:transparent}
+.steps-6{grid-template-columns:repeat(3,1fr)}
+.track-f{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px}
+.track-f p{font-size:14px;color:var(--ink-2)}
+.how-note{font-size:12.5px;color:var(--ink-3);margin-top:12px;text-align:center}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column}
 .plan.hl{border:2px solid var(--ink)}
@@ -208,6 +228,13 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
   .nav{display:none}
   .top .btn{margin-left:auto}
   .steps{grid-template-columns:1fr 1fr}
+  .hq-grid{grid-template-columns:1fr 1fr}
+  .hq-card figcaption{flex-direction:column;align-items:flex-start;gap:2px}
+  .track{padding:18px}
+  .track-h{flex-direction:column;align-items:stretch}
+  .track-meta{grid-template-columns:repeat(3,1fr)}
+  .track-f{flex-direction:column;align-items:stretch;text-align:center}
+  #how .sec-h{flex-direction:column;align-items:flex-start}
   .plans{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
   section{padding:36px 0}
@@ -231,6 +258,7 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .wk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .wk .im{position:relative;aspect-ratio:4/5;background:var(--stage);overflow:hidden}
 .wk .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk .im .ai-ex{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600;letter-spacing:.02em}
 .wk .rk{position:absolute;left:12px;top:12px;height:28px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .wk .new{position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;color:#0E0F12;background:#fff;padding:4px 8px;border-radius:8px}
 .wk .meta{padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px}
@@ -365,6 +393,12 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .ai-res .im img{width:100%;height:100%;object-fit:cover;display:block}
 .ai-res .im span{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(14,15,18,.68);color:#fff}
 .ai-res .im span.ai-print-ok{left:auto;right:10px;background:rgba(22,163,74,.92);color:#fff}
+.ai-pro{padding:10px 12px 0;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.ai-pro b{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+.ai-pro b i{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--brand);color:#0E0F12}
+.ai-learn{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.ai-learn strong{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+.s-ai-msg{white-space:pre-line}
 .ai-res .im span.ai-print-warn{left:auto;right:10px;background:rgba(217,119,6,.94);color:#fff}
 
 /* 이모티콘 피규어 (#emoji) */
@@ -569,6 +603,7 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .exp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;min-width:0}
 .exp-card .im{position:relative;aspect-ratio:4/3;background:var(--stage);overflow:hidden}
 .exp-card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.exp-card .im .ai-ex{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600}
 .exp-card .sp{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(14,15,18,.74);color:#fff;backdrop-filter:blur(6px)}
 .exp-card .bd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .exp-card .nm-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1000,7 +1035,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
         <div class="hero-cta"><button class="btn btn-primary" onclick="openStudio('bust');setTimeout(()=>document.querySelector('#sMode [data-m=sculpt]').click(),50)">조각 모드 열기</button>
         <button class="btn" style="background:#17191E;color:#F3F3F1;border:1px solid #262930" onclick="toast('시안이에요. 실제로는 파일 업로드 화면으로 이어져요')">작업 파일로 주문</button></div>
       </div>
-      <div class="pro-img"><img id="proImg" alt="점토 조각 모드로 만든 흉상 예시"><span class="tg">점토 조각 모드 예시 · 열어서 직접 고쳐 보세요</span></div>
+      <div class="pro-img"><img id="proImg" alt="점토 조각 모드로 만든 흉상 예시"><span class="tg">점토 조각 모드 예시(AI 이미지) · 열어서 직접 고쳐 보세요</span></div>
     </div>
     <div class="pro-grid">
       <div class="pf"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3 0 4-8 8-8s5 8 8 8"/></svg></span><b>디지털 점토 조각</b><p>올리기·파내기·부드럽게·납작하게 브러시 4종과 좌우 대칭으로 얼굴과 근육을 빚어요.</p></div>
@@ -1014,14 +1049,28 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
     </div>
   </section>
 
+  <section id="showcase">
+    <div class="sec-h"><div><span class="eyebrow">정밀 제작 예시</span><h2 style="margin-top:12px">손질하고 칠하면 이렇게 돼요</h2><p class="sub">정밀하게 맡기면 받을 수 있는 완성도예요.</p></div></div>
+    <div class="hq-grid"><figure class="hq-card"><img src="img/hq_knight_cat.webp" alt="고양이 기사 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>고양이 기사</b><span>SD 2.5등신 · 12cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_space_bear.webp" alt="우주복 곰 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>우주복 곰</b><span>SD 3등신 · 15cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_forest_girl.webp" alt="숲의 정령 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>숲의 정령</b><span>스케일 7등신 · 18cm</span></figcaption></figure><figure class="hq-card"><img src="img/hq_baby_dragon.webp" alt="아기 용 도색 완성 예시" loading="lazy" width="640" height="800"><figcaption><b>아기 용</b><span>디오라마 받침 · 12cm</span></figcaption></figure></div>
+    <p class="hq-note">예시 이미지는 AI로 만든 시안이에요. 실제 결과물은 캐릭터와 크기에 따라 달라요.</p>
+  </section>
+
   <section id="how">
-    <div class="sec-h"><div><h2>이렇게 만들어져요</h2><p class="sub">직접 빚어도 되고, 사진만 올려도 돼요.</p></div></div>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>빚거나, 사진 올리기</h3><p>스튜디오에서 직접 만들거나, 정면 사진 1장만 올려요.</p></div>
-      <div class="step"><div class="n">02</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>확인하기</h3><p>직접 만든 건 바로 출력 점검, 사진 주문은 3D 시안을 보내드려요.</p></div>
-      <div class="step"><div class="n">03</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16l2-9h8l2 9"/><path d="M10 7V4h4v3"/></svg></div><h3>3D 출력</h3><p>시안을 확인하고 승인하면 출력에 들어가요.</p></div>
-      <div class="step"><div class="n">04</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3l3 3-9 9H9v-3z"/><path d="M4 21c0-3 2-4 4-4s3 1 3 3"/></svg></div><h3>받아서 칠하기</h3><p>완성품으로 받거나, 키트로 받아 직접 칠해요.</p></div>
+    <div class="sec-h"><div><h2>이렇게 만들어져요</h2><p class="sub">빠르게 하나 받을지, 제대로 하나 만들지 골라요.</p></div>
+      <div class="seg how-tabs" role="tablist"><button class="on" role="tab" aria-selected="true" onclick="howTab(0)">간편하게</button><button role="tab" aria-selected="false" onclick="howTab(1)">정밀하게</button></div></div>
+    <div class="track on" data-track="0">
+      <div class="track-h"><div><span class="track-tag">간편 · 누구나</span><h3>사진 한 장이면 끝</h3></div>
+        <ul class="track-meta"><li><b>3D 시안</b>몇 분</li><li><b>받기까지</b>3~5일</li><li><b>하실 일</b>사진 올리기</li></ul></div>
+      <div class="steps"><div class="step"><div class="n">01</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>사진·그림 1장</h3><p>휴대폰 사진이나 아이 그림을 올려요. 정면이 잘 보이면 돼요.</p></div><div class="step"><div class="n">02</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>AI가 3D로</h3><p>몇 분 안에 3D 시안이 나와요. 마음에 들 때까지 다시 뽑아요.</p></div><div class="step"><div class="n">03</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l2-9h8l2 9"/><path d="M10 7V4h4v3"/></svg></div><h3>한 가지 색으로 출력</h3><p>레진 색을 하나 골라요. 칠하지 않아도 완성돼요.</p></div><div class="step"><div class="n">04</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>바로 받기</h3><p>서포트 정리까지 끝내서 보내요. 책상에 바로 올려요.</p></div></div>
+      <div class="track-f"><p>선물·기념품·첫 피규어로 좋아요.</p><button class="btn btn-primary" onclick="goToAi()">사진으로 시작하기</button></div>
     </div>
+    <div class="track" data-track="1" hidden>
+      <div class="track-h"><div><span class="track-tag">정밀 · 내 캐릭터</span><h3>시중 피규어처럼 칠해서</h3></div>
+        <ul class="track-meta"><li><b>3D 시안</b>1~2일</li><li><b>받기까지</b>2~3주</li><li><b>하실 일</b>그림 올리기</li></ul></div>
+      <div class="steps steps-6"><div class="step"><div class="n">01</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h3>내 캐릭터 그리기</h3><p>직접 그린 오리지널 캐릭터를 올려요. 정면·옆면이 있으면 더 좋아요.</p></div><div class="step"><div class="n">02</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>AI 3D 초안</h3><p>AI가 큰 형태를 먼저 잡아요. 고수 기준 6가지로 자동 점검해요.</p></div><div class="step"><div class="n">03</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div><h3>전문가 손질</h3><p>AI가 뭉갠 얼굴·손·장식을 조형 전문가가 다시 다듬어요.</p></div><div class="step"><div class="n">04</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l2-9h8l2 9"/><path d="M10 7V4h4v3"/></svg></div><h3>흰 레진 정밀 출력</h3><p>칠이 잘 먹는 흰 레진으로 얇은 층까지 출력해요.</p></div><div class="step"><div class="n">05</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>사포·밑칠</h3><p>서포트 자국을 갈고 프라이머로 표면을 고르게 해요.</p></div><div class="step"><div class="n">06</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9H9v-3z"/><path d="M4 21c0-3 2-4 4-4s3 1 3 3"/></svg></div><h3>손으로 칠해서 완성</h3><p>직접 칠하는 키트로, 또는 도색 전문가 완성품으로 받아요.</p></div></div>
+      <div class="track-f"><p>굿즈 판매·작가 캐릭터·한정판에 맞아요.</p><button class="btn btn-primary" onclick="goToAi()">내 캐릭터로 시작하기</button></div>
+    </div>
+    <p class="how-note">본인이 찍은 사진, 직접 그린 그림, 사용 허락을 받은 이미지만 올려 주세요. 다른 회사 캐릭터나 연예인 얼굴은 만들 수 없어요.</p>
   </section>
 
   <section id="plans">
@@ -1192,6 +1241,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
       <button type="button" onclick="sAiRun('color','색 조합 추천')">색 조합 추천</button>
       <button type="button" onclick="sAiRun('sym','좌우 대칭 맞춰 줘')">좌우 대칭 맞춰 줘</button>
       <button type="button" onclick="sAiRun('check','출력 점검')">출력 점검</button>
+      <button type="button" onclick="sAiRun('pro','고수 기준 점검')">고수 기준 점검</button>
     </div>
     <div class="s-ai-f">
       <input id="sAiInput" type="text" placeholder="무엇을 도와드릴까요?" maxlength="60" onkeydown="if(event.key==='Enter')sAiSend()">
@@ -1371,6 +1421,7 @@ function pickFirstMode(m){
     if(!hasBypass){document.getElementById('modeModal').classList.add('on');document.body.style.overflow='hidden'}
   }
 })();
+function howTab(i){document.querySelectorAll('#how .how-tabs button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});document.querySelectorAll('#how .track').forEach((t,k)=>{t.hidden=k!==i;t.classList.toggle('on',k===i)})}
 function goToAi(){
   const el=document.getElementById('ai');
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1488,12 +1539,14 @@ function openAiGenerate(text,style,title){
         ${aiLastDrafts.map((d,i)=>`
           <div class="ai-res">
             <div class="im"><img src="${d.img}" alt="AI 초안 ${i+1}"><span>초안 ${i+1}</span><span class="${d.printable!==false?'ai-print-ok':'ai-print-warn'}">${d.printable!==false?'출력 가능 ✓':'점검 필요'}</span></div>
+            ${d.pro?`<div class="ai-pro"><b>고수 기준 <i>${d.pro.pass}/${d.pro.total}</i></b>${escHtml(d.pro.note)}</div>`:''}
             <div class="bd">
               <button type="button" class="btn btn-primary" onclick="pickAiDraftStudio(${i})">직접 다듬기</button>
               <button type="button" class="btn btn-ghost" onclick="pickAiDraftOrder(${i})">바로 주문</button>
             </div>
           </div>`).join('')}
       </div>
+      <div class="ai-learn"><strong>AI가 배운 고수 기준으로 만들었어요</strong>큰 덩어리부터 잡고, 바닥에 단단히 세우고, 실루엣과 무게중심, 얇은 부분까지 6가지를 점검했어요. 조회수 높은 3D 조형 영상 34편에서 뽑은 기준이에요.</div>
       <button type="button" class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openAiSheet(${JSON.stringify(title==='스케치'?'':text).replace(/"/g,'&quot;')})">다른 설명으로 다시 만들기</button>`;
   },2500));
 }
@@ -1568,7 +1621,7 @@ function renderExperts(){
   grid.innerHTML=list.map(e=>{
     const src=getThumbUrl(e.workId);
     return `<article class="exp-card">
-      <div class="im">${src?`<img src="${src}" alt="${escHtml(e.name)} 대표작">`:''}<span class="sp">${escHtml(e.spec)}</span></div>
+      <div class="im">${src?`<img src="${src}" alt="${escHtml(e.name)} 대표작">`:''}<span class="sp">${escHtml(e.spec)}</span>${src&&src.startsWith('img/')?'<span class="ai-ex">AI 예시</span>':''}</div>
       <div class="bd">
         <div class="nm-row"><b>${escHtml(e.name)}</b><span class="rt"><em>★</em>${e.rating} · ${e.done}건</span></div>
         <div class="info"><strong>${escHtml(e.start)}</strong><span>평균 작업 ${escHtml(e.days)}</span></div>
@@ -2548,7 +2601,8 @@ function thumb(parts,w=560,h=700){
   const cam=new THREE.PerspectiveCamera(32,w/h,.1,200);fit(cam,g,1.22);TR.render(sc,cam);
   return TR.domElement.toDataURL('image/png');
 }
-WORKS.forEach(w=>w.img=thumb(w.parts));
+const PHOTO_IDS=new Set(['robot','mush','peng','cat','dino','cact','doll','bust']);
+WORKS.forEach(w=>{if(PHOTO_IDS.has(w.id)){w.img='img/w_'+w.id+'.webp';w.photo=1}else w.img=thumb(w.parts)});
 window.thumbFor=(id)=>{const w=WORKS.find(x=>x.id===id)||WORKS[0];return w.img||(w.img=thumb(w.parts))};
 if(window.__onThumbsReady)window.__onThumbsReady();
 const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
@@ -2557,7 +2611,7 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const fmt=n=>n.toLocaleString('ko-KR');
 function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
-  return `<article class="wk${big?' top':''}"><div class="im"><img src="${w.img}" alt="${w.title} 3D 모델">${rank}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
+  return `<article class="wk${big?' top':''}"><div class="im"><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
   <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · 리믹스 ${w.rx}회`:''}</span></div>
   ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}리믹스</button>`:''}
   <button class="vote${voted.has(w.id)?' on':''}" onclick="vote('${w.id}')" aria-pressed="${voted.has(w.id)}" aria-label="${w.title}에 투표">${ICON.heart}${fmt(w.v)}</button></div></article>`;
@@ -2570,7 +2624,7 @@ function renderHall(){
 window.vote=id=>{const w=WORKS.find(x=>x.id===id);if(w.mine){toast('내 작품에는 투표할 수 없어요');return}
   if(voted.has(id)){voted.delete(id);w.v--}else{voted.add(id);w.v++;toast('투표했어요. 순위는 일요일 자정에 확정돼요')}renderHall()};
 renderHall();
-$('mockImg').src=thumb(DINO,760,640);$('proImg').src=thumb(BUST,900,900);
+$('mockImg').src=thumb(DINO,760,640);$('proImg').src='img/w_bust.webp';
 
 // ---------- 3D 스튜디오 ----------
 const brush={m:'draw',size:.5,str:.5,sym:true};let sculptMode=false,sculpting=false;
@@ -2749,6 +2803,55 @@ function checkPartsPrintable(parts){
   const ok=b.min.y<=.15&&b.min.y>=-.35&&h<=20&&fl===0;
   return{ok,note:ok?'출력 가능':'점검 필요',floating:fl,height:h};
 }
+// 3D 모델링 교본(yt4/learn.md, 34편)에서 뽑은 기준. src는 근거 영상 채널
+const MODEL_RULES={
+  big:{t:'큰 덩어리부터',tip:'몸통·머리 같은 큰 덩어리를 먼저 잡고, 작은 디테일은 비율이 맞은 뒤에 붙여요.',src:'FlippedNormals · Blender 공식'},
+  ground:{t:'바닥에 단단히',tip:'피규어는 바닥이 평평하게 닿아야 서요. 떠 있는 부품은 붙이거나 받침대를 달아요.',src:'Wonderful Works 원형 강연'},
+  size:{t:'출력 크기',tip:'20cm가 넘으면 나눠서 출력해요. 너무 작으면 디테일이 뭉개져요.',src:'Wonderful Works 원형 강연'},
+  sil:{t:'실루엣',tip:'멀리서 검은 그림자로 봐도 무엇인지 알아보여야 해요. 너무 가늘거나 납작하면 형태가 약해요.',src:'CG Cookie 6가지 원칙'},
+  bal:{t:'무게중심',tip:'무게중심이 발 아래 바닥 안에 있어야 넘어지지 않아요.',src:'Bran Sculpts · YanSculpts'},
+  thin:{t:'얇은 부분',tip:'너무 얇은 부품은 출력·세척 중에 부러져요. 두께를 주고 속을 채워요.',src:'Wonderful Works 원형 강연'}
+};
+const MODEL_TIPS=[
+  [/얼굴|눈|코|입/,'얼굴을 구 하나로만 시작하면 납작해져요. 구와 원기둥을 겹쳐 앞면 곡률을 주고, 눈두덩과 눈알의 볼록함을 꼭 넣어요. 애니 캐릭터는 해부학을 단순하게, 흐름은 매끄럽게 해요.'],
+  [/비율|머리|등신/,'비율은 부위끼리의 관계예요. 한 부위만 붙잡지 말고 부품을 모두 거칠게 놓은 뒤 전체를 맞춰요. 원화가 있으면 등신, 무게중심, 얼굴과 머리카락 위치부터 대조해요.'],
+  [/디테일|주름|무늬/,'디테일은 비율과 실루엣이 맞은 다음에 넣어요. 해상도를 최대한 오래 낮게 유지하는 게 고수들의 공통 습관이에요.'],
+  [/실루엣|그림자|형태/,'한 각도에서만 보지 말고 정면, 옆, 45도, 멀리서 번갈아 봐요. 검은 실루엣이나 단색(MatCap)으로 바꿔 보면 숨은 실수가 잘 보여요.'],
+  [/참고|레퍼런스|사진/,'시작 전에 참고 사진을 모아 옆 창(PureRef 같은 도구)에 띄워 두고 관찰해요. 겹쳐서 따라 그리면 입체감이 무너지고 실력이 안 늘어요.'],
+  [/연습|잘하|실력|팁/,'고수들의 공통 팁: ① 큰 형태부터 ② 여러 각도에서 확인 ③ 브러시는 핵심 4~10개만 깊이 익히기 ④ 하룻밤 묵혔다가 다시 보기 ⑤ 꾸준히 반복하기.']
+];
+function proReview(parts){
+  const items=[];
+  if(!parts||!parts.length)return{items,pass:0,total:0,note:'부품이 없어요'};
+  const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));g.updateMatrixWorld(true);
+  const kids=g.children,boxes=kids.map(m=>new THREE.Box3().setFromObject(m));
+  const B=new THREE.Box3().setFromObject(g),W=B.max.x-B.min.x,D=B.max.z-B.min.z,H=B.max.y-Math.max(0,B.min.y);
+  const vol=boxes.map(b=>{const v=b.getSize(new THREE.Vector3());return v.x*v.y*v.z});
+  const tv=vol.reduce((a,b)=>a+b,0)||1,top=Math.max(...vol)/tv;
+  const chk=checkPartsPrintable(parts);
+  items.push({k:'big',ok:top>=.18||kids.length<=3,v:`가장 큰 덩어리 ${Math.round(top*100)}%`});
+  items.push({k:'ground',ok:chk.floating===0&&B.min.y<=.15&&B.min.y>=-.35,v:chk.floating?`떠 있는 부품 ${chk.floating}개`:'바닥에 닿아 있음'});
+  items.push({k:'size',ok:H<=20&&H>=1,v:`높이 ${H.toFixed(1)}cm`});
+  const asp=H/Math.max(W,D,.01);
+  items.push({k:'sil',ok:asp>=.4&&asp<=4.5,v:`높이:폭 ${asp.toFixed(1)}`});
+  let cx=0,cz=0;boxes.forEach((b,i)=>{const c=b.getCenter(new THREE.Vector3());cx+=c.x*vol[i];cz+=c.z*vol[i]});cx/=tv;cz/=tv;
+  const foot=boxes.filter(b=>b.min.y<=.15);
+  const fb=foot.length?foot.reduce((a,b)=>a.union(b),foot[0].clone()):B;
+  items.push({k:'bal',ok:cx>=fb.min.x-.1&&cx<=fb.max.x+.1&&cz>=fb.min.z-.1&&cz<=fb.max.z+.1,v:'무게중심이 바닥 안'});
+  const thinN=boxes.filter(b=>{const v=b.getSize(new THREE.Vector3());return Math.min(v.x,v.y,v.z)<.12}).length;
+  items.push({k:'thin',ok:thinN===0,v:thinN?`얇은 부품 ${thinN}개`:'얇은 부품 없음'});
+  const pass=items.filter(x=>x.ok).length,bad=items.find(x=>!x.ok);
+  return{items,pass,total:items.length,note:bad?`${MODEL_RULES[bad.k].t}: ${MODEL_RULES[bad.k].tip}`:'큰 덩어리·바닥·크기·실루엣·무게중심·두께 모두 통과했어요.'};
+}
+// 큰 덩어리부터(큰 부품 먼저 정렬) + 바닥 맞추기
+function applyModelRules(parts){
+  const out=parts.map(p=>({...p,p:[...p.p],s:[...p.s],r:[...p.r]}));
+  const g=new THREE.Group();out.forEach(p=>g.add(makeMesh(p)));g.updateMatrixWorld(true);
+  const vol=g.children.map(m=>{const v=new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());return v.x*v.y*v.z});
+  const B=new THREE.Box3().setFromObject(g);
+  const dy=B.min.y;if(Math.abs(dy)>.01&&Math.abs(dy)<1.5)out.forEach(p=>p.p[1]-=dy);
+  return out.map((p,i)=>[p,vol[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
 window.aiDrafts=(text='',style='')=>{
   const t=String(text);
   let base=DOLL;
@@ -2759,9 +2862,9 @@ window.aiDrafts=(text='',style='')=>{
   else if(/버섯/.test(t))base=MUSH;
   else if(/선인장|식물/.test(t))base=CACT;
   return [0,3,6,9].map(sh=>{
-    const parts=cloneDraftParts(base,sh);
+    const parts=applyModelRules(cloneDraftParts(base,sh));
     const chk=checkPartsPrintable(parts);
-    return {img:thumb(parts,420,420),parts,printable:chk.ok,printNote:chk.note};
+    return {img:thumb(parts,420,420),parts,printable:chk.ok,printNote:chk.note,pro:proReview(parts)};
   });
 };
 
@@ -2860,6 +2963,16 @@ window.sAiRun=(act,label)=>{
       if(!mirN&&!delN){reply='이미 가운데 정렬된 부품만 있어요.';tMsg='이미 좌우가 맞아요'}
       else{load(kept);commit();reply=`오른쪽 부품 ${mirN}개를 거울 복사해서 좌우 대칭을 맞췄어요.`;tMsg='좌우 대칭을 맞췄어요'}
     }
+  }else if(act==='pro'){
+    if(!root.children.length){reply='부품이 아직 없어요. 왼쪽에서 도형을 추가해 주세요.';tMsg='부품을 먼저 추가해 주세요'}
+    else{
+      const r=proReview(ser());
+      reply=`고수 기준 ${r.pass}/${r.total} 통과\n`+r.items.map(x=>`${x.ok?'✓':'!'} ${MODEL_RULES[x.k].t} · ${x.v}`).join('\n');
+      const bad=r.items.filter(x=>!x.ok);
+      if(bad.length)reply+=`\n\n고칠 점: ${MODEL_RULES[bad[0].k].tip}`;
+      else reply+='\n\n마지막 팁: 피규어는 결국 좌우가 조금씩 달라져요. 다 만든 뒤 하룻밤 묵혔다가 정면·옆에서 다시 보세요.';
+      tMsg=`고수 기준 ${r.pass}/${r.total} 통과`;
+    }
   }else if(act==='check'){
     if(!root.children.length){reply='부품이 아직 없어요. 왼쪽에서 도형을 추가해 주세요.';tMsg='부품을 먼저 추가해 주세요'}
     else{
@@ -2881,12 +2994,18 @@ window.sAiSend=()=>{
   else if(txt.includes('바닥'))sAiRun('floor',txt);
   else if(txt.includes('색'))sAiRun('color',txt);
   else if(txt.includes('대칭'))sAiRun('sym',txt);
+  else if(/고수|기준|평가/.test(txt))sAiRun('pro',txt);
   else if(txt.includes('점검'))sAiRun('check',txt);
+  else if(MODEL_TIPS.some(([re])=>re.test(txt))){
+    aiLog.push({role:'me',text:txt});
+    aiLog.push({role:'bot',text:MODEL_TIPS.find(([re])=>re.test(txt))[1]});
+    renderAiLog();
+  }
   else{
     aiLog.push({role:'me',text:txt});
-    aiLog.push({role:'bot',text:'아직 연습 중이에요. 아래 버튼을 써 주세요'});
+    aiLog.push({role:'bot',text:'그 질문은 아직 배우는 중이에요. "얼굴", "비율", "디테일", "실루엣", "연습" 같은 말로 물어보거나 아래 버튼을 써 주세요.'});
     renderAiLog();
-    toast('아직 연습 중이에요. 아래 버튼을 써 주세요');
+    toast('아래 버튼이나 추천 단어로 물어봐 주세요');
   }
 };
 let doneImg='';
