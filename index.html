@@ -372,6 +372,20 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .modal-h h3{font-size:21px;letter-spacing:-.03em}
 .modal-x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3)}
 .modal-x:hover{background:var(--bg)}
+.wk .im.spin-ok{cursor:grab}
+.wk .im .spin-b{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:7px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;pointer-events:none}
+#spinModal .modal{max-width:520px;padding:20px}
+.spin-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-m);overflow:hidden;background:#17191E;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin-stage.drag{cursor:grabbing}
+.spin-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.spin-stage .ai-ex{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600}
+.spin-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;transition:opacity .4s}
+.spin-ctl{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:12px;margin-top:14px}
+.spin-ctl button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.spin-dots{display:flex;justify-content:center;gap:6px}
+.spin-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.spin-dots i.on{background:var(--ink);width:18px;border-radius:3px}
+
 .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .mode-card{text-align:left;padding:20px;border-radius:20px;background:var(--bg);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:border-color var(--t),transform var(--t)}
 .mode-card:hover{border-color:var(--ink)}
@@ -1292,6 +1306,13 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
 </div>
 
 <!-- 의뢰서 시트 -->
+<div class="modal-bg" id="spinModal" role="dialog" aria-modal="true" aria-label="피규어 돌려 보기" onclick="if(event.target===this)closeSpin()">
+  <div class="modal">
+    <div class="modal-h"><h3 id="spinTitle">돌려 보기</h3><button type="button" class="modal-x" onclick="closeSpin()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="spin-stage" id="spinStage"><img id="spinA" alt=""><img id="spinB" alt="" style="opacity:0"><span class="spin-hint" id="spinHint">좌우로 끌어서 돌려 보세요</span><span class="ai-ex">AI 예시</span></div>
+    <div class="spin-ctl"><button type="button" onclick="spinStep(-1)" aria-label="왼쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="spin-dots" id="spinDots"></div><button type="button" onclick="spinStep(1)" aria-label="오른쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+</div>
 <div class="modal-bg" id="reqModal" role="dialog" aria-modal="true" aria-label="작가 의뢰서 작성" onclick="if(event.target===this)closeReqModal()">
   <div class="modal">
     <div class="modal-h">
@@ -2609,10 +2630,34 @@ if(window.__onThumbsReady)window.__onThumbsReady();
 const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
   crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   remix:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'};
+
+const SPIN={robot:[0,1,2,3].map(i=>'img/spin/robot_f'+i+'.webp')};
+let spinF=[],spinP=0,spinT=null,spinAnim=0;
+function spinRender(){const n=spinF.length,p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
+  const A=$('spinA'),B=$('spinB');const a=spinF[i],b=spinF[(i+1)%n];
+  if(A.dataset.s!==a){A.src=a;A.dataset.s=a}if(B.dataset.s!==b){B.src=b;B.dataset.s=b}B.style.opacity=t.toFixed(3);
+  const k=Math.round(p)%n;[...$('spinDots').children].forEach((d,j)=>d.classList.toggle('on',j===k))}
+function spinTo(target){cancelAnimationFrame(spinAnim);const s0=spinP,d=target-s0,t0=performance.now();
+  const go=now=>{const u=Math.min(1,(now-t0)/320),e=1-Math.pow(1-u,3);spinP=s0+d*e;spinRender();if(u<1)spinAnim=requestAnimationFrame(go)};spinAnim=requestAnimationFrame(go)}
+function spinStep(dir){spinStop();spinTo(Math.round(spinP)+dir)}
+function spinStop(){clearInterval(spinT);spinT=null;$('spinHint').style.opacity=0}
+function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!SPIN[id])return;spinF=SPIN[id];spinP=0;
+  spinF.forEach(u=>{const im=new Image();im.src=u});
+  $('spinTitle').textContent=w.title;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
+  $('spinA').alt=w.title+' 돌려 보기';spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;spinT=setInterval(()=>{if(++k>spinF.length){clearInterval(spinT);spinT=null;return}spinTo(Math.round(spinP)+1)},900)}}
+function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').classList.remove('on');document.body.style.overflow=''}
+(()=>{const st=$('spinStage');let x0=0,p0=0,on=false;
+  st.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;p0=spinP;spinStop();cancelAnimationFrame(spinAnim);st.classList.add('drag');st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!on)return;spinP=p0-(e.clientX-x0)/(st.clientWidth/spinF.length*.9);spinRender()});
+  const up=()=>{if(!on)return;on=false;st.classList.remove('drag');spinTo(Math.round(spinP))};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  document.addEventListener('keydown',e=>{if(!$('spinModal').classList.contains('on'))return;if(e.key==='Escape')closeSpin();if(e.key==='ArrowLeft')spinStep(-1);if(e.key==='ArrowRight')spinStep(1)})})();
+Object.assign(window,{openSpin,closeSpin,spinStep});
 const fmt=n=>n.toLocaleString('ko-KR');
 function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
-  return `<article class="wk${big?' top':''}"><div class="im"><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
+  return `<article class="wk${big?' top':''}"><div class="im${SPIN[w.id]?' spin-ok':''}"${SPIN[w.id]?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${SPIN[w.id]?'<span class="spin-b">↻ 360°</span>':''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
   <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · 리믹스 ${w.rx}회`:''}</span></div>
   ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}리믹스</button>`:''}
   <button class="vote${voted.has(w.id)?' on':''}" onclick="vote('${w.id}')" aria-pressed="${voted.has(w.id)}" aria-label="${w.title}에 투표">${ICON.heart}${fmt(w.v)}</button></div></article>`;
