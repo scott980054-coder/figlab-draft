@@ -59,7 +59,7 @@ html[data-mode=pro] #emoji{order:7}
 .mode-sw button.on{background:var(--brand);color:var(--brand-ink)}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
+.top:not(.wk){position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;height:56px;gap:24px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.03em}
 .logo i{width:24px;height:24px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
@@ -1310,7 +1310,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
 <div class="modal-bg" id="spinModal" role="dialog" aria-modal="true" aria-label="피규어 돌려 보기" onclick="if(event.target===this)closeSpin()">
   <div class="modal">
     <div class="modal-h"><h3 id="spinTitle">돌려 보기</h3><button type="button" class="modal-x" onclick="closeSpin()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="spin-stage" id="spinStage"><img id="spinA" alt=""><img id="spinB" alt="" style="opacity:0"><span class="spin-hint" id="spinHint">좌우로 끌어서 돌려 보세요</span><span class="ai-ex">AI 예시</span></div>
+    <div class="spin-stage" id="spinStage"><img id="spinA" alt=""><img id="spinB" alt="" style="opacity:0"><span class="spin-hint" id="spinHint">좌우로 끌어서 돌려 보세요</span><span class="ai-ex" id="spinAi">AI 예시</span></div>
     <div class="spin-ctl"><button type="button" onclick="spinStep(-1)" aria-label="왼쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="spin-dots" id="spinDots"></div><button type="button" onclick="spinStep(1)" aria-label="오른쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div>
 </div>
@@ -2704,8 +2704,20 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   remix:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'};
 
-const SPIN_N={robot:4};
+const SPIN_N={robot:4,mush:4,peng:4,cat:4};
 const SPIN=Object.fromEntries(Object.entries(SPIN_N).map(([k,n])=>[k,Array.from({length:n},(_,i)=>'img/spin/'+k+'_f'+i+'.webp')]));
+function spinFrames(parts,n=12,w=480,h=600){
+  TR.setPixelRatio(1);TR.setSize(w,h,false);
+  const sc=new THREE.Scene();lights(sc);const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));
+  const b0=new THREE.Box3().setFromObject(g),c0=b0.getCenter(new THREE.Vector3());g.position.set(-c0.x,0,-c0.z);
+  const piv=new THREE.Group();piv.add(g);sc.add(piv);
+  const r=Math.max(b0.max.x-b0.min.x,b0.max.z-b0.min.z)*.62+.9;
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.5,64),new THREE.MeshStandardMaterial({color:'#24272E',roughness:.9}));
+  plate.position.y=-.25;plate.receiveShadow=true;sc.add(plate);
+  const cam=new THREE.PerspectiveCamera(32,w/h,.1,200);fit(cam,piv,1.32);
+  const out=[];for(let k=0;k<n;k++){piv.rotation.y=-Math.PI*2*k/n;TR.render(sc,cam);out.push(TR.domElement.toDataURL('image/png'))}
+  return out}
+const spinable=w=>!!(SPIN[w.id]||(w.parts&&w.parts.length));
 let spinF=[],spinP=0,spinT=null,spinAnim=0;
 function spinRender(){const n=spinF.length,p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
   const A=$('spinA'),B=$('spinB');const a=spinF[i],b=spinF[(i+1)%n];
@@ -2715,9 +2727,9 @@ function spinTo(target){cancelAnimationFrame(spinAnim);const s0=spinP,d=target-s
   const go=now=>{const u=Math.min(1,(now-t0)/320),e=1-Math.pow(1-u,3);spinP=s0+d*e;spinRender();if(u<1)spinAnim=requestAnimationFrame(go)};spinAnim=requestAnimationFrame(go)}
 function spinStep(dir){spinStop();spinTo(Math.round(spinP)+dir)}
 function spinStop(){clearInterval(spinT);spinT=null;$('spinHint').style.opacity=0}
-function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!SPIN[id])return;spinF=SPIN[id];spinP=0;
+function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;
   spinF.forEach(u=>{const im=new Image();im.src=u});
-  $('spinTitle').textContent=w.title;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
+  $('spinTitle').textContent=gen?w.title+' · 3D 모델':w.title;$('spinAi').hidden=gen;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
   $('spinA').alt=w.title+' 돌려 보기';spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;spinT=setInterval(()=>{if(++k>spinF.length){clearInterval(spinT);spinT=null;return}spinTo(Math.round(spinP)+1)},900)}}
 function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').classList.remove('on');document.body.style.overflow=''}
@@ -2731,7 +2743,7 @@ Object.assign(window,{openSpin,closeSpin,spinStep});
 const fmt=n=>n.toLocaleString('ko-KR');
 function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
-  return `<article class="wk${big?' top':''}"><div class="im${SPIN[w.id]?' spin-ok':''}"${SPIN[w.id]?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${SPIN[w.id]?`<button type="button" class="spin-b" onclick="event.stopPropagation();openSpin('${w.id}')" aria-label="${w.title} 돌려 보기">↻ 돌려 보기</button>`:''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
+  return `<article class="wk${big?' top':''}"><div class="im${spinable(w)?' spin-ok':''}"${spinable(w)?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${spinable(w)?`<button type="button" class="spin-b" onclick="event.stopPropagation();openSpin('${w.id}')" aria-label="${w.title} 돌려 보기">↻ 돌려 보기</button>`:''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
   <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · ${w.rx}명이 따라 만듦`:''}</span></div>
   ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}따라 만들기</button>`:''}
   <button class="vote${voted.has(w.id)?' on':''}" onclick="vote('${w.id}')" aria-pressed="${voted.has(w.id)}" aria-label="${w.title}에 투표">${ICON.heart}${fmt(w.v)}</button></div></article>`;
