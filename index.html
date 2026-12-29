@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
-<head><meta name="build" content="figlab-v17">
+<head><meta name="build" content="figlab-v21">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2704,7 +2704,7 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   remix:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>'};
 
-const SPIN_N={robot:4,mush:4,peng:4,cat:4};
+const SPIN_N={robot:4,mush:4,peng:4,cat:4,dino:4,cact:4,doll:4,bust:4,hq_knight_cat:4,hq_forest_girl:4,hq_space_bear:4,hq_baby_dragon:4};
 const SPIN=Object.fromEntries(Object.entries(SPIN_N).map(([k,n])=>[k,Array.from({length:n},(_,i)=>'img/spin/'+k+'_f'+i+'.webp')]));
 function spinFrames(parts,n=12,w=480,h=600){
   TR.setPixelRatio(1);TR.setSize(w,h,false);
@@ -2727,12 +2727,12 @@ function spinTo(target){cancelAnimationFrame(spinAnim);const s0=spinP,d=target-s
   const go=now=>{const u=Math.min(1,(now-t0)/320),e=1-Math.pow(1-u,3);spinP=s0+d*e;spinRender();if(u<1)spinAnim=requestAnimationFrame(go)};spinAnim=requestAnimationFrame(go)}
 function spinStep(dir){spinStop();spinTo(Math.round(spinP)+dir)}
 function spinStop(){clearInterval(spinT);spinT=null;$('spinHint').style.opacity=0}
-function openSpin(id){const w=WORKS.find(x=>x.id===id);if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;$('spinModal').classList.remove('spin-modal-photo');
+function openSpin(id,ttl){const w=WORKS.find(x=>x.id===id)||(SPIN_N[id]&&{id,title:ttl||''});if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;$('spinModal').classList.remove('spin-modal-photo');
   spinF.forEach(u=>{const im=new Image();im.src=u});
   $('spinTitle').textContent=gen?w.title+' · 3D 모델':w.title;$('spinAi').hidden=gen;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
   $('spinA').alt=w.title+' 돌려 보기';spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;spinT=setInterval(()=>{if(++k>spinF.length){clearInterval(spinT);spinT=null;return}spinTo(Math.round(spinP)+1)},900)}}
-function openPhoto(src,title){spinStop();cancelAnimationFrame(spinAnim);spinF=[src];spinP=0;
+function openPhoto(src,title){const hid=(src.match(/img\/(hq_\w+)\.webp/)||[])[1];if(hid&&SPIN_N[hid])return openSpin(hid,title);spinStop();cancelAnimationFrame(spinAnim);spinF=[src];spinP=0;
   $('spinTitle').textContent=title;$('spinDots').innerHTML='';$('spinAi').hidden=false;$('spinA').alt=title+' 크게 보기';
   $('spinModal').classList.add('spin-modal-photo');spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden'}
 function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').classList.remove('on');document.body.style.overflow=''}
