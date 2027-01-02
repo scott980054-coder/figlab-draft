@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
-<head><meta name="build" content="figlab-v21">
+<head><meta name="build" content="figlab-v23">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -278,6 +278,8 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .wk.top .meta b{font-size:21px}
 .wk.top .meta span{font-size:13px}
 .wk.top .vote{height:42px;padding:0 16px;font-size:15px}
+.remix.sm{height:36px;padding:0 11px;font-size:13px;gap:4px}.remix.sm svg{width:14px;height:14px}
+.wk:not(.top) .meta{flex-wrap:wrap;row-gap:10px;column-gap:8px;padding:12px}@media (max-width:600px){.wk:not(.top) .meta>.remix,.wk:not(.top) .meta>.vote{flex-basis:100%!important}}.wk:not(.top) .meta>div{flex:1 1 100%;min-width:0}.wk:not(.top) .meta>.remix,.wk:not(.top) .meta>.vote{flex:1 1 0;min-width:0;margin-left:0;justify-content:center;height:36px;padding:0 8px}
 .remix{flex:none;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .wk.top .vote{margin-left:auto}
 .cands-h{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
@@ -2487,9 +2489,10 @@ function emojiAskExpert(){
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update());let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}})}
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -2503,7 +2506,7 @@ const GEO={sphere:new THREE.SphereGeometry(1,48,32),box:new RoundedBoxGeometry(2
   cone:new THREE.ConeGeometry(1,2,48),torus:new THREE.TorusGeometry(1,.3,24,72),capsule:new THREE.CapsuleGeometry(.6,1.2,12,32)};
 const LABEL={sphere:'구',box:'상자',cyl:'원기둥',cone:'원뿔',torus:'고리',capsule:'캡슐',mesh:'불러온 모델',clay:'점토'};
 // 디지털 점토: 잘게 나눈 구를 브러시로 밀고 당겨서 조각한다
-function newClay(){let g=new THREE.IcosahedronGeometry(1,44);g.deleteAttribute('uv');g.deleteAttribute('normal');g=mergeVertices(g);g.computeVertexNormals();return g}
+function newClay(detail=44){let g=new THREE.IcosahedronGeometry(1,detail);g.deleteAttribute('uv');g.deleteAttribute('normal');g=mergeVertices(g);g.computeVertexNormals();return g}
 function nbrs(g){if(g.userData.nb)return g.userData.nb;const ix=g.index.array,n=g.attributes.position.count,S=Array.from({length:n},()=>new Set());
   for(let i=0;i<ix.length;i+=3){const a=ix[i],b=ix[i+1],c=ix[i+2];S[a].add(b).add(c);S[b].add(a).add(c);S[c].add(a).add(b)}return g.userData.nb=S.map(x=>[...x])}
 const _v=new THREE.Vector3(),_n=new THREE.Vector3(),_c=new THREE.Vector3(),_a=new THREE.Vector3();
@@ -2525,7 +2528,7 @@ function sculptSym(g,lp,mode,r,str,sym){sculptGeo(g,lp,mode,r,str);if(sym&&Math.
 function relax(g,w){const A=g.attributes.position.array,nb=nbrs(g),T=new Float32Array(A.length);
   for(let i=0;i<nb.length;i++){let x=0,y=0,z=0;for(const q of nb[i]){x+=A[q*3];y+=A[q*3+1];z+=A[q*3+2]}const n=nb[i].length;T[i*3]=x/n;T[i*3+1]=y/n;T[i*3+2]=z/n}
   for(let i=0;i<A.length;i++)A[i]+=(T[i]-A[i])*w}
-function clayFrom(fn,sm=1){const g=newClay(),A=g.attributes.position.array,p=new THREE.Vector3();
+function clayFrom(fn,sm=1,detail=44){const g=newClay(detail),A=g.attributes.position.array,p=new THREE.Vector3();
   for(let i=0;i<A.length;i+=3){p.fromArray(A,i);fn(p);p.toArray(A,i)}
   for(let k=0;k<sm;k++)relax(g,.5);g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();g.computeBoundingBox();return g}
 const sst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -2549,111 +2552,1326 @@ function chestFn(p){const G=gfn(p);let d=0;
 const CLAYC='#C9B8A6';
 const COLORS=['#E9E6E1','#AEB4BE','#23262D','#C5F23B','#7BC67E','#5E9E5A','#6F8FD8','#B48AD8','#F5B5C8','#E2553B','#F0A35E','#FFD166'];
 const P=(t,p,s,c,r=[0,0,0],f=0)=>({t,p,s:typeof s==='number'?[s,s,s]:s,c,r,f});
-const mir=a=>a.flatMap(x=>x.m?[x,{...x,p:[-x.p[0],x.p[1],x.p[2]],r:[x.r[0],-x.r[1],-x.r[2]]}]:[x]);
+const mir=a=>a.flatMap(x=>{
+  if(!x.m)return [x];
+  const copy={...x,p:[-x.p[0],x.p[1],x.p[2]],r:[x.r[0],-x.r[1],-x.r[2]]};
+  if(x.g?.isBufferGeometry)copy.g=mirrorGeo(x.g);
+  return [x,copy];
+});
 const M=(o)=>({...o,m:1});
 
-// 예시 작품: 전부 스튜디오의 기본 도형만으로 만든 것
-const DOLL=mir([
-  M(P('sphere',[-.56,.26,.22],[.40,.26,.64],'#F2F2EF')),M(P('cyl',[-.56,.42,0],[.30,.14,.32],'#F2F2EF')),
-  M(P('cyl',[-.56,1.32,0],[.28,.88,.30],'#F2D6C3')),
-  P('cyl',[0,3.04,0],[.94,.38,.64],'#A9CDEB'),M(P('cyl',[-.52,2.46,0],[.42,.56,.46],'#A9CDEB')),
-  P('cyl',[0,4.28,0],[.98,1.02,.66],'#A9CDEB'),P('sphere',[0,5.08,0],[1.00,.46,.66],'#A9CDEB'),
-  M(P('cyl',[-1.18,4.84,0],[.35,.48,.37],'#A9CDEB',[0,0,-24])),
-  M(P('capsule',[-1.40,3.90,.02],[.36,.82,.36],'#F2D6C3',[0,0,-8])),M(P('sphere',[-1.50,3.02,.05],[.23,.27,.23],'#F2D6C3')),
-  P('cyl',[0,5.65,0],[.34,.34,.34],'#F2D6C3'),P('sphere',[0,7.05,.08],[1.34,1.28,1.24],'#F2D6C3'),
-  M(P('sphere',[-1.32,6.88,-.02],[.22,.28,.20],'#F2D6C3')),
-  M(P('sphere',[-.48,6.92,1.16],[.26,.24,.12],'#FFFFFF',[0,-14,0],1)),
-  M(P('sphere',[-.48,6.90,1.24],[.20,.22,.10],'#4A3C34',[0,-14,0],1)),
-  M(P('box',[-.48,7.14,1.25],[.26,.035,.06],'#3A2E28',[0,-14,0])),M(P('box',[-.50,7.38,1.20],[.24,.04,.05],'#7D6B5B',[0,-14,-4])),
-  P('sphere',[0,7.38,-.06],[1.48,1.34,1.44],'#9C8A78'),P('sphere',[0,6.42,-.65],[1.20,.88,.84],'#9C8A78'),
-  M(P('sphere',[-1.18,7.06,.18],[.40,.84,.58],'#9C8A78',[0,0,-8])),
-  P('sphere',[0,7.92,.46],[1.32,.66,1.02],'#9C8A78',[14,0,0]),
-  P('sphere',[-.38,7.62,.96],[.52,.36,.42],'#9C8A78',[22,-14,-10]),P('sphere',[.46,7.66,.92],[.54,.36,.42],'#9C8A78',[22,14,10])]);
-const ROBOT=mir([
-  M(P('box',[-.78,.22,.18],[.52,.22,.72],'#8DB3A3')),M(P('sphere',[-.78,.44,.18],[.48,.34,.64],'#E6E0D2')),
-  M(P('sphere',[-.78,.36,.66],[.32,.16,.22],'#8DB3A3')),M(P('cyl',[-.78,1.05,0],[.44,.58,.46],'#E6E0D2')),
-  M(P('box',[-.78,1.48,.36],[.28,.22,.18],'#8DB3A3')),M(P('sphere',[-.78,1.55,0],[.36,.28,.38],'#34373D')),
-  M(P('capsule',[-.78,2.05,0],[.78,.55,.82],'#E6E0D2')),
-  P('sphere',[0,2.55,0],[1.18,.68,1.02],'#E6E0D2'),P('sphere',[0,3.45,0],[1.38,1.25,1.12],'#E6E0D2'),
-  P('sphere',[0,3.12,.38],[1.05,.68,.85],'#8DB3A3'),P('sphere',[0,3.82,.14],[1.22,.68,1.04],'#E6E0D2'),
-  P('cyl',[0,4.42,0],[.72,.22,.72],'#8DB3A3'),P('cyl',[0,4.68,0],[.52,.25,.52],'#34373D'),
-  M(P('sphere',[-1.52,4.02,0],[.46,.42,.48],'#8DB3A3')),M(P('sphere',[-1.42,3.85,0],[.34,.32,.34],'#34373D')),
-  M(P('capsule',[-1.68,3.48,0],[.58,.44,.58],'#E6E0D2',[0,0,-14])),M(P('capsule',[-1.92,2.86,.12],[.66,.48,.66],'#E6E0D2',[10,0,-10])),
-  M(P('cyl',[-2.02,2.48,.18],[.40,.14,.40],'#8DB3A3',[10,0,-10])),M(P('sphere',[-2.04,2.18,.22],[.34,.34,.34],'#E6E0D2')),
-  P('sphere',[0,6.12,0],[1.92,1.56,1.72],'#E6E0D2'),P('sphere',[0,7.28,0],[.82,.44,.78],'#8DB3A3'),
-  P('sphere',[0,6.08,.56],[1.42,1.04,1.28],'#15161A',[0,0,0],1),M(P('sphere',[-.54,6.08,1.76],[.22,.30,.12],'#FFC46B',[0,0,0],1)),
-  M(P('cyl',[-1.92,6.08,0],[.58,.22,.58],'#8DB3A3',[0,0,90])),M(P('sphere',[-2.04,6.08,0],[.22,.42,.42],'#E6E0D2')),
-  P('cyl',[0,7.72,0],[.24,.12,.24],'#8DB3A3'),P('cyl',[0,8.12,0],[.10,.38,.10],'#8DB3A3'),P('sphere',[0,8.58,0],.28,'#8DB3A3',[0,0,0],1)]);
-const MUSH=[
-  P('cyl',[0,.25,0],[3.15,.25,3.15],'#5E8A3A'),
-  P('sphere',[-2.05,.45,1.35],[.72,.42,.68],'#4E7830'),P('sphere',[2.1,.42,1.15],[.65,.38,.62],'#4E7830'),
-  P('sphere',[-1.85,.45,-1.65],[.78,.44,.74],'#5E8A3A'),P('sphere',[1.75,.42,-1.65],[.72,.4,.7],'#4E7830'),
-  P('cyl',[.42,.52,2.15],[.28,.05,.22],'#9E9A8E'),P('cyl',[.58,.52,2.62],[.26,.05,.20],'#8D897E'),
-  P('sphere',[0,1.45,0],[1.95,1.25,1.95],'#E9DFC9'),P('cyl',[0,2.45,0],[1.58,1.25,1.58],'#E9DFC9'),
-  P('box',[.47,1.15,1.78],[.54,.75,.14],'#56341E',[0,15,0]),P('sphere',[.47,1.84,1.78],[.54,.40,.14],'#56341E',[0,15,0]),
-  P('box',[.49,1.15,1.86],[.44,.68,.14],'#7A4A2B',[0,15,0]),P('sphere',[.49,1.82,1.86],[.44,.34,.14],'#7A4A2B',[0,15,0]),
-  P('box',[.51,.55,1.96],[.56,.09,.24],'#8D897E',[0,15,0]),
-  P('box',[-1.08,1.68,1.58],[.42,.44,.16],'#56341E',[0,-34,0]),P('box',[-1.12,1.68,1.64],[.32,.35,.14],'#F4C15A',[0,-34,0],1),
-  P('box',[-1.14,1.24,1.66],[.48,.08,.20],'#56341E',[0,-34,0]),
-  P('box',[1.64,1.68,.86],[.38,.42,.16],'#56341E',[0,62,0]),P('box',[1.70,1.68,.89],[.28,.33,.14],'#F4C15A',[0,62,0],1),
-  P('sphere',[0,3.62,0],[3.12,.52,3.12],'#D8CCB2'),P('sphere',[0,3.92,0],[3.35,.88,3.35],'#C8372D'),P('sphere',[0,4.55,0],[2.45,1.85,2.45],'#C8372D'),
-  P('sphere',[0,6.32,.2],[.42,.16,.42],'#F1E6C8'),P('sphere',[.55,5.95,1.38],.34,'#F1E6C8'),
-  P('sphere',[-1.08,5.45,1.62],.36,'#F1E6C8'),P('sphere',[1.48,5.35,1.48],.38,'#F1E6C8'),
-  P('sphere',[.08,4.92,2.32],.34,'#F1E6C8'),P('sphere',[-2.35,4.48,.85],.32,'#F1E6C8'),
-  P('sphere',[2.48,4.45,.52],.32,'#F1E6C8'),P('sphere',[-1.45,5.45,-1.35],.36,'#F1E6C8'),
-  P('sphere',[1.32,5.55,-1.38],.35,'#F1E6C8'),P('sphere',[0,4.78,-2.35],.34,'#F1E6C8'),
-  P('cyl',[-1.52,5.62,.25],[.36,.78,.36],'#8C8980'),P('box',[-1.52,6.42,.25],[.46,.16,.46],'#9E9A8E')];
-const PENG=mir([
-  M(P('sphere',[-.78,.20,.55],[.55,.20,.75],'#E8923A')),M(P('sphere',[-.78,.16,1.18],[.22,.14,.24],'#E8923A')),
-  P('sphere',[0,2.25,-.08],[1.92,1.95,1.78],'#6E7F93'),P('sphere',[0,2.08,.58],[1.52,1.68,1.38],'#F1EBDD'),
-  M(P('capsule',[-1.98,2.38,-.05],[.48,1.12,.72],'#6E7F93',[6,0,-28])),
-  P('sphere',[0,5.02,-.05],[1.62,1.58,1.56],'#6E7F93'),
-  M(P('sphere',[-.56,4.92,.82],[.72,.86,.74],'#F1EBDD')),P('sphere',[0,4.52,.92],[.95,.64,.72],'#F1EBDD'),
-  M(P('sphere',[-.60,5.02,1.54],[.27,.29,.18],'#15161A',[0,0,0],1)),M(P('sphere',[-.53,5.11,1.69],[.08,.08,.05],'#FFFFFF',[0,0,0],1)),
-  P('cone',[0,4.68,1.78],[.36,.34,.24],'#E8923A',[92,0,0]),
-  P('torus',[0,3.82,.05],[1.46,1.42,1.15],'#C0353A',[90,0,0]),P('torus',[0,3.50,.06],[1.56,1.50,1.12],'#C0353A',[90,0,0]),
-  P('box',[.58,3.55,1.48],[.40,.42,.32],'#C0353A',[8,18,-4]),
-  P('box',[.68,2.58,1.68],[.38,.82,.18],'#C0353A',[-8,18,4]),P('box',[.72,1.72,1.78],[.36,.18,.14],'#A62B30',[-8,18,4])]);
-const CAT=mir([
-  P('sphere',[0,1.55,-.55],[1.95,1.55,2.55],'#E9A35B'),M(P('sphere',[-1.45,1.25,-1.45],[.88,1.25,1.45],'#E9A35B')),
-  P('torus',[0,1.56,-.45],[1.72,1.42,.26],'#C87834'),P('torus',[0,1.48,-1.25],[1.62,1.34,.26],'#C87834'),P('torus',[0,1.52,.25],[1.62,1.34,.24],'#C87834'),
-  P('sphere',[0,1.38,1.48],[1.38,1.05,.95],'#F5EAD8'),
-  M(P('capsule',[-.82,.45,1.72],[.72,.85,.68],'#E9A35B',[0,18,84])),M(P('sphere',[-.38,.36,1.88],[.44,.36,.42],'#F5EAD8')),
-  P('capsule',[1.82,.42,-1.95],[.58,1.05,.58],'#E9A35B',[85,-32,0]),P('capsule',[2.15,.38,-.82],[.52,.85,.52],'#E9A35B',[90,12,0]),
-  P('sphere',[2.12,.42,-1.25],[.36,.34,.22],'#C87834'),P('sphere',[2.18,.40,-.55],[.34,.32,.20],'#C87834'),
-  P('sphere',[0,3.65,1.45],[1.82,1.56,1.58],'#E9A35B'),P('sphere',[0,3.05,1.98],[1.32,.88,1.08],'#F5EAD8'),
-  M(P('sphere',[-.36,3.12,2.86],[.42,.30,.28],'#F5EAD8')),P('cone',[0,3.34,3.06],[.20,.16,.14],'#E88A9A',[180,0,0]),
-  M(P('capsule',[-.74,3.72,2.82],[.14,.44,.12],'#2A1F1A',[0,-18,80])),
-  P('sphere',[0,4.55,2.52],[.11,.36,.08],'#C87834',[32,0,0]),M(P('sphere',[-.32,4.48,2.46],[.10,.32,.08],'#C87834',[32,-14,14])),
-  M(P('cone',[-1.15,5.22,1.25],[.62,.85,.42],'#E9A35B',[8,-10,22])),M(P('cone',[-1.12,5.12,1.42],[.38,.55,.20],'#E88A9A',[8,-10,22]))]);
-const CACT=[
-  P('cyl',[0,.75,0],[1.42,.75,1.42],'#C4683D'),P('cyl',[0,1.45,0],[1.54,.55,1.54],'#C4683D'),
-  P('cyl',[0,2.05,0],[1.66,.45,1.66],'#C4683D'),
-  P('cyl',[0,2.55,0],[1.88,.34,1.88],'#CE7348'),P('torus',[0,2.84,0],[1.76,1.76,.42],'#CE7348',[90,0,0]),
-  P('cyl',[0,2.86,0],[1.68,.10,1.68],'#6E543D'),P('sphere',[0,4.24,0],[1.45,1.56,1.45],'#3B6D35'),
-  ...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return P('sphere',[Math.cos(a)*1.04,4.24,Math.sin(a)*1.04],[.62,1.52,.62],'#4E8A47')}),
-  ...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return P('sphere',[Math.cos(a)*.74,5.94,Math.sin(a)*.74],[.54,.14,.30],'#E86A9A',[0,-i*45,20])}),
-  ...[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3+.3;return P('sphere',[Math.cos(a)*.46,6.10,Math.sin(a)*.46],[.42,.12,.24],'#F58BB3',[0,-(i*60+17),40])}),
-  P('sphere',[0,6.08,0],[.38,.26,.38],'#F5C443')];
-const DINO=mir([
-  M(P('sphere',[-.88,.30,.38],[.62,.30,.82],'#E8833A')),
-  M(P('sphere',[-.88,.18,1.12],[.16,.14,.22],'#F3DDB5')),M(P('sphere',[-1.20,.18,1.02],[.14,.13,.20],'#F3DDB5')),M(P('sphere',[-.56,.18,1.04],[.14,.13,.20],'#F3DDB5')),
-  M(P('cyl',[-.88,.85,.10],[.44,.55,.48],'#E8833A')),M(P('sphere',[-1.05,1.72,-.05],[.76,.95,.86],'#E8833A')),
-  P('sphere',[0,2.55,-.15],[1.56,1.78,1.48],'#E8833A'),P('sphere',[0,2.42,.48],[1.14,1.48,1.05],'#F3DDB5'),
-  M(P('capsule',[-1.32,3.05,.62],[.46,.72,.46],'#E8833A',[-34,0,16])),M(P('sphere',[-1.06,2.36,1.12],[.14,.12,.16],'#F3DDB5')),
-  P('capsule',[0,1.65,-1.55],[1.15,.95,1.05],'#E8833A',[-62,0,0]),P('capsule',[0,1.85,-2.55],[.78,.88,.78],'#E8833A',[-118,0,0]),
-  P('cone',[0,2.52,-3.35],[.42,.85,.42],'#E8833A',[-42,0,0]),P('sphere',[0,1.38,-1.95],[.62,.46,.92],'#F3DDB5'),
-  P('sphere',[0,5.55,.12],[1.55,1.48,1.56],'#E8833A'),P('sphere',[0,5.05,1.22],[1.26,.88,1.08],'#E8833A'),P('sphere',[0,4.62,1.10],[1.05,.48,.92],'#F3DDB5'),
-  M(P('sphere',[-.84,5.65,1.24],[.40,.46,.28],'#F8F7F2',[0,-28,0],1)),M(P('sphere',[-.92,5.64,1.40],[.28,.34,.18],'#1C1614',[0,-28,0],1)),
-  M(P('sphere',[-.84,5.78,1.54],[.08,.08,.06],'#FFFFFF',[0,-28,0],1)),M(P('sphere',[-.30,5.34,2.22],[.07,.06,.05],'#B55B20')),
-  P('cone',[0,7.12,.25],[.24,.42,.28],'#F3DDB5',[12,0,0]),P('cone',[0,6.82,-.75],[.22,.38,.26],'#F3DDB5',[-32,0,0]),
-  P('cone',[0,6.08,-1.35],[.22,.36,.24],'#F3DDB5',[-68,0,0]),P('cone',[0,4.02,-1.42],[.24,.40,.26],'#F3DDB5',[-78,0,0]),
-  P('cone',[0,3.12,-1.68],[.24,.40,.26],'#F3DDB5',[-75,0,0]),P('cone',[0,2.38,-2.20],[.20,.34,.22],'#F3DDB5',[-25,0,0]),
-  P('cone',[0,2.52,-2.90],[.17,.30,.18],'#F3DDB5',[-15,0,0])]);
+function mirrorGeo(geo){
+  const g=geo.clone(),pos=g.attributes.position;
+  g.userData={...g.userData};
+  delete g.userData.nb;
+  for(let i=0;i<pos.count;i++)pos.setX(i,-pos.getX(i));
+  if(g.index){
+    const ix=g.index.array;
+    for(let i=0;i<ix.length;i+=3)[ix[i+1],ix[i+2]]=[ix[i+2],ix[i+1]];
+  }else{
+    // 정점에 딸린 색과 UV도 함께 교환한다.
+    for(const attr of Object.values(g.attributes)){
+      for(let i=0;i<pos.count;i+=3)for(let k=0;k<attr.itemSize;k++){
+        const v=attr.getComponent(i+1,k);
+        attr.setComponent(i+1,k,attr.getComponent(i+2,k));
+        attr.setComponent(i+2,k,v);
+      }
+    }
+  }
+  return finishGeo(g);
+}
+function finishGeo(g){
+  g.computeVertexNormals();
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+  return g;
+}
+function latheGeo(pts,segs=48){
+  const profile=pts.map(([r,y])=>new THREE.Vector2(r,y));
+  if(profile[0].y>profile.at(-1).y)profile.reverse();
+  if(profile[0].x>1e-4)profile.unshift(new THREE.Vector2(0,profile[0].y));
+  if(profile.at(-1).x>1e-4)profile.push(new THREE.Vector2(0,profile.at(-1).y));
+  const lathe=new THREE.LatheGeometry(profile,segs);
+  lathe.deleteAttribute('uv');
+  lathe.deleteAttribute('normal');
+  const g=mergeVertices(lathe,1e-4),ix=g.index.array,faces=[];
+  // 회전축에서 한 점으로 합쳐진 삼각형은 STL에서 제외한다.
+  for(let i=0;i<ix.length;i+=3){
+    const a=ix[i],b=ix[i+1],c=ix[i+2];
+    if(a!==b&&b!==c&&c!==a)faces.push(a,b,c);
+  }
+  g.setIndex(faces);
+  return finishGeo(g);
+}
+function tubeGeo(pts,rad=.14,segs=28,rSegs=12,cap=true,taperFn=null){
+  const curve=new THREE.CatmullRomCurve3(pts.map(v=>new THREE.Vector3(...v)));
+  const {normals,binormals}=curve.computeFrenetFrames(segs,false);
+  const centers=curve.getSpacedPoints(segs),positions=[],indices=[],rings=[];
+  const v=new THREE.Vector3();
+  // 각 고리의 첫 점을 재사용하고 반경이 0인 끝은 꼭짓점 하나로 닫는다.
+  for(let i=0;i<=segs;i++){
+    const radius=taperFn?Math.max(0,taperFn(i/segs)):rad;
+    const ring=[];
+    for(let j=0;j<(radius>0?rSegs:1);j++){
+      const angle=2*Math.PI*j/rSegs;
+      v.copy(centers[i]).addScaledVector(normals[i],radius*Math.cos(angle))
+        .addScaledVector(binormals[i],radius*Math.sin(angle));
+      ring.push(positions.length/3);
+      positions.push(v.x,v.y,v.z);
+    }
+    rings.push(ring);
+    if(!i)continue;
+    const prev=rings[i-1];
+    for(let j=0;j<rSegs;j++){
+      const a=prev[j%prev.length],b=prev[(j+1)%prev.length];
+      const c=ring[j%ring.length],d=ring[(j+1)%ring.length];
+      if(a!==b)indices.push(a,b,c);
+      if(c!==d)indices.push(b,d,c);
+    }
+  }
+  if(cap)for(const i of [0,segs]){
+    const ring=rings[i];
+    if(ring.length===1)continue;
+    const center=positions.length/3;
+    positions.push(...centers[i].toArray());
+    for(let j=0;j<rSegs;j++){
+      const a=ring[j],b=ring[(j+1)%rSegs];
+      if(i===0)indices.push(center,b,a);
+      else indices.push(center,a,b);
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setIndex(indices);
+  return finishGeo(g);
+}
+function extrudeGeo(shapePts,depth=.22,bevel=.06,curveSegs=12,opts={}){
+  const shape=new THREE.Shape(),[first,...rest]=shapePts.map(p=>new THREE.Vector2(...p));
+  shape.moveTo(first.x,first.y);
+  if(opts.smooth)shape.splineThru([...rest,first]);
+  else for(const p of rest)shape.lineTo(p.x,p.y);
+  shape.closePath();
+  const g=new THREE.ExtrudeGeometry(shape,{depth,curveSegments:curveSegs,
+    bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3});
+  g.translate(0,0,-depth/2);
+  return finishGeo(g);
+}
+function G(g,p=[0,0,0],s=1,c='#E9E6E1',r=[0,0,0],f=0,clay=false){
+  return {t:clay?'clay':'mesh',g,p,s:typeof s==='number'?[s,s,s]:s,c,r,f};
+}
+function PEDESTAL(r=2.15,h=.40,col='#1D2026'){
+  const b=Math.min(.085,r*.12,h*.25);
+  const g=latheGeo([[r-b,0],[r-.3*b,.3*b],[r,b],[r,h-b],[r-.3*b,h-.3*b],[r-b,h]],72);
+  return [G(g,[0,0,0],1,col,[0,0,0],6)];
+}
 
-const BUST=[P('cyl',[0,.32,0],[2.25,.32,2.25],'#1C1E22',[0,0,0],1),P('cyl',[0,1.15,0],[.34,.60,.34],'#1C1E22',[0,0,0],1),
-  {...P('clay',[0,2.25,0],[2.6,1.5,1.4],'#8E8E8A'),g:clayFrom(chestFn)},
-  P('cyl',[0,3.9,0],[.62,.8,.62],'#8E8E8A'),{...P('clay',[0,5.65,.1],[1.5,1.85,1.6],'#8E8E8A'),g:clayFrom(headFn)}];
+// 예시 작품: 전부 스튜디오의 기본 도형만으로 만든 것
+const ROBOT = (() => {
+  const shell='#E9E3D5', mint='#9BBCAE', joint='#2B2F37', trim='#67877F';
+  const spin=(profile,p,c,s=1,r=[0,0,0],f=2)=>G(latheGeo(profile),p,s,c,r,f);
+  const oval=(p,s,c,f=2,r)=>P('sphere',p,s,c,r,f);
+  const round=(g,fn)=>{
+    const a=g.attributes.position;
+    for(let i=0;i<a.count;i++) a.setXYZ(i,...fn(a.getX(i),a.getY(i),a.getZ(i)));
+    g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+    return g;
+  };
+  // A continuous shell with a slightly squared cross section.
+  const helmet=round(latheGeo([[.45,-1.47],[.99,-1.41],[1.27,-1.31],[1.47,-1.15],
+    [1.61,-.92],[1.69,-.61],[1.72,-.28],[1.72,.15],[1.67,.5],[1.57,.81],
+    [1.4,1.06],[1.19,1.26],[.94,1.4],[.65,1.49],[.33,1.54],[0,1.555]],80),
+    (x,y,z)=>[x*(1+.085*z*z),y,.855*z*(1+.085*x*x)]);
+  // Nested superellipses follow the dome of the glass. The outer lip
+  // stands proud of the glass at the edge, then rolls into the helmet.
+  const face=(w,h,d,c,f,lip)=>{
+    const profile=lip ? [[.84,-.38],[.98,-.27],[1,-.12],[.997,-.04],[.98,0],[.95,.019],[.91,0],[.88,-.055],[.76,-.12],[0,-.16]]
+      : [[.84,-.29],[.97,-.16],[1,-.07],[.995,-.02],[.97,0],[.9,.009],[.8,.015],[.65,.02],[.5,.023],[.33,.025],[.16,.026],[0,.027]];
+    const g=round(latheGeo(profile,96),(x,y,z)=>{
+      const t=Math.atan2(x,z), k=Math.hypot(x,z)/Math.pow(Math.abs(Math.sin(t))**3.25+Math.abs(Math.cos(t))**3.25,1/3.25);
+      const u=w*k*Math.sin(t), v=-h*k*Math.cos(t);
+      return [u,y-.186*u*u-.165*v*v-.006*v,-v];
+    });
+    return G(g,[0,6.06,d],1,c,[90,0,0],f);
+  };
+  const chest=round(latheGeo([[.87,-.58],[1.025,-.57],[1.095,-.51],[1.105,-.39],[1.08,-.16],
+    [1.02,.12],[.93,.36],[.79,.51],[.63,.57],[.45,.58]],64),
+    (x,y,z)=>[x,y+.39*sst(.18,.88,z)*(1-sst(.3,.9,Math.abs(x)))*sst(.22,-.51,y),.815*z]);
+  const boot=(sole)=>{
+    const g=latheGeo(sole ? [[.9,.318],[.98,.35],[1,.43],[.99,.506],[.94,.55],[.81,.57]]
+      : [[.87,.455],[.97,.505],[.985,.59],[.94,.697],[.83,.786],[.71,.857],[.53,.91],[.28,.95]]);
+    return M(G(round(g,(x,y,z)=>[.49*x*(1+.15*z+.13*z*z),y,.765*z-.55*Math.max(0,y-.64)]),
+      [.77,0,.19],1,sole?mint:shell,[0,9,0],2));
+  };
+  const parts=[
+    ...PEDESTAL(2.15,.4), boot(true),boot(false),
+    M(spin([[.38,-.39],[.48,-.34],[.5,-.25],[.46,.13],[.395,.33],[.35,.37]],[.765,1.14,0],shell,[1,1,1.03],[0,0,5])),
+    M(oval([.795,.86,.387],[.327,.205,.15],mint)),
+    M(spin([[.18,-.08],[.22,-.02],[.21,.045],[.16,.094]],[1.196,1.003,.01],trim,1,[0,0,-90])),
+    M(oval([1.263,1.003,.01],[.066,.14,.14],mint)),
+    M(oval([.72,1.52,0],[.42,.34,.436],joint,6)),
+    M(spin([[.355,-.39],[.438,-.31],[.473,.03],[.445,.3],[.35,.406]],[.67,1.976,0],shell,[1,1,1.04],[0,0,10])),
+    M(spin([[.13,-.18],[.226,-.144],[.273,.08],[.248,.16],[.16,.19]],[.732,1.55,.389],mint,[1,1,.59],[0,0,6])),
+    M(oval([.641,2.218,0],[.519,.42,.54],joint,6)),
+    spin([[.31,1.98],[.62,2.06],[.924,2.25],[1.04,2.45],[1.055,2.595],[.97,2.67]],[0,0,0],shell,[1,1,.8]),
+    spin([[.89,2.508],[.997,2.6],[.962,2.78],[.8,2.84]],[0,0,0],joint,[1,1,.805],undefined,6),
+    spin([[.76,2.6],[.932,2.662],[.995,2.795],[1.022,3.02],[1.003,3.31],[.92,3.52],[.72,3.67]],[0,0,.036],mint,[1,1,.833]),
+    G(chest,[0,3.73,0],1,shell,undefined,2),
+    spin([[.56,4.114],[.729,4.189],[.706,4.27],[.57,4.34]],[0,0,0],mint,[1,1,.925]),
+    spin([[.49,4.235],[.562,4.298],[.56,4.4],[.501,4.427],[.54,4.485],[.541,4.766]],[0,0,0],joint,1,undefined,6),
+    M(oval([.564,2.409,.665],[.062,.062,.052],trim,6)),
+    M(oval([.232,3.439,.807],[.051,.052,.06],trim,6)),
+    // Ball joints, turned armour sleeves and three curled finger segments.
+    M(oval([1.098,3.848,0],[.411,.416,.428],joint,6)),
+    M(spin([[.249,-.38],[.31,-.31],[.321,.16],[.276,.31]],[1.316,3.53,0],shell,1,[0,0,22])),
+    M(spin([[.335,-.179],[.428,-.153],[.441,-.086],[.415,.098],[.345,.242],[.239,.337],[.111,.386]],[1.239,3.945,0],mint,[1,1,1.063],[0,0,17])),
+    M(oval([1.362,3.946,.41],[.078,.078,.06],trim,6)),
+    M(oval([1.464,3.164,.018],[.309,.313,.315],joint,6)),
+    M(spin([[.343,-.398],[.409,-.32],[.418,-.21],[.395,.018],[.328,.298],[.252,.355]],[1.568,2.824,.064],shell,1,[-9,0,15])),
+    M(spin([[.308,-.126],[.389,-.11],[.421,.024],[.414,.108],[.345,.134]],[1.638,2.531,.107],mint,1,[-9,0,15])),
+    M(oval([1.665,2.275,.125],[.303,.333,.265],shell)),
+    M(oval([1.42,2.287,.301],[.129,.229,.144],mint,2,[15,0,-27])),
+    ...[-1,0,1].map(i=>M(G(tubeGeo([[1.655+i*.151,2.265,.237],[1.652+i*.151,2.103,.27],
+      [1.609+i*.15,1.993+.031*i*i,.24],[1.536+i*.15,1.945+.031*i*i,.177]],.1,16,12,true,t=>.102*(1-sst(.73,1,t)**2)),
+      [0,0,0],1,shell,undefined,2))),
+    G(helmet,[0,6.115,0],1,shell,undefined,2),
+    oval([0,7.515,.307],[.555,.205,.789],mint),
+    face(1.493,1.082,1.641,shell,0,true),
+    face(1.391,.997,1.635,joint,6,true),
+    face(1.322,.929,1.625,'#111318',1,false),
+    M(oval([.656,6.01,1.566],[.164,.258,.107],'#FFD27D',5,[0,16,0])),
+    M(spin([[.43,-.23],[.601,-.1],[.631,.025],[.589,.18],[.507,.236]],[1.664,6.071,0],mint,1,[0,0,-90])),
+    M(spin([[.449,-.092],[.495,-.04],[.482,.031],[.429,.066]],[1.889,6.071,0],trim,1,[0,0,-90])),
+    M(oval([1.94,6.071,0],[.118,.405,.405],shell)),
+    spin([[.283,7.56],[.302,7.676],[.241,7.776],[.126,7.817],[.094,8.231],[.124,8.34]],[0,0,-.035],mint),
+    oval([0,8.38,-.035],.22,mint,1)
+  ];
+  return mir(parts);
+})();
+
+const MUSH = (() => {
+  const moss=['#4A6F2E','#5B8236','#3F5E27'], stone='#948F84', bark='#492D1B';
+  const parts=[...PEDESTAL(3.15,.42)];
+  const {sin,cos,PI,hypot,atan2}=Math;
+  const revolve=(profile,n,fn)=>{
+    const g=latheGeo(profile,n), a=g.attributes.position;
+    for(let i=0;i<a.count;i++){
+      const x=a.getX(i), z=a.getZ(i), t=atan2(x,z);
+      const [r,y]=fn(hypot(x,z),a.getY(i),t);
+      a.setXYZ(i,r*sin(t),y,r*cos(t));
+    }
+    g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox();
+    return g;
+  };
+  const add=(g,c,f,p=[0,0,0],r,s)=>parts.push(G(g,p,s,c,r,f));
+  const hill=r=>1.095-.068*r*r;
+  add(latheGeo([[2.79,.32],[2.907,.39],[2.955,.492],...[2.9,2.7,2.4,2,1.5,1,.5,0].map(r=>[r,hill(r)])],72),moss[2],4);
+  // Small overlapping hummocks with rippled crowns, leaving the lane clear.
+  const tuft=clayFrom(p=>{
+    const {x,y,z}=p;
+    p.multiplyScalar(1+.074*sin(8*x+2*y)*cos(7*z-y)+.045*sin(11*z+7*y));
+  },1,9);
+  for(let i=0;i<13;i++){
+    const a=.394+i*.453, r=2.06+.22*sin(i*4.1), w=.51+.14*cos(3.7*i);
+    add(tuft.clone(),moss[i%3],4,[r*sin(a),hill(r)-.065,r*cos(a)],[0,a*180/PI,0],[w,.265+.116*cos(2*i),.475]);
+  }
+  for(let i=0;i<5;i++){
+    const z=1.972+i*.206, x=.142*sin(i*1.15)-.022+((i%2)*2-1)*.118;
+    parts.push(P('sphere',[x,hill(z)-.004,z],[.26+.035*cos(i),.103,.159],stone,[13,7*cos(i*2),0],3));
+  }
+  for(const side of [-1,1])for(const i of [-1,0,1]){
+    const x=side*1.41, z=1.566;
+    const leaf=tubeGeo([[x,.72,z],[x+.072*i,1.069,z+.093],[x+.289*i,1.351-.153*i*i,z+.123]],.11,16,10,true,
+      t=>.11*(.7+.3*sin(t*PI))*(1-t**3));
+    add(leaf,'#779441',4);
+  }
+  const stem=revolve([[1.39,.639],[1.655,.786],[1.722,.952],[1.715,1.253],[1.653,1.702],
+    [1.543,2.203],[1.42,2.73],[1.337,3.19],[1.316,3.613],[1.383,3.99],[1.57,4.341]],144,
+    (r,y,t)=>[r*(1+(.009+.016*sst(2,1,y)+.012*sst(3,4,y))*sin(17*t+.8*y)+.006*sin(27*t-.48*y)+.009*sin(7*t+y)),y]);
+  add(stem,'#E7DBC2',3);
+
+  // Radial wall coordinates. The timberwork leans back with the stalk.
+  const arch=(w,h,d,b)=>extrudeGeo([[-w,0],[w,0],...Array.from({length:21},(_,i)=>
+    [w*cos(i*PI/20),h+w*sin(i*PI/20)])],d,b);
+  for(const angle of [0,-54,54]){
+    const door=angle===0, a=angle*PI/180, y=door?.94:1.87, z=door?1.713:1.613;
+    const frame=new THREE.Matrix4().makeRotationY(a).multiply(new THREE.Matrix4().makeRotationX(-.207));
+    const place=(g,c,x,v,d,f=3)=>{
+      g.translate(x,v,d).applyMatrix4(frame);
+      add(g,c,f,[z*sin(a),y,z*cos(a)]);
+    };
+    const beam=(w,h,d,c,x,v,depth,b=.018)=>place(extrudeGeo([[-w,-h],[w,-h],[w,h],[-w,h]],d,b),c,x,v,depth);
+    if(door){
+      place(arch(.548,1.039,.342,.055),bark,0,0,-.051);
+      place(arch(.456,1.035,.167,.026),'#6D452A',0,.008,.119);
+      for(const x of [-.271,-.093,.093,.271]){
+        const h=1.044+Math.sqrt(.45**2-x*x);
+        beam(.008,h/2-.014,.081,'#50311D',x,h/2,.186,.007);
+      }
+      for(const h of [.346,1.023]) beam(.163,.037,.121,'#393635',-.349,h,.211,.024);
+      place(new THREE.SphereGeometry(.098,24,16),'#312F2C',.292,.719,.258,6);
+      parts.push(P('sphere',[0,.914,1.768],[.701,.154,.331],stone,undefined,3));
+    }else{
+      place(arch(.329,.437,.328,.043),bark,0,0,-.058);
+      place(arch(.26,.423,.161,.021),'#F6C760',0,.019,.081,5);
+      beam(.018,.369,.127,bark,0,.375,.152);
+      beam(.299,.016,.127,bark,0,.379,.151);
+      beam(.413,.047,.318,'#684329',0,-.014,.079,.024);
+    }
+  }
+
+  // Both surfaces share the same lobed silhouette, including the gill tips.
+  const wave=(r,t)=>(r/2.7)**1.6*(.145*sin(3*t+.74)+.098*cos(5*t-.39)+.04*sin(11*t));
+  const rim=(r,t)=>r*(1+(r/2.7)*(.023*sin(5*t+.6)+.013*cos(9*t)));
+  const roof=r=>4.178+2.945*(1-sst(0,2.98,r))+.219*sin(PI*r/2.652)**2;
+  const top=Array.from({length:35},(_,i)=>{const r=2.652*(1-i/34);return [r,roof(r)]});
+  const cap=revolve([[1.17,4.21],[1.932,4.108],[2.414,4.027],[2.599,4.026],
+    [2.712,4.075],[2.749,4.174],[2.723,4.251],...top],144,(r,y,t)=>[rim(r,t),y+wave(r,t)]);
+  add(cap,'#C4382D',2);
+  const gills=revolve([[1.12,3.802],[1.32,3.667],[1.52,3.606],[1.78,3.61],[2.1,3.699],
+    [2.368,3.823],[2.536,3.948],[2.615,4.095],[2.471,4.237],[1.558,4.438]],360,
+    (r,y,t)=>[rim(r,t),y+wave(r,t)+.1*sst(1.14,1.49,r)*sst(4.11,3.87,y)*(1-(.5+.5*cos(60*t+.67*r))**3)]);
+  add(gills,'#D6C6A5',3);
+  // Tangent frames derived from the roof keep each spot embedded on a slope.
+  const surface=(r,t)=>new THREE.Vector3(rim(r,t)*sin(t),roof(r)+wave(r,t),rim(r,t)*cos(t));
+  for(const [r0,n,phase] of [[.36,2,.16],[1.02,5,.72],[1.76,8,.15],[2.355,9,.43]]){
+    for(let j=0;j<n;j++){
+      const t=phase+2*PI*j/n, r=r0+.118*sin(j*4+phase*8);
+      const v=surface(r,t);
+      if(Math.hypot(v.x+1.53,v.z+.08)<.55)continue;
+      const N=surface(r+.004,t).sub(v).cross(surface(r,t+.004).sub(v)).normalize();
+      const size=.182+.059*sin(14*t+3*r);
+      const spot=new THREE.SphereGeometry(1,24,14).scale(size,.118,.84*size)
+        .rotateY(2*t).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),N));
+      add(spot,'#F3EAD2',0,v.addScaledVector(N,-.049).toArray());
+    }
+  }
+  // Staggered stone courses widen into a rolled chimney pot.
+  const courses=[];
+  for(let i=0;i<8;i++){
+    const y=5.217+i*.216, r=.297+.011*sin(i*4);
+    courses.push([r-.035,y],[r,y+.031],[r+.003,y+.175],[r-.031,y+.211]);
+  }
+  const chimney=revolve(courses,72,(r,y,t)=>[r*(1-.09*(.5+.5*cos(8*t+PI*Math.floor((y-5.214)/.216)))**10),y]);
+  const A=chimney.attributes.position;
+  for(let i=0;i<A.count;i++)A.setX(i,A.getX(i)-.182*sst(5.632,6.803,A.getY(i)));
+  chimney.computeVertexNormals(); chimney.computeBoundingBox(); chimney.computeBoundingSphere();
+  add(chimney,'#88837A',3,[-1.429,0,-.082]);
+  add(latheGeo([[.297,6.849],[.377,6.922],[.391,7.102],[.354,7.2],[.244,7.2],[.216,7.125],[.21,7.034]]),'#ABA496',3,[-1.61,0,-.082]);
+  parts.push(P('cyl',[-1.61,7.016,-.082],[.212,.073,.212],'#403930',undefined,3));
+  return parts;
+})();
+
+const PENG = (() => {
+  const slate='#5D6F82', cream='#F2ECE0', orange='#E8923A', red='#B82E34';
+  const {PI,sin,cos,sqrt,atan2,hypot}=Math;
+  const parts=[...PEDESTAL(2.10,.4)];
+  const fur=(g,c,p=[0,0,0],s=1,r)=>G(g,p,s,c,r,4);
+  const warp=(g,fn)=>{
+    const a=g.attributes.position;
+    for(let i=0;i<a.count;i++)a.setXYZ(i,...fn(a.getX(i),a.getY(i),a.getZ(i)));
+    g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+    return g;
+  };
+  const plumage=(y0,h,w,bend,d,z0)=>{
+    const radius=y=>{
+      const v=(y-y0)/h;
+      return w*sqrt(Math.max(0,1-v*v))*(1-bend*v+.138*v*v);
+    };
+    const profile=Array.from({length:49},(_,i)=>{
+      const y=y0-h*cos(PI*i/48);
+      return [radius(y),y];
+    });
+    parts.push(fur(latheGeo(profile,80),slate,[0,0,z0],[1,1,d]));
+    return (x,y)=>z0+d*sqrt(Math.max(0,radius(y)**2-x*x));
+  };
+  const belly=plumage(2.823,2.291,1.872,.184,.857,-.046);
+  const face=plumage(5.937,1.563,1.665,.105,.887,.046);
+  // Smoothly conform thin, closed patches to the down underneath.
+  const patch=(surface,outline)=>{
+    const rings=Array.from({length:20},(_,i)=>[(20-i)/20,.019+.042*(1-(1-i/20)**3)]);
+    const g=latheGeo([[0,-.209],[.4,-.208],[.75,-.19],[.94,-.148],[.999,-.064],...rings,[0,.061]],112);
+    return fur(warp(g,(u,d,v)=>{
+      const [x,y]=outline(u,-v);
+      return [x,y,surface(x,y)+d];
+    }),cream);
+  };
+  parts.push(patch(belly,(u,v)=>[1.523*u*(1-.173*v),2.692+2.011*v]));
+  parts.push(patch(face,(u,v)=>{
+    const x=1.431*u*(1-.126*v);
+    const cleft=.679*Math.exp(-((x/.405)**2))*sst(.04,1,v);
+    return [x,5.80+1.108*v-cleft+.137*u*u*sst(0,.6,v)];
+  }));
+  // Tapered flippers arc back slightly at the tips.
+  const wing=clayFrom(p=>{
+    const {x,y,z}=p, t=(1-y)*.5;
+    p.set(1.39+1.364*t+.194*sin(PI*t)+.276*x*(1+.148*y),
+      4.338-2.186*t+.149*x,.046+.43*z*(1+.27*y)-.238*t*t);
+  },1,20);
+  parts.push(M(fur(wing,slate)));
+  parts.push(M(P('sphere',[.897,.614,.324],[.625,.312,.789],orange,[0,9,0],2)));
+  for(const i of [-1,0,1]){
+    const toe=clayFrom(p=>{
+      p.x*=.244*(1+.225*p.z); p.y=Math.max(-.169,p.y*.194);
+      p.z*=.507;
+    },1,10);
+    parts.push(M(G(toe,[.995+.312*i,.503,.972-.116*i*i],1,orange,[0,7+17*i,0],2)));
+  }
+  for(const side of [-1,1]){
+    const x=side*.778,y=5.949,z=face(x,y)+.051;
+    const turn=[0,side*24,0];
+    parts.push(P('sphere',[x,y,z],[.243,.264,.16],'#15171C',turn,1));
+    // Both glints face the same studio softbox.
+    parts.push(P('sphere',[x-.048,y+.079,z+.112+side*.02],[.061,.063,.072],'#FFFFFF',turn,1));
+    parts.push(P('sphere',[x+.083,y-.099,z+.087-side*.028],[.041,.035,.079],'#91A3B2',turn,1));
+  }
+  const bill=(upper)=>clayFrom(p=>{
+    const {x,y,z}=p;
+    const height=upper ? (y>0?.212:.039) : (y>0?.042:.136);
+    p.set(x*(upper?.428:.357)*(1-.447*z),y*height-.071*z-.053*x*x,.412*z);
+  },1,18);
+  parts.push(G(bill(false),[0,5.554,1.559],1,'#BE6229',undefined,2),
+    G(bill(true),[0,5.616,1.579],1,orange,undefined,2));
+
+  // Diagonal, opposing twists on the three rolls form knitted chevrons.
+  for(let row=0;row<3;row++){
+    const R=1.549-.037*row;
+    const g=new THREE.TorusGeometry(R,.232,20,384).rotateX(-PI/2);
+    warp(g,(x,y,z)=>{
+      const t=atan2(x,z), a=atan2(y,hypot(x,z)-R);
+      const twist=72*t+(row===1?-2:2)*a;
+      const wool=.231+.016*cos(twist)+.004*cos(2*twist);
+      return [(R+wool*cos(a))*sin(t),4.222+.293*row+.211*sin(a)*wool/.231-.105*cos(t)+.075*sin(t+.45*row),
+        .901*(R+wool*cos(a))*cos(t)+.031];
+    });
+    parts.push(fur(g,red));
+  }
+  // The scarf bends around the right breast, then kicks out at the hem.
+  const drape=(u,t,d)=>{
+    const x=.713+.277*t+.435*u;
+    const y=4.985-2.027*t+.049*u;
+    const z=1.642-.39*x*x+.095*sin(PI*t)+.123*t*t+.063*cos(2*PI*t);
+    return [x,y,z+d];
+  };
+  const hem=latheGeo([[.719,0],[.939,.016],[1,.054],[1,.12],[1,.23],[1,.34],[1,.45],[1,.56],
+    [1,.67],[1,.78],[1,.904],[.965,.95],[.783,.987],[.45,1],[0,1.008]],64);
+  parts.push(fur(warp(hem,(x,y,z)=>drape(x,1-y,.187*z)),red));
+  for(let col=-2;col<=2;col++){
+    const u=col*.388;
+    for(const side of [-1,1]){
+      const points=Array.from({length:43},(_,j)=>{
+        const t=.04+.93*j/42, phase=t*PI*21;
+        const v=u+side*(.091+.047*sin(phase));
+        return drape(v,t,.17*sqrt(1-v*v)+.014*side*cos(phase));
+      });
+      parts.push(fur(tubeGeo(points,.053,80,10,true,t=>.06*(.87+.13*sin(t*PI*21))),col%2?red:'#C3393B'));
+    }
+    const [x,y,z]=drape(u,.922,.025);
+    const tassel=tubeGeo([[x,y,z],[x+.032,y-.184,z+.022],[x+.043+.053*u,y-.369,z+.06],
+      [x+.078+.1*u,y-.579+.058*u*u,z+.142]],.078,22,12,true,t=>.081*(1+.131*sin(t*PI*6))*(1-sst(.897,1,t)**2));
+    parts.push(fur(tassel,red));
+  }
+  return mir(parts);
+})();
+
+const CAT = (() => {
+  const coat='#E59A52', stripe='#BD6B2A', ivory='#F5ECDC', chocolate='#2C1F1A';
+  const {sqrt,sin,cos,PI,exp}=Math;
+  const parts=[...PEDESTAL(2.35,.4)];
+  const fur=(g,c,p=[0,0,0],s=1,r)=>G(g,p,s,c,r,4);
+  const warp=(g,fn)=>{
+    const a=g.attributes.position;
+    for(let i=0;i<a.count;i++)a.setXYZ(i,...fn(a.getX(i),a.getY(i),a.getZ(i)));
+    g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+    return g;
+  };
+  // The spine runs diagonally from the tucked paws to the raised rump.
+  const loaf=(x,y,z)=>{
+    const width=1.941*(1-.132*y-.094*z+.081*y*y);
+    return [.524-.637*z+width*x,Math.max(.309,2.106+1.952*y-.222*z),-.372+2.049*z];
+  };
+  parts.push(G(clayFrom(p=>p.set(...loaf(p.x,p.y,p.z)),1,29),[0,0,0],1,coat,undefined,4,true));
+  // Each saddle follows a latitude of the loaf from haunch to haunch.
+  for(const [z0,width] of [[-.864,.057],[-.609,.086],[-.316,.078],[-.027,.067],[.24,.053]]){
+    const g=tubeGeo([[-1,0,0],[0,0,0],[1,0,0]],1,52,14,true,t=>t===1?0:sin(PI*t)**.61);
+    parts.push(fur(warp(g,(u,v,w)=>{
+      const a=1.895*u, z=z0+width*w+.052*sin(5*a)*sin(a);
+      const r=sqrt(1-z*z)+.045*v-.028;
+      return loaf(r*sin(a),r*cos(a),z);
+    }),stripe));
+  }
+  const bib=clayFrom(p=>{
+    const {x,y,z}=p;
+    p.set(x*(1.314+.218*y),1.823+1.367*y-.163*z,.819+1.209*z+.173*y);
+  },1,22);
+  const cx=-.475;
+  parts.push(fur(bib,ivory,[cx,0,0]));
+  for(const side of [-1,1]){
+    const x=cx+side*.83;
+    parts.push(P('sphere',[x,.837,.924],[.732,.554,.95],coat,[0,-side*13,0],4));
+    const paw=clayFrom(p=>{
+      const {x,y,z}=p;
+      const split=.057*exp(-(((Math.abs(x)-.296)/.068)**2))*sst(.43,.97,z);
+      p.set(.646*x,Math.max(-.38,.456*y-split),.621*z-split);
+    },1,20);
+    parts.push(fur(paw,ivory,[x-.091*side,.708,1.519]));
+    for(const i of [-1,1]){
+      const x0=x-.091*side+i*.18;
+      parts.push(fur(tubeGeo([[x0,.523,2.003],[x0,.661,2.067],[x0,.789,2.059],[x0,.945,1.977]],
+        .031,16,10,true,t=>t===1?0:.032*sin(PI*t)**.47),'#CCAD89'));
+    }
+  }
+  // Curled tail and flush bands use the very same arc-length sampling.
+  const route=[[1.426,1.18,-1.53],[2.142,.926,-1.014],[2.289,.784,-.22],
+    [2.101,.741,.638],[1.783,.715,1.233],[1.299,.734,1.523],[.773,.745,1.607]];
+  const tailRadius=t=>(.451-.065*t)*(1-sst(.889,1,t)**2)**.5;
+  parts.push(fur(tubeGeo(route,.42,84,24,true,tailRadius),coat));
+  const arc=new THREE.CatmullRomCurve3(route.map(a=>new THREE.Vector3(...a)));
+  for(const t of [.183,.326,.464,.591,.721,.843]){
+    const knots=Array.from({length:7},(_,i)=>arc.getPointAt(t+.009*(i-3)).toArray());
+    const band=tubeGeo(knots,.4,12,24,true,u=>tailRadius(t+.054*(u-.5))+.014-.109*(2*u-1)**6);
+    parts.push(fur(band,stripe));
+  }
+
+  // Cheek width, brow and muzzle depth share a surface with the face markings.
+  const headAt=[cx,3.768,.658];
+  const width=v=>2.174*(1-.145*v+.084*exp(-(((v+.23)/.319)**2)));
+  const depth=(x,v)=>1.676*(1-.113*v)+.079*exp(-(((Math.abs(x)-1.109)/.501)**2+((v+.242)/.327)**2));
+  const skin=(x,y)=>{
+    const v=y/1.919;
+    return depth(x,v)*sqrt(Math.max(0,1-v*v-(x/width(v))**2));
+  };
+  const head=clayFrom(p=>{
+    p.x*=width(p.y); p.z*=depth(p.x,p.y); p.y*=1.919;
+  },1,32);
+  parts.push(G(head,headAt,1,coat,undefined,4,true));
+  const place=(g,c,f=4)=>parts.push(G(g,headAt,1,c,undefined,f));
+  // A closed, thin piece of fur projected onto the cheek planes.
+  const patch=(outline,color)=>{
+    const rings=Array.from({length:18},(_,i)=>[1-i/18,.011+.048*sst(0,6,i)]);
+    const g=latheGeo([[0,-.202],[.5,-.183],[.81,-.16],[.963,-.102],[.999,-.045],...rings,[0,.059]],96);
+    place(warp(g,(u,d,v)=>{
+      const [x,y]=outline(u,-v);
+      return [x,y,skin(x,y)+d];
+    }),color);
+  };
+  patch((u,v)=>[1.998*u,-.813+.891*v+.19*u*u-.093*cos(PI*u*2)*sst(.21,1,v)],ivory);
+  const stroke=(xy,r,c,offset,squash=1)=>{
+    const path=xy.map(([x,y])=>[x,y,0]);
+    const g=tubeGeo(path,r,36,14,true,t=>t===1?0:r*sin(PI*t)**.54);
+    place(warp(g,(x,y,z)=>[x,y,skin(x,y)+offset+(z>0?squash:1.47)*z]),c);
+  };
+  for(const side of [-1,1]){
+    const flip=pts=>pts.map(([x,y])=>[x*side,y]);
+    // A relaxed crescent with a fine lifted outer corner.
+    stroke(flip([[.408,.079],[.594,.237],[.857,.303],[1.108,.295],[1.355,.239],[1.542,.17]]),
+      .056,chocolate,-.008,.94);
+    stroke(flip([[.282,.617],[.361,.962],[.43,1.249],[.573,1.544],[.681,1.747]]),
+      .131,stripe,-.023,.45);
+    stroke(flip([[-.046,.949],[.089,1.111],[.223,1.209],[.382,1.31]]),.075,stripe,-.01,.52);
+    stroke(flip([[.764,.852],[.898,1.129],[1.086,1.34],[1.244,1.48]]),.108,stripe,-.008,.58);
+    stroke(flip([[1.446,-.091],[1.753,-.068],[2.023,.057],[2.156,.171]]),.116,stripe,-.012,.51);
+    stroke(flip([[1.629,-.345],[1.853,-.398],[2.078,-.351],[2.31,-.234]]),.099,stripe,-.008,.56);
+    const padX=cx+side*.352;
+    parts.push(P('sphere',[padX,3.244,2.201],[.564,.433,.341],ivory,undefined,4));
+    for(const [u,v] of [[.112,.045],[.251,.109],[.221,-.051]]){
+      parts.push(P('sphere',[padX+side*u,3.244+v,2.201+.341*sqrt(1-(u/.564)**2-(v/.433)**2)-.033],
+        [.032,.031,.061],'#C89971',undefined,4));
+    }
+    const smile=tubeGeo([[cx,3.32,2.458],[cx+.049*side,3.238,2.49],[cx+.161*side,3.158,2.508],
+      [cx+.295*side,3.147,2.53],[cx+.443*side,3.197,2.517]],.031,24,10,true,t=>.028*(1-t**3));
+    parts.push(fur(smile,'#653828'));
+    // Rounded triangular ears with a rolled edge and recessed pink concha.
+    const ear=(inner)=>{
+      const section=inner ? [[0,-.116],[.69,-.091],[1,-.02],[.96,.012],[.75,.049],[.49,.015],[0,-.018]]
+        : [[0,-.555],[.58,-.471],[.883,-.281],[1,-.023],[.987,.088],[.864,.203],[.767,.203],[.642,.128],[.42,.044],[0,0]];
+      const g=warp(latheGeo(section,64),(x,d,y)=>{
+        const v=-y*(inner?.769:1), u=x*(inner?.689:1);
+        return [side*.385*v+.794*u*(1-.626*v),1.186*v,1.41*d+(inner?.133:0)-.109*v*v+.203*side*u];
+      });
+      parts.push(fur(g,inner?'#E99AA8':coat,[cx+side*1.493,5.414,.595]));
+    };
+    ear(false); ear(true);
+  }
+  const nose=clayFrom(p=>{
+    p.x*=.247*(1+.49*p.y); p.y*=.153; p.z*=.146;
+  },1,13);
+  parts.push(G(nose,[cx,3.491,2.463],1,'#E88F9D',undefined,2));
+  return parts;
+})();
+
+const DINO = (() => {
+  const skin = '#DE7D3B', cream = '#EFE5C6', nail = '#F4EBD0';
+  const V = THREE.Vector3, parts = PEDESTAL(2.25, .40);
+  const sculpt = (fn, detail = 18, color = skin, finish = 2) =>
+    G(clayFrom(fn, 1, detail), [0, 0, 0], 1, color, [0, 0, 0], finish, true);
+  const pair = part => parts.push(...mir([M(part)]));
+  const satin = (geo, color = skin) => G(geo, [0, 0, 0], 1, color, [0, 0, 0], 2);
+  const bell = t => Math.exp(-t*t);
+
+  // Radius, elevation and forward drift, from the seat to the throat.
+  const profile = new THREE.CatmullRomCurve3([
+    [.09,1.12,0], [.61,1.22,0], [1.02,1.52,0], [1.26,2.02,0],
+    [1.34,2.49,0], [1.28,3.05,.015], [1.15,3.64,.055],
+    [1.02,4.07,.095], [.89,4.41,.14], [.865,4.76,.18], [.92,5.16,.20], [.825,5.65,.25]
+  ].map(v => new V(...v))).getPoints(100);
+  const section = y => {
+    const i = profile.findIndex(q => q.y >= y);
+    if (i <= 0) return i === 0 ? profile[0] : profile.at(-1);
+    const lo = profile[i-1], hi = profile[i];
+    return lo.clone().lerp(hi, (y-lo.y)/(hi.y-lo.y));
+  };
+  const torso = latheGeo(profile.map(q => [q.x, q.y]), 64);
+  const warp = (geo, fn) => {
+    const a = geo.attributes.position, p = new V();
+    for (let i=0; i<a.count; i++) {
+      p.fromBufferAttribute(a, i);
+      fn(p, i);
+      a.setXYZ(i, p.x, p.y, p.z);
+    }
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+    geo.computeBoundingBox();
+    return geo;
+  };
+  parts.push(satin(warp(torso, p => { p.z = p.z*.94 + section(p.y).z; })));
+
+  // One closed bib. Each narrow valley is flanked by two rounded plate edges.
+  const seams = [1.65, 2.14, 2.72, 3.30, 3.84, 4.30, 4.70];
+  const levels = [1.18,1.22,1.28,1.36,1.46];
+  for (const y of seams) {
+    for (const d of [-.16,-.09,-.047,-.022,0,.022,.047,.09,.16]) levels.push(y+d);
+  }
+  levels.push(4.95,5.04);
+  const bib = latheGeo(levels.map(y => [1,y]), 80);
+  parts.push(satin(warp(bib, p => {
+    const {x,y,z} = p, h = y + .17*x*x;
+    const q = section(h), width = .91 - .13*sst(3.1,4.6,y);
+    const groove = seams.reduce((s,v) => s + .046*bell((y-v)/.035), 0);
+    const lift = (.32 - groove)*z - .175 - .23*(1-sst(1.18,1.52,y));
+    p.set(q.x*width*x, h, q.z + .94*q.x*Math.sqrt(1-(width*x)**2) + lift);
+  }), cream));
+
+  // Both tail surfaces use the same moving frame, even around the upturn.
+  const sweep = [[0,2.29,-.51],[.13,2.02,-1.09],[.53,1.83,-1.73],
+    [1.06,1.81,-2.28],[1.60,1.94,-2.64],[2.13,2.31,-2.81],[2.38,2.89,-2.84]];
+  const spine = new THREE.CatmullRomCurve3(sweep.map(v => new V(...v)));
+  const radius = t => (.97-.66*t)*Math.sqrt(1-t**6);
+  const up = t => {
+    const d = spine.getTangentAt(t);
+    return new V(0,1,0).addScaledVector(d,-d.y).normalize();
+  };
+  parts.push(satin(tubeGeo(sweep, 1, 64, 36, true, radius)));
+  const underside = tubeGeo(sweep, 1, 64, 28, true, t => .64*radius(t));
+  parts.push(satin(warp(underside, (p, i) => {
+    // tubeGeo stores 28 vertices per ring, one tip and a start cap center.
+    const t = i === 64*28+1 ? 0 : Math.floor(i/28)/64;
+    p.addScaledVector(up(t), -radius(t)*(.41-.10*sst(.78,.99,t)));
+  }), cream));
+
+  // Full haunch blending into an ankle, and a flattened three-lobed paw.
+  pair(sculpt(p => {
+    const {x,y,z} = p, thigh = sst(-.65,.14,y);
+    p.set(1.04 + .055*(1-y*y) + x*(.68+.06*thigh),
+      1.75+1.44*y+.05*y*y, .025+.17*bell((y+.1)/.43) + z*(.69+.21*thigh));
+  }, 24));
+  pair(sculpt(p => {
+    const {x,y,z} = p;
+    const pads = .065*Math.cos(5.4*Math.PI*x*.67)*sst(.37,.93,z);
+    p.set(1.065+.63*x*(1+.15*z)+.055*z, Math.max(.34,.655+.445*y-.115*z),
+      .33+.87*z+pads);
+  }, 24));
+  const claw = (base, direction, w, flat = false) => {
+    const axis = new V(...direction), length = axis.length();
+    axis.normalize();
+    const side = new V().crossVectors(new V(0,1,0),axis).normalize();
+    const top = new V().crossVectors(axis,side);
+    return sculpt(p => {
+      const {x,y,z} = p, t = (z+1)/2, r = w*(1.20-.64*t);
+      p.set(...base).addScaledVector(axis,t*length)
+        .addScaledVector(side,x*r).addScaledVector(top,y*r*1.12+.045*Math.sin(Math.PI*t));
+      if (flat) p.y = Math.max(.346,p.y);
+    }, 10, nail, 1);
+  };
+  for (let i=-1; i<=1; i++) {
+    pair(claw([1.105+.315*i,.535,.93-.078*i*i],[.085*i+.025,-.10,.46-.068*i*i],.171,true));
+  }
+  pair(sculpt(p => {
+    const {x,y,z} = p, bend = 1-y*y, hand = bell((y+.65)/.38);
+    p.set(.885+.435*bend-.052*y + x*(.375+.14*hand+.065*y),
+      3.55+.965*y+.075*z, .755-.60*y-.265*bend + z*(.428+.06*hand));
+  }, 24));
+  for (let i=-1; i<=1; i++) {
+    pair(claw([1.15+.18*i,2.885-.057*i,1.255-.052*i*i],
+      [-.135+.068*i,-.224-.047*i,.25-.025*i*i],.102));
+  }
+
+  // The face and all its inlays share the same curved surface.
+  const headY = 6.26, headZ = .40, ry = 1.55;
+  const halfWidth = y => 1.59 - .089*y + .102*bell((y+.36)/.26);
+  const smileY = x => 5.49+.085*(x/.99)**2+.20*(x/.99)**4;
+  const relief = (x,y) => {
+    const u = Math.abs(x), v = y-headY;
+    const snout = .613*Math.exp(-((u/.955)**4 + ((v+.56)/.528)**4));
+    const cheek = .32*bell((u-1.08)/.48)*bell((v+.51)/.41);
+    const orbit = Math.hypot((u-.84)/.40,(v-.17)/.46);
+    const brow = .146*bell((orbit-1.06)/.32)*sst(-.16,.44,v);
+    const socket = -.085*bell(orbit);
+    const lip = -.066*bell((y-smileY(x))/.071)*sst(1.08,.93,u);
+    const nostril = -.068*bell((u-.335)/.092)*bell((v+.20)/.073);
+    return snout+cheek+brow+socket+lip+nostril;
+  };
+  const depth = (x,y,z) => headZ + z*1.435 + .49*bell((y-5.07)/.546)
+    + sst(.05,.48,z)*relief(x,y);
+  const face = (x,y) => {
+    const v=(y-headY)/ry;
+    return depth(x,y,Math.sqrt(Math.max(0,1-v*v-(x/halfWidth(v))**2)));
+  };
+  parts.push(sculpt(p => {
+    const x=p.x*halfWidth(p.y), y=headY+ry*p.y;
+    p.set(x,y,depth(x,y,p.z));
+  }, 32));
+  const inlay = (cx,cy,w,h,tilt,col,bulge) => pair(sculpt(p => {
+    const x=cx+p.x*w, y=cy+p.y*h+tilt*p.x;
+    p.set(x,y,face(x,y)-.048+p.z*bulge);
+  }, 12, col, 0));
+  inlay(1.205,5.96,.155,.136,.013,'#E27158',.064);
+  inlay(.335,6.06,.084,.055,.017,'#9E4A1E',.085);
+  const smile = Array.from({length:41}, (_,i) => {
+    const x = (i-20)*.05, y = smileY(x);
+    return [x,y,face(x,y)-.003];
+  });
+  parts.push(G(tubeGeo(smile,.04,72,12,true,t => .039+.013*(2*t-1)**6),
+    [0,0,0],1,'#7E3916'));
+  inlay(.987,5.765,.062,.060,.015,'#7E3916',.088);
+  const yaw = 34, a = yaw*Math.PI/180, eyeZ = face(.84,6.43)-.026;
+  const eye = (u,v,d,s,c) => pair(P('sphere',
+    [.84+u*Math.cos(a)+d*Math.sin(a),6.43+v,eyeZ+d*Math.cos(a)-u*Math.sin(a)],
+    s,c,[0,yaw,0],1));
+  eye(0,0,0,[.389,.409,.225],'#F7F6F1');
+  eye(-.048,-.018,.119,[.299,.329,.169],'#332016');
+  eye(-.064,-.022,.174,[.227,.265,.149],'#120D0B');
+  eye(-.137,.114,.278,[.062,.074,.066],'#FFFFFF');
+
+  // Blunt swept teeth, normal to the skull, the nape and finally the tail.
+  const plate = latheGeo([[.85,-.5],[1,-.19],[1,0],[.91,.28],[.77,.55],
+    [.58,.79],[.41,.91],[.22,.98],[.06,1]], 28);
+  const crest = (center, normal, h, w) => {
+    const tilt = new THREE.Quaternion().setFromUnitVectors(new V(0,1,0),normal.normalize());
+    const geo = warp(plate.clone(), p => {
+      p.set(w*.73*p.x,h*p.y,w*(p.z-.33*Math.max(0,p.y)**2)).applyQuaternion(tilt);
+    });
+    parts.push(G(geo,center.toArray(),1,cream,[0,0,0],2));
+  };
+  for (const [angle,h,w] of [[17,.42,.31],[-11,.46,.325],[-40,.41,.30],[-70,.35,.28],[-101,.32,.26]]) {
+    const t=angle*Math.PI/180, n=new V(0,Math.cos(t),Math.sin(t));
+    crest(new V(0,headY+1.49*n.y,headZ+1.39*n.z),n,h,w);
+  }
+  for (const y of [4.59,3.90,3.19]) {
+    const q=section(y);
+    crest(new V(0,y,q.z-.94*q.x+.056),new V(0,.39,-1),.35,.285);
+  }
+  for (const t of [.307,.50,.692,.861]) {
+    const n=up(t);
+    crest(spine.getPointAt(t).addScaledVector(n,radius(t)-.044),n,.39-.21*t,.31-.14*t);
+  }
+  return parts;
+})();
+
+const CACT = (() => {
+  const parts = PEDESTAL(2.30,.40), V = THREE.Vector3, tau = 2*Math.PI;
+  const add = (geo,color,f,clay=false) =>
+    parts.push(G(geo,[0,0,0],1,color,[0,0,0],f,clay));
+
+  // The recessed foot seats inside the stand. The rolled lip returns down the bore.
+  add(latheGeo([
+    [.98,.338],[1.02,.34],[1.035,.395],[1.115,.40],[1.157,.414],
+    [1.185,.455],[1.20,.515],[1.576,2.535],[1.589,2.566],
+    [1.65,2.574],[1.704,2.603],[1.733,2.649],[1.743,2.715],
+    [1.772,3.113],[1.769,3.17],[1.75,3.214],[1.718,3.241],
+    [1.673,3.248],[1.633,3.24],[1.604,3.213],[1.594,3.172],
+    [1.571,2.84],[1.536,2.79],[1.455,2.742],[1.419,2.69],[1.407,2.61],
+    [1.05,.68],[1.016,.618],[.949,.60]
+  ],96),'#B96540',3);
+
+  const soilTop = (x,z) => 3.26-.118*(x*x+z*z)/2.56
+    + .019*Math.sin(17*x+3*z)*Math.cos(22*z) + .011*Math.sin(32*x-29*z);
+  add(clayFrom(p => {
+    const x=p.x*1.671, z=p.z*1.671;
+    p.set(x, p.y>0 ? soilTop(x,z)-.11*(1-p.y)**6 : 3.03+.36*p.y, z);
+  },1,28),'#3D3025',3);
+  const gravel = ['#A69278','#786552','#BFA98D','#5C4E41'];
+  for (let i=0; i<14; i++) {
+    const a = tau*(i+.21)/14+.07*Math.sin(13*i), r = 1.407+.041*Math.cos(5*i);
+    const x = r*Math.sin(a), z = r*Math.cos(a), size = .137+.029*Math.sin(i*3.9);
+    const stone = clayFrom(p => {
+      const {x,y,z}=p;
+      p.set(x*(1+.14*y-.1*z), y+.13*x*z, z*(1-.16*x+.08*y));
+    },1,7);
+    parts.push(G(stone,[x,soilTop(x,z)-.019,z],
+      [size*1.33,size*(.77+.16*Math.cos(i)),size*.92],
+      gravel[(i+Math.floor(i/4))%4],[i%3*8,a*360/tau+17*Math.sin(i),12*Math.cos(i)],3));
+  }
+
+  const cy=4.14, height=1.69, radius=1.255;
+  add(clayFrom(p => {
+    const {x,y,z}=p, sinPhi=Math.hypot(x,z);
+    const r=radius*(1+.14*Math.cos(10*Math.atan2(x,z))*sinPhi);
+    const crown=.184*Math.exp(-12*sinPhi*sinPhi)*Math.max(y,0);
+    p.set(x*r,cy+y*height-crown,z*r);
+  },1,32),'#3D6937',2,true);
+
+  // Batch each rib's small closed solids by finish, preserving their indexed faces.
+  const batch = () => {
+    const vertices=[], faces=[];
+    return {
+      append(geo, transform) {
+        const offset=vertices.length/3, attr=geo.attributes.position, p=new V();
+        for (let j=0; j<attr.count; j++) {
+          p.fromBufferAttribute(attr,j);
+          transform(p);
+          vertices.push(p.x,p.y,p.z);
+        }
+        for (const i of geo.index.array) faces.push(i+offset);
+      },
+      mesh() {
+        const g=new THREE.BufferGeometry();
+        g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+        g.setIndex(faces);
+        g.computeVertexNormals();
+        return g;
+      }
+    };
+  };
+  const tuft=clayFrom(p => p.multiplyScalar(1+.052*Math.cos(8*p.x+3*p.z)*Math.sin(7*p.y)),0,4);
+  const thorn=latheGeo([[.68,-.36],[1,0],[.71,.32],[.045,1]],7);
+  for (let i=0; i<10; i++) {
+    const a=tau*i/10, radial=new V(Math.sin(a),0,Math.cos(a));
+    const across=new V(Math.cos(a),0,-Math.sin(a)), tufts=batch(), spines=batch();
+    for (const [j,latitude] of [-.35,.036,.448,.906].entries()) {
+      const phi=latitude+.018*Math.sin(3*i+j), c=Math.cos(phi), s=Math.sin(phi);
+      const normal=radial.clone().multiplyScalar(height*c);
+      normal.y=radius*s*(1+.28*c);
+      normal.normalize();
+      const along=new V().crossVectors(normal,across);
+      const center=radial.clone().multiplyScalar(radius*c*(1+.14*c));
+      center.y=cy+height*s;
+      center.addScaledVector(normal,-.026);
+      tufts.append(tuft,p => {
+        const {x,y,z}=p;
+        p.copy(center).addScaledVector(across,.078*x)
+          .addScaledVector(along,.086*y).addScaledVector(normal,.075*z);
+      });
+      for (let k=0; k<7; k++) {
+        const angle=tau*k/7+.21*Math.sin(7*i+j);
+        const dir=normal.clone().multiplyScalar(.44+.17*Math.cos(3*k+j))
+          .addScaledVector(across,Math.sin(angle)).addScaledVector(along,Math.cos(angle)).normalize();
+        const turn=new THREE.Quaternion().setFromUnitVectors(new V(0,1,0),dir);
+        const len=.287+.05*Math.cos(k*2.6+i+j)+.03*s;
+        spines.append(thorn,p => {
+          p.set(.018*p.x,len*p.y,.018*p.z).applyQuaternion(turn).add(center)
+            .addScaledVector(normal,-.023);
+        });
+      }
+    }
+    add(tufts.mesh(),'#CBB994',4);
+    add(spines.mesh(),'#EFE6C8',0);
+  }
+
+  // The three whorls unfurl from a shared receptacle with recurved tips.
+  parts.push(P('sphere',[0,5.805,0],[.43,.29,.43],'#E46489',[0,0,0],2));
+  const bloom = (n,offset,base,reach,rise,width,cup,color) => {
+    for (let i=0; i<n; i++) {
+      const a=tau*(i+offset)/n, size=1+.038*Math.sin(5*i+n);
+      const open=.5+.5*Math.cos(a);
+      const petal=clayFrom(p => {
+        const {x,y,z}=p, t=(z+1)/2;
+        const edge=width*x*(1.34-1.08*t**3);
+        const fold=cup*x*x*(.55+.55*t)+.01*Math.cos(8*x)*(1-z*z);
+        const arch=rise*t*(.86+.14*t)*(1-.63*open) - .051*Math.sin(t*tau);
+        const h=base+size*arch + .055*y*(1.32-.66*t)+fold;
+        const r=.045+reach*size*t*(1+.12*open)-.065*y;
+        p.set(edge*Math.cos(a)+r*Math.sin(a),h,r*Math.cos(a)-edge*Math.sin(a));
+      },1,14);
+      add(petal,color,2);
+    }
+  };
+  bloom(10,.48,5.84,.935,.51,.226,.076,'#E46489');
+  bloom(8,.10,5.92,.806,.89,.211,.064,'#F596B4');
+  bloom(6,.64,6.00,.542,.94,.173,.055,'#FFB9CE');
+
+  parts.push(P('sphere',[0,6.266,0],[.291,.322,.291],'#FFE36E',[0,0,0],0));
+  const stamens=batch();
+  const filament=latheGeo([[.023,0],[.018,.21],[.021,.256],[.042,.282],
+    [.045,.318],[.033,.353],[.013,.364]],10);
+  for (let i=0; i<17; i++) {
+    const a=tau*i/17;
+    stamens.append(filament,p => {
+      p.x+=.168+.31*p.y;
+      p.y=6.248+p.y*(1.13+.12*Math.sin(i*2.3));
+      p.applyAxisAngle(new V(0,1,0),a);
+    });
+  }
+  add(stamens.mesh(),'#F5BE32',0);
+  return parts;
+})();
+
+const DOLL = (() => {
+  const skin = '#F3D7C4', hair = '#9C8B7A', tee = '#A8CAE7', denim = '#9EC2E0';
+  const white = '#F3F2EE', zero = [0,0,0], parts = [...PEDESTAL(2.05,.40)];
+  const {sin,cos,PI,sqrt,exp,abs} = Math;
+  const bell = t => exp(-t*t);
+  function add(g,c,f=2,p=zero,r=zero,pair=false) {
+    const part = G(g,p,1,c,r,f);
+    parts.push(pair ? M(part) : part);
+  }
+  function shape(g,fn) {
+    const a = g.attributes.position, v = new THREE.Vector3();
+    for (let i=0;i<a.count;i++) {
+      v.fromBufferAttribute(a,i);
+      fn(v,i);
+      a.setXYZ(i,v.x,v.y,v.z);
+    }
+    g.computeVertexNormals();
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    return g;
+  }
+  // A continuous last, wider at the ball of the foot, with a rising instep.
+  const shoe = (profile,c) => add(shape(latheGeo(profile),v=>{
+    const t = sst(.56,.87,v.y), z = v.z;
+    v.x *= 1 + .19*z;
+    v.z = z*(1.69-.59*t)+.18*(1-t);
+    v.y += .016*sst(.19,.32,z);
+  }),c,2,[.55,0,0],[0,12,0],true);
+  shoe([[.22,.34],[.26,.398],[.295,.403],[.31,.43],[.31,.485],[.30,.505],[.26,.51]],'#D4D4CF');
+  shoe([[.26,.44],[.302,.48],[.306,.515],[.301,.56],[.282,.613],[.255,.658],
+        [.242,.715],[.235,.79],[.212,.828],[.177,.83]],white);
+  shoe([[.214,.757],[.24,.789],[.242,.821],[.228,.848],[.20,.851],[.172,.824]],white);
+  const leg = latheGeo([[.165,.70],[.193,.79],[.196,.91],[.207,1.06],[.242,1.29],
+    [.269,1.51],[.274,1.68],[.257,1.83],[.255,1.95],[.276,2.10],[.29,2.22],
+    [.305,2.43],[.333,2.65],[.335,2.85]]);
+  add(shape(leg,v=>{
+    v.x += .55-.119*sst(.9,2.75,v.y);
+    v.z += .055*bell((v.y-2.12)/.24)-.046*bell((v.y-1.55)/.31);
+  }),skin,2,zero,zero,true);
+
+  // The leg openings flare below the seat. The piping follows the tilted hems.
+  function shortLeg(profile,c) {
+    add(shape(latheGeo(profile),v=>{
+      v.y -= .059*v.x;
+      // Blend each round leg into half of a single elliptical waistband.
+      const seat = sst(2.83,3.26,v.y), a = Math.atan2(v.z,v.x);
+      if (v.x===0 && v.z===0) { v.x=.457; return; }
+      const x = .902*cos(.61*a)-.071;
+      const z = .55*sin(.61*a)*sst(PI,2.57,abs(a));
+      v.x = (v.x+.457)*(1-seat)+seat*x;
+      v.z = 1.12*v.z*(1-seat)+seat*z;
+    }),c,4,zero,zero,true);
+  }
+  shortLeg([[.399,2.51],[.452,2.515],[.461,2.544],[.452,2.65],[.434,2.88],
+            [.437,3.10],[.426,3.32],[.385,3.58]],denim);
+  shortLeg([[.387,2.495],[.452,2.496],[.468,2.515],[.466,2.577],[.455,2.591],[.39,2.593]],'#A7C9E4');
+  const drape = (profile,c) => add(shape(latheGeo(profile,64),v=>{
+    const a = Math.atan2(v.x,v.z), y = v.y;
+    const fold = sst(4.87,3.61,y)*(.014*cos(7*a+y*1.8)+.009*sin(11*a-y*2.3));
+    v.z *= .682+fold+.034*bell((y-4.59)/.41);
+    v.y += sst(4.3,3.64,y)*(.035*v.x*v.x+.01*sin(3*a)*v.x);
+  }),c,4);
+  drape([[.799,3.47],[.878,3.505],[.886,3.58],[.858,3.73],[.812,3.97],[.779,4.25],
+    [.783,4.56],[.81,4.83],[.805,4.958],[.745,5.07],[.607,5.173],[.43,5.247],[.31,5.28]],tee);
+  drape([[.79,3.449],[.873,3.45],[.892,3.465],[.89,3.544],[.88,3.557],[.813,3.558]],'#B2D1EA');
+  const sleeve = (profile,c) => add(latheGeo(profile).scale(1,1,1.16),c,4,[.844,4.701,0],[0,0,23],true);
+  sleeve([ [.265,-.445],[.321,-.432],[.321,-.348],[.292,-.135],[.288,.132],
+    [.287,.235],[.246,.344],[.172,.429],[.079,.471] ],tee);
+  sleeve([[.257,-.465],[.317,-.465],[.329,-.45],[.325,-.391],[.316,-.382],[.255,-.38]],'#B2D1EA');
+  add(latheGeo([[.327,5.05],[.305,5.26],[.28,5.42],[.296,5.61],[.34,5.81]]),skin);
+  add(shape(latheGeo([[.302,5.145],[.425,5.21],[.429,5.25],[.398,5.289],[.336,5.313],[.279,5.287]]),
+    v=>{v.y -= .105*v.z; v.z *= .9;}),'#B7D5EA',4);
+
+  const arm = tubeGeo([[.939,4.56,.014],[1.068,4.24,0],[1.173,3.927,-.037],
+    [1.213,3.714,-.013],[1.27,3.387,.062],[1.291,3.16,.124]],.19,36,24,true,
+    t=>.209-.071*t+.026*bell((t-.58)/.18));
+  add(arm,skin,2,zero,zero,true);
+  const palm = clayFrom(v=>{
+    const {x,y,z} = v;
+    v.set(.177*x*(1-.11*y)-.025*y*y,.302*y,.171*z-.047*y);
+  },1,12);
+  add(palm,skin,2,[1.298,3.111,.145],zero,true);
+  const finger = (pts,w) => add(tubeGeo(pts,w,14,12,true,
+    t=>t===1 ? 0 : w*(1-.16*t)*sqrt(1-Math.pow(t,6))),skin,2,zero,zero,true);
+  finger([[1.25,3.242,.196],[1.192,3.145,.266],[1.158,3.02,.302],[1.181,2.948,.311]],.093);
+  for (let i=0;i<4;i++) {
+    const z = .301-.08*i, x = 1.351+.028*sin(i*PI/3), end = 2.747+.017*(i-1)**2;
+    finger([[x-.033,3.115,.155+(z-.18)*.59],[x+.006,2.946,z],[x-.043,end+.062,z+.014],[x-.108,end,z+.01]],.062);
+  }
+
+  // The eye inlays and painted lines use the very same surface as the cheeks.
+  const jaw = t => 1.216*(1-.13*sst(-.18,-.96,t));
+  function relief(x,y) {
+    const a = abs(x);
+    return .039*bell((a-.617)/.362)*bell((y-6.284)/.24)
+      -.034*bell((a-.51)/.34)*bell((y-6.596)/.18)
+      +.032*bell((a-.52)/.45)*bell((y-6.952)/.135)
+      +.085*bell(x/.113)*bell((y-6.32)/.103)
+      +.039*bell(x/.114)*bell((y-6.45)/.222)
+      +.053*bell(x/.36)*bell((y-6.063)/.26);
+  }
+  const faceZ = (x,y) => {
+    const t = (y-6.846)/1.307;
+    return 1.147*sqrt(Math.max(0,1-t*t-(x/jaw(t))**2))+.13*sst(.03,-.83,t)+relief(x,y);
+  };
+  function dollHeadFn(v) {
+    const t = v.y, x = v.x*jaw(t), y = 6.846+1.307*t;
+    v.set(x,y,1.147*v.z+.13*sst(.03,-.83,t)+sst(0,.38,v.z)*relief(x,y));
+  }
+  add(clayFrom(dollHeadFn,2,32),skin);
+  add(clayFrom(v=>{
+    const {x,y,z} = v;
+    v.set(.232*x+.038*y,.279*y,.153*z-.092*sst(.1,.84,z)*bell(x/.53)*bell(y/.63));
+  },1,14),skin,2,[1.115,6.51,.208],[0,32,-9],true);
+  const cx=.526, cy=6.564;
+  const eyeZ = (x,y) => faceZ(x,y)+.067-.045*((abs(x)-cx)/.272)**2-.039*((y-cy)/.185)**2;
+  // Closed concentric lenses, with the upper edge trimmed under the lash.
+  function lens(x0,y0,w,h,c,lift,pair=true,outer=false) {
+    const geo = latheGeo([[.87,-.096],[.975,-.052],[1,-.011],[.988,-.003],
+      [.948,0],[.78,0],[.58,0],[.37,0],[.16,0],[0,0]],48);
+    shape(geo,v=>{
+      const x=x0+w*v.x, u=abs(x)-cx;
+      let y=y0-h*v.z;
+      if (outer) y=cy-h*v.z*(1-.22*(u/w)**2)+.066*u;
+      else y=Math.min(y,cy+.164-1.41*u*u+.066*u);
+      v.set(x,y,eyeZ(x,y)+lift+v.y);
+    });
+    add(geo,c,1,zero,zero,pair);
+  }
+  lens(cx,cy,.278,.179,'#FAF9F6',0,true,true);
+  lens(.509,cy+.008,.178,.182,'#3B2D26',.012);
+  lens(.506,cy+.027,.111,.137,'#1C1512',.023);
+  for (const side of [-1,1]) lens(side*.506-.052,cy+.083,.038,.037,'#FFFFFF',.036,false);
+  function stroke(pts,c,w,base,pair) {
+    const path=pts.map(([x,y])=>[x,y,base(x,y)-.028]);
+    const g=tubeGeo(path,w,32,14,true,t=>w*(.055+.945*sin(PI*t)**.48));
+    // Sink the back of each fine stroke into the portrait.
+    add(shape(g,v=>{
+      const dz=v.z-base(v.x,v.y)+.028;
+      v.z=base(v.x,v.y)-.031+.068*dz/w;
+    }),c,2,zero,zero,pair);
+  }
+  stroke([[.233,6.567],[.309,6.672],[.463,6.734],[.64,6.732],[.758,6.68],
+    [.798,6.623],[.843,6.651]],'#2B201B',.038,eyeZ,true);
+  stroke([[.232,6.965],[.356,7.007],[.523,7.026],[.676,7.015],[.809,6.965]],'#786657',.029,faceZ,true);
+  stroke([[-.149,6.012],[-.086,6.02],[0,6.024],[.086,6.02],[.149,6.013]],'#C58E7B',.016,faceZ,false);
+
+  // Sweep the cap from a high fringe to a low nape. The lower rolled edge
+  // turns inward, so even at the part there is no open edge or loose shell.
+  const scalp = (a,b,d) => new THREE.Vector3((1.406+d)*sin(a)*cos(b),
+    7.031+(1.465+d)*sin(b),(1.393+d)*cos(a)*cos(b)-.065);
+  const cap = clayFrom(v=>{
+    const a=Math.atan2(v.x,v.z), t=Math.acos(Math.min(1,Math.max(-1,v.y)))/PI;
+    const edge=.302-.143*sst(.04,.76,abs(a))-.571*sst(.75,1.48,abs(a))
+      -.577*sst(1.41,2.45,abs(a))+.027*cos(7*a);
+    const b=PI/2+(edge-PI/2)*Math.min(1,t/.706);
+    const q=scalp(a,b,-.046*sst(.632,.706,t));
+    v.copy(q.lerp(new THREE.Vector3(0,7.16,-.12),Math.max(0,(t-.706)/.294)));
+  },1,28);
+  add(cap,hair);
+  // Flatten each cross-section along the local scalp normal. The broad face
+  // of the lock follows the skull as the tangent turns over the crown.
+  function lock(knots,width,depth) {
+    const pts=knots.map(k=>scalp(...k).toArray()), n=36, sides=20;
+    const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));
+    const centers=curve.getSpacedPoints(n);
+    const g=tubeGeo(pts,width,n,sides,true,t=>t===1 ? 0 :
+      width*(.28+.72*sst(0,.42,t))*(1-t**3.4)**1.09);
+    const normals=centers.map((q,i)=>{
+      const normal=q.clone().sub(new THREE.Vector3(0,7.031,-.065));
+      return normal.projectOnPlane(curve.getTangentAt(i/n)).normalize();
+    });
+    add(shape(g,(v,i)=>{
+      if (i>=n*sides) return;
+      const j=Math.floor(i/sides), axis=normals[j], center=centers[j];
+      v.sub(center);
+      const h=v.dot(axis);
+      v.addScaledVector(axis,h*(depth/width-1)-.24*(v.lengthSq()-h*h)).add(center);
+    }),hair);
+  }
+  // Five asymmetric fringe blades sharing a high, right-of-centre part.
+  lock([[.74,1.39,-.08],[.03,1.12,-.006],[-.63,.794,.013],[-.91,.431,-.002],[-1.006,.045,.014]],.341,.135);
+  lock([[.74,1.4,-.08],[.12,1.04,.02],[-.265,.718,.022],[-.526,.422,-.012],[-.662,.094,-.074]],.354,.129);
+  lock([[.85,1.4,-.062],[.274,1.071,.025],[.128,.71,.037],[.01,.414,.007],[-.185,-.012,-.104]],.384,.144);
+  lock([[.93,1.43,-.065],[.64,1.11,.012],[.516,.742,.006],[.545,.426,-.027],[.687,.104,-.056]],.343,.135);
+  lock([[.63,1.25,-.064],[.539,1.015,.028],[.66,.731,.045],[.855,.418,.014],[.939,.011,.002]],.331,.119);
+  for (const s of [-1,1]) {
+    const sweep=(k,w,d)=>lock(k.map(([a,b,r])=>[s*a,b,r]),w,d);
+    sweep([[1.59,1.339,-.075],[1.22,.958,0],[1.098,.554,.022],[1.113,.077,-.024],[.997,-.302,-.106]],.308,.139);
+    sweep([[1.68,1.398,-.084],[1.49,.942,.009],[1.457,.603,.023],[1.549,.304,.045],[1.782,.137,.116]],.302,.118);
+    sweep([[1.93,1.37,-.06],[1.819,.81,.009],[1.89,.241,.012],[1.948,-.313,-.008],[1.829,-.786,-.032]],.358,.12);
+    sweep([[2.31,1.39,-.08],[2.365,.773,.011],[2.38,.132,.015],[2.545,-.43,.018],[2.453,-1.047,.023]],.398,.125);
+  }
+  lock([[2.76,1.366,-.07],[2.94,.72,.012],[3.11,.192,.012],[3.21,-.54,.021],[3.07,-1.087,.013]],.446,.131);
+  return mir(parts);
+})();
+
+const BUST = (() => {
+  const clay = '#8E8F8B', metal = '#1A1D23', origin = [0,0,0];
+  const parts = [...PEDESTAL(2.15,.40,metal),
+    P('cyl',[0,.9,0],[.198,.55,.198],'#191C22',origin,6),
+    G(latheGeo([[.199,1.18],[.235,1.202],[.239,1.248],[.302,1.301],
+      [.331,1.319],[.333,1.377],[.294,1.424]]),origin,1,metal,origin,6)];
+  const {sqrt,sin,cos,exp,atan2,asin,abs,min,max,PI} = Math;
+  const bell = x => exp(-x*x);
+  const hill = (x,y) => bell(x)*bell(y);
+  const sculpt = (g,p=origin,r=origin) => G(g,p,1,clay,r,3,true);
+
+  // Cubic loft through measured horizontal sections. Limit the tangent at
+  // extrema to keep the bridge, jaw and cut edges free of overshoot.
+  function loft(rows) {
+    const last=rows.length-1;
+    const slopes=rows.map((row,i)=>row.map((v,j)=>{
+      const a=rows[max(0,i-1)], b=rows[min(last,i+1)];
+      if (i===0 || i===last) return (b[j]-a[j])/(b[0]-a[0]);
+      const l=(v-a[j])/(row[0]-a[0]), r=(b[j]-v)/(b[0]-row[0]);
+      return l*r<=0 ? 0 : 2*l*r/(l+r);
+    }));
+    return t=>{
+      let i=0;
+      while(i<last-1 && t>rows[i+1][0]) i++;
+      const a=rows[i], b=rows[i+1], d=b[0]-a[0], u=min(1,max(0,(t-a[0])/d));
+      return a.map((v,j)=>v+(b[j]-v)*u*u*(3-2*u)
+        +d*u*(1-u)*((1-u)*slopes[i][j]-u*slopes[i+1][j]));
+    };
+  }
+  // Latitude, elevation, half breadth, anterior and posterior limits.
+  // Extra latitude bands go to the lids and vermilion, longitude to the mask.
+  const skull=loft([
+    [-PI/2,4.391,0,1.055,1.055],[-1.426,4.425,.377,1.39,.601],
+    [-1.277,4.552,.649,1.543,.069],[-1.106,4.766,.919,1.558,-.425],
+    [-.976,4.963,1.072,1.512,-.735],[-.81,5.147,1.142,1.537,-.973],
+    [-.642,5.298,1.182,1.532,-1.137],[-.48,5.49,1.199,1.515,-1.31],
+    [-.298,5.765,1.238,1.475,-1.516],[-.12,6.056,1.304,1.438,-1.685],
+    [.04,6.32,1.348,1.402,-1.764],[.235,6.536,1.341,1.376,-1.795],
+    [.43,6.76,1.321,1.425,-1.79],[.62,7.076,1.347,1.482,-1.736],
+    [.833,7.511,1.365,1.427,-1.599],[1.02,7.839,1.285,1.274,-1.453],
+    [1.212,8.094,.997,.982,-1.168],[1.404,8.31,.531,.554,-.669],
+    [PI/2,8.362,0,-.055,-.055]
+  ]);
+  const nose=loft([
+    [5.56,0,.107],[5.64,.09,.109],[5.714,.264,.133],[5.791,.456,.183],
+    [5.883,.529,.197],[5.968,.492,.191],[6.164,.385,.174],[6.43,.26,.159],
+    [6.652,.142,.17],[6.855,.049,.191],[7.064,0,.212]
+  ]);
+  function face(x,y) {
+    const a=abs(x), u=a-.545, h=y-6.541-.027*x;
+    // Broad planes, from the hollow at the temple to the mandibular angle.
+    let z= -.107*hill((a-1.162)/.228,(y-6.89)/.457)
+      +.133*hill((a-.824)/.427,(y-6.177-.195*u)/.309)
+      +.051*hill((a-1.09)/.248,(y-6.274)/.162)
+      -.079*hill((a-.882)/.279,(y-5.654-.54*u)/.369)
+      +.056*hill((a-.971)/.213,(y-5.146)/.29);
+
+    // The brow is strongest medially and turns down around the orbital rim.
+    const arch=6.834+.088*bell((u-.113)/.33)-.119*sst(.81,1.123,a)+.019*x;
+    z+=.148*hill((a-.538)/.54,(y-arch)/.148)
+      +.049*hill((a-.606)/.427,(y-arch-.046)/.057)
+      +.054*hill((a-.188)/.105,(y-6.889)/.168)
+      -.023*hill(a/.086,(y-6.967)/.152)
+      -.188*hill(u/.477,h/.286)-.067*hill((a-.887)/.276,(h-.066)/.24);
+    // Rake the brow in short diagonal strokes and tuck the lid under it.
+    const rake=58*(a-.68*(y-arch))+.72*sin(23*a);
+    z+=(.039+.014*cos(rake))*hill((a-.621)/.414,(y-arch-.026)/.059)
+      -.017*hill((a-.248)/.046,(y-7.021)/.157)
+      +.023*hill((a-.122)/.056,(y-6.99)/.203);
+    if (abs(u)<.63 && abs(h)<.59) {
+      const q=u/.322, span=max(0,1-q*q), rim=sst(1.16,.83,abs(q));
+      const e=h-.021*q+.018*q*q;
+      const upper=.106*span*(1-.231*q), lower=-.081*span*(1+.187*q);
+      const globe=hill(u/.274,e/.193);
+      const open=sst(lower-.029,lower+.012,e)*sst(upper+.009,upper-.034,e);
+      // Set the globe into the orbit, with continuous folds above and below.
+      z+=.214*globe+.055*hill(u/.373,(e+.14)/.135)
+        +rim*(.074*bell((e-upper-.034)/.048)-.063*bell((e-upper+.004)/.022)
+          -.056*bell((e-upper-.113)/.046)+.051*bell((e-lower+.026)/.042)
+          -.037*bell((e-lower-.004)/.022))
+        -.032*hill(u/.345,(e-lower+.119+.039*q)/.051)
+        +.021*hill((u-.012)/.296,(e-lower+.173+.053*q)/.059)
+        -.014*hill((u+.036)/.25,(e-lower+.214+.089*q)/.039)
+        -.047*hill((q+.998)/.19,e/.076);
+      // Shallow intaglio iris and pupil cut into the exposed eye surface.
+      const iris=Math.hypot(u+.018,h-.002);
+      z-=open*(.048*bell((iris-.102)/.022)+.088*bell(iris/.056));
+    }
+    if (y>5.54 && y<7.07) {
+      const [,height,width]=nose(y);
+      const wing=a-.236, floor=5.718+.051*bell(wing/.092);
+      z+=height*bell((a/width)**1.19)
+        +.092*hill(a/.328,(y-6.106)/.464)
+        +.25*hill(wing/.123,(y-5.816)/.117)
+        -.158*hill((a-.192)/.067,(y-floor)/.047)
+        -.051*hill((a-.353)/.052,(y-5.805)/.092)
+        +.049*hill(a/.061,(y-5.678)/.078);
+    }
+    // Lips meet on a shallow S curve. Fade both rolls into the modiolus.
+    const m=a/.54, bow=bell((a-.13)/.098);
+    const seam=5.231+.025*bow-.019*m*m+.014*x+.012*bell((a-.428)/.089);
+    const lip=sst(1.082,.391,m), d=y-seam;
+    z+=.059*hill(a/.588,(y-5.436)/.309)
+      +.024*hill((a-.098)/.062,(y-5.492)/.146)
+      -.02*hill(a/.06,(y-5.49)/.118)
+      -.038*hill((a-.443-.409*(5.614-y))/.069,(y-5.483)/.23)
+      +lip*((.098+.036*bow)*bell((d-.07-.01*bow)/.091)
+        +.133*bell((d+.087)/.103)-.082*bell(d/.027))
+      -.048*hill((a-.496)/.075,d/.066)
+      -.047*hill(a/.354,(y-4.986)/.089)
+      +.102*hill(a/.498,(y-4.703)/.189)-.023*hill(a/.062,(y-4.695)/.122);
+    return z;
+  }
+
+  // A low, irregular tool grain under the studio's fine clay bump map.
+  function grain(x,y,z) {
+    return .0045*sin(19*x+7*y+3*sin(8*z))*cos(17*z-23*y)
+      +.0028*sin(42*y+23*x+16*z)*cos(29*x-25*z);
+  }
+  function bustHeadFn(v) {
+    const lat=asin(max(-1,min(1,v.y))), lon=atan2(v.x,v.z);
+    const a=lon-.514*sin(lon), side=sin(a), front=cos(a);
+    const [,y,w,f,b]=skull(lat);
+    const sq=.246+.172*bell((y-5.02)/.531);
+    let x=w*side, z=(f+b)/2+(f-b)/2*front*(1+sq*side*side);
+    const mask=sst(.052,.595,front);
+    z+=mask*face(x,y);
+    x*=1+.047*bell((y-5.218)/.27)*bell((front-.134)/.47);
+    // Recess the temples and break the part just left of the centre line.
+    const angle=abs(a), part=x+.453+.216*(y-7.7);
+    const line=7.739+.123*bell((angle-.454)/.264)-.072*bell(part/.087)
+      -.377*sst(.623,.99,angle)-.822*sst(.966,1.29,angle)
+      -.301*bell((angle-1.241)/.115)-1.066*sst(1.573,2.427,angle);
+    const roots=sst(-.037,.069,y-line);
+    const swept=sin(1.79*x+.82*z);
+    const flow=16.7*(x-.49*(y-7.742)+.191*(z-1.28)+.167*swept+.09*sin(6*y+3*x));
+    const comb=15.4*(y-.437*z-.113*sin(2.82*z)+.099*x+.07*cos(5*y-2*z));
+    const top=sst(6.978,8.108,y), fore=sst(-.51,.86,z);
+    const wave=sst(.59,1.275,abs(x))*(1-.71*top);
+    const ridges=(1-wave)*(cos(flow)+.338*cos(2*flow+.5))
+      +wave*(cos(comb)+.34*cos(2*comb-.62));
+    const crest=.142+.064*top+.091*fore*bell((x-.259)/.784)
+      +.041*ridges-.139*bell((part+.204*(z-1.3))/.081)*fore;
+    const rough=grain(x,y,z)*(1+.94*roots-.77*mask*sst(1.24,.315,abs(x)));
+    const lift=roots*(crest+(roots>0 ? wavesAt(x,y,z) : 0))+rough;
+    const dir=new THREE.Vector3(x*.88,(y-6.722)*.826,z+.085).normalize();
+    v.set(x,y,z).addScaledVector(dir,lift);
+  }
+  // Trace fluted strokes directly in the surface of the cranium. Each
+  // spline is sampled once. Work in the tangent plane of the nearest
+  // section so the same stroke can flow around a temple or over the crown.
+  const waves=[];
+  function wave(pts,width,depth) {
+    const path=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));
+    const points=path.getSpacedPoints(24);
+    const axis=points.map((p,i)=>p.clone().sub(new THREE.Vector3(0,6.79,-.1))
+      .cross(path.getTangentAt(i/24)).normalize());
+    waves.push({points,axis,width,depth});
+  }
+  function wavesAt(x,y,z) {
+    let rise=0;
+    for (const {points,axis,width,depth} of waves) {
+      let best=.38, u=0, t=0;
+      for(let i=0;i<points.length;i++) {
+        const p=points[i], dx=x-p.x, dy=y-p.y, dz=z-p.z;
+        const d=dx*dx+dy*dy+dz*dz;
+        if (d>=best) continue;
+        best=d;
+        const n=axis[i];
+        u=(dx*n.x+dy*n.y+dz*n.z)/width;
+        t=i/24;
+      }
+      if (best>=.38) continue;
+      const weight=sst(.38,.071,best)*sst(-.18,.18,t)*sst(1,.56,t);
+      rise+=depth*weight*(1.08*bell(u/.707)-.46*bell((u-.84)/.29)
+        -.26*bell((u+.47)/.159));
+    }
+    return rise;
+  }
+  wave([[-.409,7.79,1.26],[-.243,7.975,1.447],[.128,8.229,1.312],
+    [.291,8.498,.822],[.186,8.55,.358],[.011,8.417,-.361]],.242,.148);
+  wave([[-.141,7.792,1.31],[.195,7.982,1.47],[.544,8.227,1.268],
+    [.774,8.357,.817],[.679,8.471,.293],[.452,8.369,-.411]],.249,.139);
+  wave([[.343,7.764,1.269],[.676,8.003,1.298],[.988,8.156,1.039],
+    [1.167,8.16,.572],[1.054,8.21,.035],[.853,8.208,-.519]],.247,.139);
+  wave([[-.43,7.803,1.238],[-.678,7.982,1.281],[-.965,8.095,1.021],
+    [-1.2,8.052,.582],[-1.25,8.019,.065],[-1.118,7.914,-.619]],.26,.136);
+  wave([[-.874,7.545,1.034],[-1.157,7.698,1.061],[-1.419,7.617,.633],
+    [-1.478,7.339,.056],[-1.411,7.2,-.503],[-1.137,7.252,-1.072]],.203,.119);
+  wave([[.866,7.618,1.041],[1.192,7.853,1.018],[1.417,7.776,.587],
+    [1.516,7.561,.07],[1.452,7.332,-.532],[1.164,7.277,-1.111]],.255,.144);
+  wave([[1.106,7.278,.762],[1.35,7.365,.774],[1.455,7.182,.406],
+    [1.49,6.951,-.099],[1.372,6.849,-.794],[1.078,6.944,-1.323]],.17,.108);
+
+  parts.push(sculpt(clayFrom(bustHeadFn,1,40)));
+
+  function ear(v) {
+    const {x,y,z}=v, u=x-.107*y, r=sqrt(u*u+y*y);
+    const rim=.096*bell((r-.827)/.138)*(1-.817*sst(-.388,-.949,y));
+    const concha=-.138*hill((u+.153)/.412,(y+.082)/.418);
+    const fold=.063*hill((u-.29+.19*y)/.152,(y-.087)/.542)
+      +.049*hill((u+.116-.52*y)/.349,(y-.422)/.144)
+      +.062*hill((u+.502)/.169,(y+.139)/.239);
+    v.set(.302*x*(1+.192*y)+.111*y,.538*y,.188*z+sst(0,.45,z)*(rim+fold+concha));
+  }
+  parts.push(M(sculpt(clayFrom(ear,1,19),[1.325,6.012,.055],[0,54,-4])));
+
+  // The neck and shoulders share the same anatomical sections around their
+  // join. The two closed surfaces cross beneath the sternomastoid muscles.
+  const torso=loft([
+    [1.306,0,0,.246],[1.338,.556,.552,.262],[1.425,1.013,.993,.239],
+    [1.665,1.524,1.215,.169],[2.232,2.048,1.336,.045],[2.697,2.502,1.325,-.103],
+    [3.056,2.742,1.223,-.205],[3.233,2.768,1.155,-.232],[3.34,2.632,1.109,-.242],
+    [3.55,2.114,1.03,-.253],[3.8,1.584,.962,-.268],[4.054,1.202,.928,-.275],
+    [4.345,1.031,.925,-.23],[4.675,.998,.934,-.165],[5.024,1.041,.99,-.097],
+    [5.474,1.096,1.042,-.054],[5.806,1.013,.968,-.041],[6.134,0,0,0]
+  ]);
+  function section(v,y,scale,neck) {
+    const [,w,depth,center]=torso(y);
+    const angle=atan2(v.x,v.z), side=sin(angle), front=cos(angle);
+    const join=sst(3.435,3.795,y);
+    scale*=1-.007*(neck ? 1-join : join);
+    const x=w*side*scale, a=abs(x);
+    const collar=2.922+.315*sst(.134,1.72,a)+.076*sin(3.53*a-.374);
+    const tendon=.175+.423*(y-3.005)-.037*(y-4.235)**2;
+    const muscle=hill((a-tendon)/.142,(y-4.103)/1.063);
+    let z=depth*scale*front*(1+.131*side*side);
+    z+=sst(0,.484,front)*(
+      .13*muscle+.065*hill((a-tendon+.176)/.126,(y-4.247)/.722)
+      +.094*hill(a/.162,(y-4.081)/.186)+.059*hill(a/.216,(y-3.818)/.615)
+      -.115*hill(a/.18,(y-2.99)/.188)
+      +.129*hill((a-1.013)/1.027,(y-collar)/.083)
+      -.096*hill((a-1.08)/.552,(y-collar-.169)/.139)
+      +.073*hill((a-.924)/.786,(y-2.449)/.359)
+      -.048*hill(a/.134,(y-2.435)/.339)
+      +.117*hill((a-2.185)/.371,(y-3.046)/.384));
+    z-=sst(.03,-.809,front)*(.125*hill((a-1.244)/.715,(y-3.161)/.657)
+      +.078*hill((a-.402)/.249,(y-4.107)/.774)-.04*bell(a/.158));
+    const cut=sst(2.653,1.442,y);
+    const edge=abs(sin(5*angle+.64*cos(9*angle)+.3))+.41*cos(13*angle+x);
+    const tool=grain(x,y,z)*(1+2.2*cut)+.057*cut*edge*scale*min(1,w);
+    // Scrape the lower front into angled planes, leaving a broken bevel
+    // where the oblique cuts meet the more softly modelled pectorals.
+    const plane=max(0,.49*a+.78*z+.918-y,.92*z+1.057-y);
+    const scrape=.79*plane*sst(2.53,1.49,y);
+    v.set(x+side*tool,y+cut*(.043*z-.015*x)+tool*.85+.31*scrape,
+      center+z+front*tool-.79*scrape);
+  }
+  function bustChestFn(v) {
+    const t=(asin(v.y)+PI/2)/PI;
+    section(v,1.306+2.813*t,1-sst(.837,1,t),false);
+  }
+  function bustNeckFn(v) {
+    const t=(asin(v.y)+PI/2)/PI;
+    section(v,2.963+3.171*t,sst(0,.176,t),true);
+  }
+  parts.push(sculpt(clayFrom(bustNeckFn,1,24)),sculpt(clayFrom(bustChestFn,1,32)));
+  return mir(parts);
+})();
+
 const WORKS=[
   {id:'robot',title:'꼬마 로봇 삐삐',by:'로봇아저씨',v:1284,rx:212,parts:ROBOT},
   {id:'mush',title:'버섯 오두막',by:'숲속공방',v:962,rx:131,parts:MUSH},
@@ -2666,17 +3884,151 @@ const WORKS=[
 ];
 const voted=new Set();
 
-function material(c,f,vc){return new THREE.MeshStandardMaterial(vc?{vertexColors:true,roughness:f?.22:.58,metalness:.03}:{color:c,roughness:f?.22:.72,metalness:0})}
+// 스칼라 높이 맵은 모든 렌더러와 부품이 공유한다.
+function grainTexture(size,sample,repeat){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d'),image=ctx.createImageData(size,size);
+  let seed=12345;
+  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)-.5;
+  for(let y=0,i=0;y<size;y++)for(let x=0;x<size;x++,i+=4){
+    const value=128+sample(x,y,noise);
+    image.data[i]=image.data[i+1]=image.data[i+2]=value;
+    image.data[i+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  const tex=new THREE.CanvasTexture(canvas);
+  tex.colorSpace=THREE.NoColorSpace;
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.repeat.set(repeat,repeat);
+  return tex;
+}
+const TEX_MICRO=grainTexture(128,(x,y,noise)=>noise()*65,4);
+const TEX_CLAY=grainTexture(256,(x,y,noise)=>{
+  const u=x*Math.PI/128,v=y*Math.PI/128;
+  return noise()*68+14*Math.sin(11*u+3*Math.sin(7*v))+9*Math.cos(19*v+4*Math.sin(9*u));
+},2);
+const TEX_FABRIC=grainTexture(128,(x,y,noise)=>{
+  const u=x*Math.PI/4,v=y*Math.PI/4;
+  return 32*Math.cos(2*u+1.6*Math.sin(v))+18*Math.sin(2*v)*Math.cos(u)+noise()*26;
+},3);
+const FINISHES=[
+  {roughness:.56,metalness:.02,clearcoat:.08,clearcoatRoughness:.55,bumpMap:TEX_MICRO,bumpScale:.004},
+  {roughness:.14,metalness:.04,clearcoat:1,clearcoatRoughness:.08},
+  {roughness:.36,metalness:.02,clearcoat:.28,clearcoatRoughness:.32,bumpMap:TEX_MICRO,bumpScale:.003},
+  {roughness:.86,metalness:0,clearcoat:0,bumpMap:TEX_CLAY,bumpScale:.014},
+  {roughness:.88,metalness:0,sheen:.65,sheenRoughness:.72,bumpMap:TEX_FABRIC,bumpScale:.012},
+  {roughness:.18,metalness:0,emissiveIntensity:.8,clearcoat:.6,clearcoatRoughness:.12},
+  {roughness:.32,metalness:.22,clearcoat:.45,clearcoatRoughness:.24}
+];
+function applyMaterialFinish(mat,c,f=0){
+  const preset=FINISHES[f]??FINISHES[0];
+  const hadBump=!!mat.bumpMap;
+  // 이모지의 기본 표시색은 정점 색을 물들이지 않는다.
+  mat.color.set(mat.vertexColors&&c==='#E9E6E1'?0xffffff:c);
+  mat.setValues({clearcoat:0,clearcoatRoughness:0,sheen:0,sheenRoughness:1,
+    emissiveIntensity:0,bumpMap:null,bumpScale:0,...preset});
+  mat.emissive.set(f===5?c:0);
+  mat.sheenColor.set(0);
+  if(f===4)mat.sheenColor.copy(mat.color).lerp(new THREE.Color(0xffffff),.26);
+  if(hadBump!==!!mat.bumpMap)mat.needsUpdate=true;
+  return mat;
+}
+function material(c,f,vc){
+  const mat=new THREE.MeshPhysicalMaterial({vertexColors:!!vc});
+  return applyMaterialFinish(mat,c,f);
+}
+function ensureBumpUV(g){
+  if(g.attributes.uv)return;
+  // 용접한 점토·회전체와 STL은 정점을 나누지 않고 사선 투영한다.
+  const pos=g.attributes.position,uv=new Float32Array(pos.count*2);
+  for(let i=0;i<pos.count;i++){
+    uv[2*i]=.32*pos.getX(i)+.17*pos.getZ(i);
+    uv[2*i+1]=.32*pos.getY(i)-.13*pos.getZ(i);
+  }
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+}
 function makeMesh(pt){
   const m=new THREE.Mesh(pt.t==='mesh'?pt.g:pt.t==='clay'?pt.g.clone():GEO[pt.t],material(pt.c,pt.f,pt.vc));
+  ensureBumpUV(m.geometry);
   m.position.fromArray(pt.p);m.rotation.set(...pt.r.map(THREE.MathUtils.degToRad));m.scale.fromArray(pt.s);
   m.castShadow=m.receiveShadow=true;m.userData={t:pt.t,c:pt.c,f:pt.f||0,g:pt.g,vc:!!pt.vc};return m;
 }
+function configureStudioRenderer(renderer){
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFShadowMap;
+  renderer.toneMapping=THREE.AgXToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+}
+const studioEnvs=new WeakMap();
+function applyStudioEnv(renderer,scene,intensity=.72){
+  let envTex=studioEnvs.get(renderer);
+  if(!envTex){
+    const pmrem=new THREE.PMREMGenerator(renderer),room=new RoomEnvironment();
+    try{
+      envTex=pmrem.fromScene(room).texture;
+      studioEnvs.set(renderer,envTex);
+    }finally{
+      room.dispose();
+      pmrem.dispose();
+    }
+  }
+  scene.environment=envTex;
+  scene.environmentIntensity=intensity;
+}
 function lights(scene){
-  scene.add(new THREE.HemisphereLight(0xffffff,0x2a2d35,1.25));
-  const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(6,14,9);d.castShadow=true;d.shadow.mapSize.set(1024,1024);
-  Object.assign(d.shadow.camera,{left:-14,right:14,top:14,bottom:-14});d.shadow.bias=-.0004;d.shadow.normalBias=.04;scene.add(d);
-  const f=new THREE.DirectionalLight(0xC8D7FF,.6);f.position.set(-8,5,-6);scene.add(f);
+  scene.add(new THREE.HemisphereLight(0xf5f8ff,0x262932,.32));
+  const d=new THREE.DirectionalLight(0xfff7ec,2.35);
+  d.position.set(6.5,13.5,8.5);
+  d.castShadow=true;
+  d.shadow.mapSize.set(2048,2048);
+  Object.assign(d.shadow.camera,{left:-7,right:7,top:11,bottom:-3,near:1,far:34});
+  d.shadow.radius=3;
+  d.shadow.bias=-.0002;
+  d.shadow.normalBias=.025;
+  d.shadow.camera.updateProjectionMatrix();
+  const fill=new THREE.DirectionalLight(0xc2d8ff,.65);
+  fill.position.set(-8,6,4.5);
+  const rim=new THREE.DirectionalLight(0xffe9d4,1.1);
+  rim.position.set(-4.5,9.5,-9.5);
+  scene.add(d,fill,rim);
+  return d;
+}
+let contactTexture;
+function addTurntable(scene,radius,segments){
+  const bed=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.4,segments),
+    new THREE.MeshStandardMaterial({color:'#1b1e25',roughness:.82}));
+  bed.position.y=-.2;
+  bed.receiveShadow=true;
+  const grid=new THREE.PolarGridHelper(radius-.4,8,6,segments,0x313744,0x242832);
+  grid.position.y=.01;
+  if(!contactTexture){
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=128;
+    const ctx=canvas.getContext('2d'),gradient=ctx.createRadialGradient(64,64,0,64,64,64);
+    gradient.addColorStop(0,'rgba(0,0,0,.68)');
+    gradient.addColorStop(.5,'rgba(0,0,0,.38)');
+    gradient.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gradient;
+    ctx.fillRect(0,0,128,128);
+    contactTexture=new THREE.CanvasTexture(canvas);
+  }
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3.5,64),
+    new THREE.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false,toneMapped:false}));
+  disc.rotation.x=-Math.PI/2;
+  disc.position.y=.008;
+  scene.add(bed,grid,disc);
+}
+function disposePreview(plate,key,parts){
+  plate.geometry.dispose();
+  plate.material.dispose();
+  key.shadow.dispose();
+  // 부품의 공용 도형과 텍스처, 이모지 원본은 유지한다.
+  if(parts)for(const mesh of parts.children){
+    mesh.material.dispose();
+    if(mesh.userData.t==='clay')mesh.geometry.dispose();
+  }
 }
 function fit(cam,obj,k=1.15,tgt){
   const b=new THREE.Box3().setFromObject(obj),sp=b.getBoundingSphere(new THREE.Sphere());
@@ -2685,16 +4037,27 @@ function fit(cam,obj,k=1.15,tgt){
 }
 
 // ---------- 썸네일 (명예의 전당·템플릿) ----------
-const TR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
-TR.shadowMap.enabled=true;TR.toneMapping=THREE.ACESFilmicToneMapping;
+let TR;
+function preparePreview(w,h){
+  if(!TR){
+    TR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+    configureStudioRenderer(TR);
+    TR.setPixelRatio(1);
+  }
+  TR.setSize(w,h,false);
+}
 function thumb(parts,w=560,h=700){
-  TR.setPixelRatio(1);TR.setSize(w,h,false);
-  const sc=new THREE.Scene();lights(sc);const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));sc.add(g);
+  preparePreview(w,h);
+  const sc=new THREE.Scene();applyStudioEnv(TR,sc);const key=lights(sc);
+  const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));sc.add(g);
   const b=new THREE.Box3().setFromObject(g),r=parts.length?Math.max(b.max.x-b.min.x,b.max.z-b.min.z)*.62+.9:3;
   const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.5,64),new THREE.MeshStandardMaterial({color:'#24272E',roughness:.9}));
   plate.position.y=-.25;plate.receiveShadow=true;sc.add(plate);
-  const cam=new THREE.PerspectiveCamera(32,w/h,.1,200);fit(cam,g,1.22);TR.render(sc,cam);
-  return TR.domElement.toDataURL('image/png');
+  const cam=new THREE.PerspectiveCamera(32,w/h,.1,200);fit(cam,g,1.22);
+  try{
+    TR.render(sc,cam);
+    return TR.domElement.toDataURL('image/png');
+  }finally{disposePreview(plate,key,g)}
 }
 const PHOTO_IDS=new Set(['robot','mush','peng','cat','dino','cact','doll','bust']);
 WORKS.forEach(w=>{if(PHOTO_IDS.has(w.id)){w.img='img/w_'+w.id+'.webp';w.photo=1}else w.img=thumb(w.parts)});
@@ -2707,16 +4070,25 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const SPIN_N={robot:4,mush:4,peng:4,cat:4,dino:4,cact:4,doll:4,bust:4,hq_knight_cat:4,hq_forest_girl:4,hq_space_bear:4,hq_baby_dragon:4};
 const SPIN=Object.fromEntries(Object.entries(SPIN_N).map(([k,n])=>[k,Array.from({length:n},(_,i)=>'img/spin/'+k+'_f'+i+'.webp')]));
 function spinFrames(parts,n=12,w=480,h=600){
-  TR.setPixelRatio(1);TR.setSize(w,h,false);
-  const sc=new THREE.Scene();lights(sc);const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));
+  preparePreview(w,h);
+  const sc=new THREE.Scene();applyStudioEnv(TR,sc);const key=lights(sc);
+  const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));
   const b0=new THREE.Box3().setFromObject(g),c0=b0.getCenter(new THREE.Vector3());g.position.set(-c0.x,0,-c0.z);
   const piv=new THREE.Group();piv.add(g);sc.add(piv);
   const r=Math.max(b0.max.x-b0.min.x,b0.max.z-b0.min.z)*.62+.9;
   const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.5,64),new THREE.MeshStandardMaterial({color:'#24272E',roughness:.9}));
   plate.position.y=-.25;plate.receiveShadow=true;sc.add(plate);
   const cam=new THREE.PerspectiveCamera(32,w/h,.1,200);fit(cam,piv,1.32);
-  const out=[];for(let k=0;k<n;k++){piv.rotation.y=-Math.PI*2*k/n;TR.render(sc,cam);out.push(TR.domElement.toDataURL('image/png'))}
-  return out}
+  try{
+    const out=[];
+    for(let k=0;k<n;k++){
+      piv.rotation.y=-Math.PI*2*k/n;
+      TR.render(sc,cam);
+      out.push(TR.domElement.toDataURL('image/png'));
+    }
+    return out;
+  }finally{disposePreview(plate,key,g)}
+}
 const spinable=w=>!!(SPIN[w.id]||(w.parts&&w.parts.length));
 let spinF=[],spinP=0,spinT=null,spinAnim=0;
 function spinRender(){const n=spinF.length,p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
@@ -2748,7 +4120,7 @@ function card(w,i,big){
   const rank=big?`<span class="rk">${ICON.crown}이번 주 1위 · 메인 게시 중</span>`:i!=null?`<span class="rk">${i+1}위</span>`:'';
   return `<article class="wk${big?' top':''}"><div class="im${spinable(w)?' spin-ok':''}"${spinable(w)?` role="button" tabindex="0" aria-label="${w.title} 돌려 보기" onclick="openSpin('${w.id}')" onkeydown="if(event.key==='Enter')openSpin('${w.id}')"`:''}><img src="${w.img}" alt="${w.title} ${w.photo?'도색 완성 예시':'3D 모델'}" loading="lazy">${rank}${w.photo?'<span class="ai-ex">AI 예시</span>':''}${spinable(w)?`<button type="button" class="spin-b" onclick="event.stopPropagation();openSpin('${w.id}')" aria-label="${w.title} 돌려 보기">↻ 돌려 보기</button>`:''}${w.isNew?'<span class="new">NEW</span>':''}${w.pro?'<span class="new pro">PRO 조각</span>':''}</div>
   <div class="meta"><div><b>${w.title}</b><span>${w.by}${big?` · ${w.rx}명이 따라 만듦`:''}</span></div>
-  ${big?`<button class="remix" onclick="openStudio('${w.id}')">${ICON.remix}따라 만들기</button>`:''}
+  ${w.parts&&w.parts.length?`<button class="remix${big?'':' sm'}" onclick="openStudio('${w.id}')" aria-label="${w.title} 3D로 따라 만들기">${ICON.remix}따라 만들기</button>`:''}
   <button class="vote${voted.has(w.id)?' on':''}" onclick="vote('${w.id}')" aria-pressed="${voted.has(w.id)}" aria-label="${w.title}에 투표">${ICON.heart}${fmt(w.v)}</button></div></article>`;
 }
 function renderHall(){
@@ -2759,7 +4131,14 @@ function renderHall(){
 window.vote=id=>{const w=WORKS.find(x=>x.id===id);if(w.mine){toast('내 작품에는 투표할 수 없어요');return}
   if(voted.has(id)){voted.delete(id);w.v--}else{voted.add(id);w.v++;toast('투표했어요. 순위는 일요일 자정에 확정돼요')}renderHall()};
 renderHall();
-$('mockImg').src=thumb(DINO,760,640);$('proImg').src='img/w_bust.webp';
+// 첫 화면에서는 화면 아래 샘플의 WebGL 초기화와 PNG 인코딩을 미룬다.
+const mockPreview=new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting)return;
+  observer.disconnect();
+  entry.target.src=thumb(DINO,760,640);
+},{rootMargin:'900px 0px'});
+mockPreview.observe($('mockImg'));
+$('proImg').src='img/w_bust.webp';
 
 // ---------- 3D 스튜디오 ----------
 const brush={m:'draw',size:.5,str:.5,sym:true};let sculptMode=false,sculpting=false;
@@ -2773,15 +4152,14 @@ window.sRedo=()=>{if(!fut.length)return;hist.push(cur);cur=fut.pop();load(cur)};
 function select(m){if(sculptMode&&m&&m.userData.t!=='clay')return;sel=m||null;if(sel&&!sculptMode)tc.attach(sel);else tc.detach();ui()}
 function init(){
   const host=$('sView');R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-  R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;host.prepend(R.domElement);
+  R.setPixelRatio(Math.min(devicePixelRatio,2));configureStudioRenderer(R);host.prepend(R.domElement);
   scene=new THREE.Scene();scene.background=new THREE.Color('#15171C');lights(scene);
-  const bed=new THREE.Mesh(new THREE.CylinderGeometry(10,10,.4,96),new THREE.MeshStandardMaterial({color:'#1E2128',roughness:.95}));
-  bed.position.y=-.2;bed.receiveShadow=true;scene.add(bed);
-  const grid=new THREE.PolarGridHelper(9.6,8,6,96,0x343943,0x2A2E36);grid.position.y=.01;scene.add(grid);
+  applyStudioEnv(R,scene);
+  addTurntable(scene,10,96);
   root=new THREE.Group();scene.add(root);
   cam=new THREE.PerspectiveCamera(38,1,.1,500);cam.position.set(14,11,20);
   orbit=new OrbitControls(cam,R.domElement);orbit.target.set(0,4,0);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.495;orbit.minDistance=4;orbit.maxDistance=60;
-  tc=new TransformControls(cam,R.domElement);tc.setSize(.85);scene.add(tc);
+  tc=new TransformControls(cam,R.domElement);tc.setSize(.85);scene.add(tc.getHelper());
   tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)commit()});
   tc.addEventListener('mouseDown',()=>gizmoHit=true);
   tc.addEventListener('objectChange',()=>{panelValues();hud()});
@@ -2817,7 +4195,14 @@ function init(){
   });
   new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(host);
   document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-  (function loop(){requestAnimationFrame(loop);if(!$('studio').classList.contains('on'))return;orbit.update();R.render(scene,cam)})();
+  const timer=new THREE.Timer();
+  timer.connect(document);
+  R.setAnimationLoop(ts=>{
+    timer.update(ts);
+    if(!$('studio').classList.contains('on'))return;
+    orbit.update(timer.getDelta());
+    R.render(scene,cam);
+  });
   TPL.forEach(t=>t.img=thumb(t.parts,240,240));ready=true;
 }
 function setMode(m){sculptMode=m==='sculpt';
@@ -2854,11 +4239,13 @@ window.sAdd=t=>{
 };
 window.sDel=()=>{if(!sel)return;root.remove(sel);select(null);commit()};
 window.sDup=(mirror)=>{if(!sel)return;const s=ser()[root.children.indexOf(sel)];
-  if(mirror){s.p[0]=-s.p[0];s.r[1]=-s.r[1];s.r[2]=-s.r[2];if(Math.abs(s.p[0])<.05)s.p[0]=1.5}else{s.p[0]+=.8;s.p[2]+=.8}
+  if(mirror){
+    if((s.t==='mesh'||s.t==='clay')&&s.g?.isBufferGeometry)s.g=mirrorGeo(s.g);
+    s.p[0]=-s.p[0];s.r[1]=-s.r[1];s.r[2]=-s.r[2];if(Math.abs(s.p[0])<.05)s.p[0]=1.5}else{s.p[0]+=.8;s.p[2]+=.8}
   const m=makeMesh(s);root.add(m);select(m);commit()};
 window.sFloor=()=>{if(!sel)return;sel.updateMatrixWorld();const b=new THREE.Box3().setFromObject(sel);sel.position.y-=b.min.y;commit()};
-window.sColor=c=>{if(!sel)return;sel.userData.c=c;sel.material.color.set(c);commit()};
-window.sFinishType=f=>{if(!sel)return;sel.userData.f=f;sel.material.roughness=f?.22:.72;commit()};
+window.sColor=c=>{if(!sel)return;sel.userData.c=c;applyMaterialFinish(sel.material,c,sel.userData.f);commit()};
+window.sFinishType=f=>{if(!sel)return;sel.userData.f=f;applyMaterialFinish(sel.material,sel.userData.c,f);commit()};
 window.sScale=(i,v)=>{if(!sel)return;sel.scale.setComponent(i,+v);panelValues();hud()};
 window.sPick=i=>select(root.children[i]);
 window.sTpl=i=>{startWith(TPL[i].parts,TPL[i].n==='빈 작품'?'이름 없는 작품':TPL[i].n)};
@@ -2872,8 +4259,12 @@ window.sImport=f=>{if(!f)return;const rd=new FileReader(),obj=/\.obj$/i.test(f.n
     const m=makeMesh({t:'mesh',g,p:[0,0,0],r:[0,0,0],s:[1,1,1],c:'#E9E6E1',f:0});root.add(m);select(m);commit();toast(`${f.name}을 불러왔어요 · 높이 8cm로 맞췄어요`)};
   obj?rd.readAsText(f):rd.readAsArrayBuffer(f)};
 window.sExport=()=>{if(!root.children.length){toast('내보낼 부품이 없어요');return}
+  root.updateMatrixWorld(true);
   const d=new STLExporter().parse(root,{binary:true}),a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([d],{type:'model/stl'}));a.download=($('sName').value||'figure')+'.stl';a.click();toast('STL 파일로 내보냈어요')};
+  const url=URL.createObjectURL(new Blob([d],{type:'model/stl'}));
+  a.href=url;a.download=($('sName').value||'figure')+'.stl';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast('STL 파일로 내보냈어요')};
 function measure(){root.updateMatrixWorld();const b=new THREE.Box3().setFromObject(root);return b}
 function check(){const n=root.children.length;if(!n)return['warn','부품을 추가해 주세요'];const b=measure(),h=b.max.y-Math.max(0,b.min.y);
   if(b.min.y>.05)return['warn','바닥에서 떠 있어요'];if(b.min.y<-.3)return['warn','바닥 아래로 들어갔어요'];if(h>20)return['warn','20cm가 넘으면 나눠서 출력해요'];return['ok','출력 가능']}
@@ -3581,12 +4972,11 @@ function initEmojiPreview(){
   if(eReady)return;
   const host=$('emojiView');if(!host)return;
   eR=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-  eR.setPixelRatio(Math.min(devicePixelRatio,2));eR.shadowMap.enabled=true;eR.toneMapping=THREE.ACESFilmicToneMapping;
+  eR.setPixelRatio(Math.min(devicePixelRatio,2));configureStudioRenderer(eR);
   host.prepend(eR.domElement);
   eScene=new THREE.Scene();eScene.background=new THREE.Color('#15171C');lights(eScene);
-  const bed=new THREE.Mesh(new THREE.CylinderGeometry(9,9,.4,72),new THREE.MeshStandardMaterial({color:'#1E2128',roughness:.95}));
-  bed.position.y=-.2;bed.receiveShadow=true;eScene.add(bed);
-  const grid=new THREE.PolarGridHelper(8.6,8,6,72,0x343943,0x2A2E36);grid.position.y=.01;eScene.add(grid);
+  applyStudioEnv(eR,eScene);
+  addTurntable(eScene,9,72);
   eRoot=new THREE.Group();eScene.add(eRoot);
   eCam=new THREE.PerspectiveCamera(36,Math.max(1,host.clientWidth)/Math.max(1,host.clientHeight),.1,300);
   eCam.position.set(6,7,14);
@@ -3598,7 +4988,14 @@ function initEmojiPreview(){
     eR.setSize(w,h);eCam.aspect=w/h;eCam.updateProjectionMatrix();
   }).observe(host);
   eR.setSize(Math.max(1,host.clientWidth),Math.max(1,host.clientHeight));
-  (function eLoop(){requestAnimationFrame(eLoop);if(!eRoot.children.length)return;eOrbit.update();eR.render(eScene,eCam)})();
+  const timer=new THREE.Timer();
+  timer.connect(document);
+  eR.setAnimationLoop(ts=>{
+    timer.update(ts);
+    if(!eRoot.children.length)return;
+    eOrbit.update(timer.getDelta());
+    eR.render(eScene,eCam);
+  });
   eReady=true;
 }
 window.emojiShowPreview=(mesh)=>{
@@ -3611,14 +5008,17 @@ window.emojiShowPreview=(mesh)=>{
   eR.render(eScene,eCam);
 };
 window.emojiSnapshot=(mesh)=>{
-  TR.setPixelRatio(1);TR.setSize(480,480,false);
-  const sc=new THREE.Scene();lights(sc);
+  preparePreview(480,480);
+  const sc=new THREE.Scene();applyStudioEnv(TR,sc);const key=lights(sc);
   const cl=mesh.clone();sc.add(cl);
   const b=new THREE.Box3().setFromObject(cl),r=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)*.7+.8;
   const plate=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.4,48),new THREE.MeshStandardMaterial({color:'#24272E',roughness:.9}));
   plate.position.y=-.2;plate.receiveShadow=true;sc.add(plate);
-  const cam=new THREE.PerspectiveCamera(32,1,.1,200);fit(cam,cl,1.25);TR.render(sc,cam);
-  return TR.domElement.toDataURL('image/png');
+  const cam=new THREE.PerspectiveCamera(32,1,.1,200);fit(cam,cl,1.25);
+  try{
+    TR.render(sc,cam);
+    return TR.domElement.toDataURL('image/png');
+  }finally{disposePreview(plate,key)}
 };
 window.emojiExportStl=(mesh,name='emoji-figure')=>{
   const expObj=new THREE.Group();
