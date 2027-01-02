@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko" data-theme="c" data-mode="easy">
-<head><meta name="build" content="figlab-v23">
+<head><meta name="build" content="figlab-v24">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -374,20 +374,15 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.25;font-weight:800}
 .modal-h h3{font-size:21px;letter-spacing:-.03em}
 .modal-x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3)}
 .modal-x:hover{background:var(--bg)}
-.wk .im.spin-ok,.exp-card .im.spin-ok{cursor:pointer}.hq-card{cursor:zoom-in}.spin-modal-photo .spin-ctl,.spin-modal-photo .spin-hint{display:none!important}
+.wk .im.spin-ok,.exp-card .im.spin-ok{cursor:pointer}.hq-card{cursor:zoom-in}.spin-modal-photo .spin-hint{display:none!important}
 .wk .im .spin-b,.exp-card .im .spin-b{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;transition:background var(--t)}
 .wk .im .spin-b:hover,.exp-card .im .spin-b:hover{background:rgba(0,0,0,.8)}
 #spinModal .modal{max-width:520px;padding:20px}
 .spin-stage{position:relative;aspect-ratio:4/5;border-radius:var(--r-m);overflow:hidden;background:#17191E;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .spin-stage.drag{cursor:grabbing}
-.spin-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.spin-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;will-change:opacity}
 .spin-stage .ai-ex{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:600}
-.spin-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;transition:opacity .4s}
-.spin-ctl{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:12px;margin-top:14px}
-.spin-ctl button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
-.spin-dots{display:flex;justify-content:center;gap:6px}
-.spin-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
-.spin-dots i.on{background:var(--ink);width:18px;border-radius:3px}
+.spin-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 
 .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .mode-card{text-align:left;padding:20px;border-radius:20px;background:var(--bg);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:border-color var(--t),transform var(--t)}
@@ -1312,8 +1307,7 @@ html[data-theme=c]{--brand:#C5F23B;--brand-ink:#0E0F12;--brand-soft:#E4F7A8;--br
 <div class="modal-bg" id="spinModal" role="dialog" aria-modal="true" aria-label="피규어 돌려 보기" onclick="if(event.target===this)closeSpin()">
   <div class="modal">
     <div class="modal-h"><h3 id="spinTitle">돌려 보기</h3><button type="button" class="modal-x" onclick="closeSpin()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="spin-stage" id="spinStage"><img id="spinA" alt=""><img id="spinB" alt="" style="opacity:0"><span class="spin-hint" id="spinHint">좌우로 끌어서 돌려 보세요</span><span class="ai-ex" id="spinAi">AI 예시</span></div>
-    <div class="spin-ctl"><button type="button" onclick="spinStep(-1)" aria-label="왼쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="spin-dots" id="spinDots"></div><button type="button" onclick="spinStep(1)" aria-label="오른쪽으로 돌리기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="spin-stage" id="spinStage"><img id="spinA" alt=""><img id="spinB" alt="" style="opacity:0"><span class="spin-hint" id="spinHint">좌우로 끌어서 자유롭게 돌려 보세요</span><span class="ai-ex" id="spinAi">AI 예시</span></div>
   </div>
 </div>
 <div class="modal-bg" id="reqModal" role="dialog" aria-modal="true" aria-label="작가 의뢰서 작성" onclick="if(event.target===this)closeReqModal()">
@@ -4069,7 +4063,7 @@ const ICON={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 const SPIN_N={robot:4,mush:4,peng:4,cat:4,dino:4,cact:4,doll:4,bust:4,hq_knight_cat:4,hq_forest_girl:4,hq_space_bear:4,hq_baby_dragon:4};
 const SPIN=Object.fromEntries(Object.entries(SPIN_N).map(([k,n])=>[k,Array.from({length:n},(_,i)=>'img/spin/'+k+'_f'+i+'.webp')]));
-function spinFrames(parts,n=12,w=480,h=600){
+function spinFrames(parts,n=24,w=480,h=600){
   preparePreview(w,h);
   const sc=new THREE.Scene();applyStudioEnv(TR,sc);const key=lights(sc);
   const g=new THREE.Group();parts.forEach(p=>g.add(makeMesh(p)));
@@ -4090,28 +4084,71 @@ function spinFrames(parts,n=12,w=480,h=600){
   }finally{disposePreview(plate,key,g)}
 }
 const spinable=w=>!!(SPIN[w.id]||(w.parts&&w.parts.length));
-let spinF=[],spinP=0,spinT=null,spinAnim=0;
-function spinRender(){const n=spinF.length,p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
-  const A=$('spinA'),B=$('spinB');const a=spinF[i],b=spinF[(i+1)%n];
-  if(A.dataset.s!==a){A.src=a;A.dataset.s=a}if(B.dataset.s!==b){B.src=b;B.dataset.s=b}B.style.opacity=t.toFixed(3);
-  const k=Math.round(p)%n;[...$('spinDots').children].forEach((d,j)=>d.classList.toggle('on',j===k))}
-function spinTo(target){cancelAnimationFrame(spinAnim);const s0=spinP,d=target-s0,t0=performance.now();
-  const go=now=>{const u=Math.min(1,(now-t0)/320),e=1-Math.pow(1-u,3);spinP=s0+d*e;spinRender();if(u<1)spinAnim=requestAnimationFrame(go)};spinAnim=requestAnimationFrame(go)}
-function spinStep(dir){spinStop();spinTo(Math.round(spinP)+dir)}
-function spinStop(){clearInterval(spinT);spinT=null;$('spinHint').style.opacity=0}
-function openSpin(id,ttl){const w=WORKS.find(x=>x.id===id)||(SPIN_N[id]&&{id,title:ttl||''});if(!w||!spinable(w))return;const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);spinF=SPIN[id];spinP=0;$('spinModal').classList.remove('spin-modal-photo');
-  spinF.forEach(u=>{const im=new Image();im.src=u});
-  $('spinTitle').textContent=gen?w.title+' · 3D 모델':w.title;$('spinAi').hidden=gen;$('spinDots').innerHTML=spinF.map(()=>'<i></i>').join('');$('spinHint').style.opacity=1;
+let spinF=[],spinP=0,spinVel=0,spinAuto=false,spinPaused=false,spinDrag=false,spinAnim=0,spinLast=0,spinResumeAt=0,spinRamp=0;
+function spinRender(){
+  const n=spinF.length;if(!n)return;
+  const p=((spinP%n)+n)%n,i=Math.floor(p),t=p-i;
+  const A=$('spinA'),B=$('spinB'),st=$('spinStage');
+  const a=spinF[i],b=spinF[(i+1)%n];
+  if(A.dataset.s!==a){A.src=a;A.dataset.s=a}
+  if(B.dataset.s!==b){B.src=b;B.dataset.s=b}
+  B.style.opacity=n>1?t.toFixed(4):'0';
+  st.dataset.angle=(p/n*360).toFixed(1);
+}
+function spinTick(now){
+  spinAnim=0;
+  if(!$('spinModal').classList.contains('on')||spinF.length<=1)return;
+  const dt=spinLast?Math.min(.05,Math.max(0,(now-spinLast)/1000)):0;
+  spinLast=now;
+  let moved=false;
+  if(!spinDrag){
+    if(Math.abs(spinVel)>1e-3){
+      spinP+=spinVel*dt;
+      spinVel*=Math.exp(-5.2*dt);
+      if(Math.abs(spinVel)<=1e-3)spinVel=0;
+      moved=true;
+    }
+    if(spinAuto&&!spinPaused&&now>=spinResumeAt){
+      spinRamp=Math.min(1,spinRamp+dt*1.6);
+      const ease=spinRamp*spinRamp*(3-2*spinRamp);
+      spinP+=(spinF.length/6.4)*ease*dt;
+      moved=true;
+    }
+  }
+  if(moved)spinRender();
+  if(spinDrag||Math.abs(spinVel)>1e-3||(spinAuto&&!spinPaused))spinAnim=requestAnimationFrame(spinTick);
+}
+function spinStartLoop(){if(!spinAnim&&spinF.length>1){spinLast=performance.now();spinAnim=requestAnimationFrame(spinTick)}}
+function spinStep(dir){if(spinF.length<=1)return;$('spinHint').style.opacity=0;spinPaused=false;spinRamp=0;spinResumeAt=performance.now()+2600;spinVel+=dir*(spinF.length*.42);spinStartLoop()}
+function spinStop(){cancelAnimationFrame(spinAnim);spinAnim=0;spinVel=0;spinAuto=false;spinPaused=false;spinDrag=false;spinRamp=0;$('spinHint').style.opacity=0}
+function openSpin(id,ttl){
+  const w=WORKS.find(x=>x.id===id)||(SPIN_N[id]&&{id,title:ttl||''});if(!w||!spinable(w))return;
+  const gen=!SPIN_N[id];if(!SPIN[id])SPIN[id]=spinFrames(w.parts);
+  spinStop();spinF=SPIN[id];spinP=0;
+  $('spinModal').classList.remove('spin-modal-photo');
+  spinF.forEach(u=>{const im=new Image();im.src=u;if(im.decode)im.decode().catch(()=>{})});
+  $('spinTitle').textContent=gen?w.title+' · 3D 모델':w.title;$('spinAi').hidden=gen;$('spinHint').style.opacity=1;
   $('spinA').alt=w.title+' 돌려 보기';spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let k=0;spinT=setInterval(()=>{if(++k>spinF.length){clearInterval(spinT);spinT=null;return}spinTo(Math.round(spinP)+1)},900)}}
-function openPhoto(src,title){const hid=(src.match(/img\/(hq_\w+)\.webp/)||[])[1];if(hid&&SPIN_N[hid])return openSpin(hid,title);spinStop();cancelAnimationFrame(spinAnim);spinF=[src];spinP=0;
-  $('spinTitle').textContent=title;$('spinDots').innerHTML='';$('spinAi').hidden=false;$('spinA').alt=title+' 크게 보기';
-  $('spinModal').classList.add('spin-modal-photo');spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden'}
-function closeSpin(){spinStop();cancelAnimationFrame(spinAnim);$('spinModal').classList.remove('on');document.body.style.overflow=''}
-(()=>{const st=$('spinStage');let x0=0,p0=0,on=false;
-  st.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;p0=spinP;spinStop();cancelAnimationFrame(spinAnim);st.classList.add('drag');st.setPointerCapture(e.pointerId)});
-  st.addEventListener('pointermove',e=>{if(!on)return;spinP=p0-(e.clientX-x0)/(st.clientWidth/spinF.length*.9);spinRender()});
-  const up=()=>{if(!on)return;on=false;st.classList.remove('drag');spinTo(Math.round(spinP))};
+  if(spinF.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){spinAuto=true;spinPaused=false;spinRamp=1;spinResumeAt=0;spinStartLoop()}
+}
+function openPhoto(src,title){
+  const hid=(src.match(/img\/(hq_\w+)\.webp/)||[])[1];if(hid&&SPIN_N[hid])return openSpin(hid,title);
+  spinStop();spinF=[src];spinP=0;
+  $('spinTitle').textContent=title;$('spinAi').hidden=false;$('spinA').alt=title+' 크게 보기';
+  $('spinModal').classList.add('spin-modal-photo');spinRender();$('spinModal').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeSpin(){spinStop();$('spinModal').classList.remove('on');document.body.style.overflow=''}
+(()=>{const st=$('spinStage');let x0=0,lx=0,lt=0,p0=0,movedPx=0;
+  st.addEventListener('pointerdown',e=>{if(spinF.length<=1)return;spinDrag=true;x0=lx=e.clientX;lt=performance.now();p0=spinP;movedPx=0;spinVel=0;spinRamp=0;$('spinHint').style.opacity=0;st.classList.add('drag');st.setPointerCapture(e.pointerId);spinStartLoop()});
+  st.addEventListener('pointermove',e=>{if(!spinDrag)return;const now=performance.now(),dt=Math.max(.004,(now-lt)/1000),scale=st.clientWidth/spinF.length*.9;
+    const dx=e.clientX-lx;movedPx+=Math.abs(dx);spinP=p0-(e.clientX-x0)/scale;
+    const instVel=-(dx/scale)/dt;spinVel=spinVel*.55+Math.max(-18,Math.min(18,instVel))*.45;
+    lx=e.clientX;lt=now;spinRender()});
+  const up=()=>{if(!spinDrag)return;spinDrag=false;st.classList.remove('drag');
+    if(movedPx<6&&spinAuto){spinVel=0;spinPaused=!spinPaused;if(!spinPaused){spinRamp=0;spinResumeAt=0}}
+    else{spinPaused=false;spinRamp=0;spinResumeAt=performance.now()+2600}
+    if(Math.abs(spinVel)<.15)spinVel=0;
+    spinStartLoop()};
   st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   document.addEventListener('keydown',e=>{if(!$('spinModal').classList.contains('on'))return;if(e.key==='Escape')closeSpin();if(e.key==='ArrowLeft')spinStep(-1);if(e.key==='ArrowRight')spinStep(1)})})();
 Object.assign(window,{openSpin,closeSpin,spinStep,openPhoto});
